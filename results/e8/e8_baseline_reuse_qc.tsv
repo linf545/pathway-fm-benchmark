@@ -1,0 +1,4 @@
+task	baseline	reason
+kegg_pathway	reused_E6	verified raw runs, split QC, embedding parity, C grid and native selection
+pmn_secondary_pathway	reused_E6	verified raw runs, split QC, embedding parity, C grid and native selection
+np_classification	reused_E6	verified raw runs, split QC, embedding parity, C grid and native selection

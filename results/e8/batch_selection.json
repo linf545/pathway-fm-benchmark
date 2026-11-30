@@ -1,0 +1,27 @@
+{
+  "batch_size": 1024,
+  "gpu_cache": {
+    "coconut": true,
+    "pubchem": true
+  },
+  "profiles": {
+    "coconut": {
+      "batch_size": 1024,
+      "memory_budget_bytes": 71867354316,
+      "estimated_cache_bytes": 3123759007,
+      "ok": true,
+      "peak_reserved_bytes": 46974107648,
+      "molecules_per_second": 10391.03409267996,
+      "gpu_cache_safe": true
+    },
+    "pubchem": {
+      "batch_size": 1024,
+      "memory_budget_bytes": 71867354316,
+      "estimated_cache_bytes": 2275224681,
+      "ok": true,
+      "peak_reserved_bytes": 34093400064,
+      "molecules_per_second": 15358.016594494577,
+      "gpu_cache_safe": true
+    }
+  }
+}

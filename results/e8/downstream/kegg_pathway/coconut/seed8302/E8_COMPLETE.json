@@ -1,0 +1,11 @@
+{
+  "embedding_sha256": "b1f5201095223070883e1008f9d9f379ee3fa16d3cc9f6da71146157e2c8546c",
+  "evaluator_sha256": "ec5955a796c54642fbeaf61b6ead507e9fa9e71167bd04c1eb99b68c4d626aea",
+  "split_seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ]
+}

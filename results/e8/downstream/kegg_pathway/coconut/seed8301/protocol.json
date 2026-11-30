@@ -1,0 +1,23 @@
+{
+  "native_evaluator": "src/modeling/kegg_pathway/run_kegg_pathway_full_ensemble.py",
+  "sha256": "ec5955a796c54642fbeaf61b6ead507e9fa9e71167bd04c1eb99b68c4d626aea",
+  "C_grid": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "threshold_grid": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "max_iter": 3000,
+  "split_seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ]
+}

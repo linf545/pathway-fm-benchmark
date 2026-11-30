@@ -1,0 +1,63 @@
+{
+  "benchmark_exclusion_keys": 456541,
+  "benchmark_counts": {
+    "data/tasks/np_likeness/np_likeness_task.tsv": 395132,
+    "data/tasks/np_classification/npclassifier_label_task.tsv": 77704,
+    "data/tasks/bao_plant_pathway/bao_plant_pathway_task.tsv": 2209,
+    "data/processed_bao/C_kegg/compounds_master.tsv": 4872,
+    "PlantCyc": 3673
+  },
+  "original_corpus": {
+    "source_sha256": "dfd996a92ccf3460730f77444de44bd08e747e82266ec29feff4a5040572f4b0",
+    "rows": 944296,
+    "invalid": 0,
+    "connectivity_keys": 831367
+  },
+  "known_coconut_keys": 480917,
+  "candidates": {
+    "coconut": {
+      "examined": 431403,
+      "benchmark_or_original_overlap": 239113,
+      "graph_filter": 3119,
+      "duplicate_connectivity": 39167,
+      "invalid": 4,
+      "eligible_candidates": 150000
+    },
+    "pubchem": {
+      "examined": 152580,
+      "benchmark_or_original_overlap": 2198,
+      "known_coconut_overlap": 279,
+      "graph_filter": 102,
+      "duplicate_connectivity": 1,
+      "eligible_candidates": 150000
+    }
+  },
+  "prepared": {
+    "coconut": {
+      "descriptor_rejected_in_processed_pool": 0,
+      "rows": 100000,
+      "train": 90000,
+      "validation": 10000,
+      "finite_target_fraction": 0.980436807187284,
+      "n_descriptors": 1447
+    },
+    "pubchem": {
+      "descriptor_rejected_in_processed_pool": 0,
+      "rows": 100000,
+      "train": 90000,
+      "validation": 10000,
+      "finite_target_fraction": 0.9783709536973048,
+      "n_descriptors": 1447
+    }
+  },
+  "new_corpus_overlap": 0,
+  "downstream_overlap": 0,
+  "original_overlap": 0,
+  "descriptor_count": 1447,
+  "prepared_hashes": {
+    "coconut/molecules.tsv": "f596a3132f7afad8dc8caf47fa5b502fedc7df6f8d64c873c198993024fe8475",
+    "coconut/targets.npy": "adf95e8340921cea594f166e552820a34da241f5f6e00b45989ec233d99e91a0",
+    "pubchem/molecules.tsv": "f0eddd29d0ddb22e9e6851b12f5f53b535cb7ec66324c16ec169f21df09a8a21",
+    "pubchem/targets.npy": "af4aa9914fa89f8462f45fbabbd5873c54b7d850626e3abaf7d98a9a40cf6d0e"
+  }
+}

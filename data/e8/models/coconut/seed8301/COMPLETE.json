@@ -1,0 +1,10 @@
+{
+  "corpus": "coconut",
+  "seed": 8301,
+  "best_epoch": 30,
+  "best_validation_mse": 0.07938211411237717,
+  "joint_epochs_completed": 30,
+  "hit_epoch_cap": true,
+  "best_encoder_sha256": "e3795f06fff0cc9a0fb79dce4a8d9f134c05ee78b64e6b31ee3a4946362224d2",
+  "gpu_cache": true
+}

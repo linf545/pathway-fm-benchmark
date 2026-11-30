@@ -1,0 +1,54 @@
+[
+  {
+    "batch_size": 64,
+    "memory_budget_bytes": 71867354316,
+    "estimated_cache_bytes": 3123759007,
+    "ok": true,
+    "peak_reserved_bytes": 3934257152,
+    "molecules_per_second": 4245.301513592482,
+    "gpu_cache_safe": true
+  },
+  {
+    "batch_size": 128,
+    "memory_budget_bytes": 71867354316,
+    "estimated_cache_bytes": 3123759007,
+    "ok": true,
+    "peak_reserved_bytes": 7319060480,
+    "molecules_per_second": 7176.477476487354,
+    "gpu_cache_safe": true
+  },
+  {
+    "batch_size": 256,
+    "memory_budget_bytes": 71867354316,
+    "estimated_cache_bytes": 3123759007,
+    "ok": true,
+    "peak_reserved_bytes": 13837008896,
+    "molecules_per_second": 8470.993374035172,
+    "gpu_cache_safe": true
+  },
+  {
+    "batch_size": 512,
+    "memory_budget_bytes": 71867354316,
+    "estimated_cache_bytes": 3123759007,
+    "ok": true,
+    "peak_reserved_bytes": 25660751872,
+    "molecules_per_second": 9591.068818033847,
+    "gpu_cache_safe": true
+  },
+  {
+    "batch_size": 1024,
+    "memory_budget_bytes": 71867354316,
+    "estimated_cache_bytes": 3123759007,
+    "ok": true,
+    "peak_reserved_bytes": 46974107648,
+    "molecules_per_second": 10391.03409267996,
+    "gpu_cache_safe": true
+  },
+  {
+    "batch_size": 2048,
+    "memory_budget_bytes": 71867354316,
+    "estimated_cache_bytes": 3123759007,
+    "ok": false,
+    "error": "CUDA OOM"
+  }
+]

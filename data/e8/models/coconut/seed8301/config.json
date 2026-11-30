@@ -1,0 +1,20 @@
+{
+  "corpus": "coconut",
+  "seed": 8301,
+  "batch_size": 1024,
+  "prepared_hash": "adf95e8340921cea594f166e552820a34da241f5f6e00b45989ec233d99e91a0",
+  "original_checkpoint_sha256": "c376624d3407204e780a0ed13a9ac097cc9bb1c13ef89cdbc633c1715c183651",
+  "epochs": 30,
+  "min_epochs": 5,
+  "patience": 3,
+  "mask_dropout": 0.3,
+  "head_warmup_epochs": 1,
+  "lr": [
+    1e-05,
+    0.0001,
+    1e-05
+  ],
+  "head": "2048-LeakyReLU-descriptors",
+  "aggregation": "mean",
+  "precision": "bf16 train / fp32 validation"
+}

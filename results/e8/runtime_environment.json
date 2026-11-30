@@ -1,0 +1,11 @@
+{
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "torch": "2.6.0+cu118",
+  "cuda": "11.8",
+  "chemprop": "2.3.1",
+  "numpy": "2.4.6",
+  "rdkit": "2026.9.2",
+  "mordredcommunity": "2.0.7",
+  "molfeat": "1.0.0",
+  "source_sha256": "3d8c3a87e0cfc64330a3986f048b0af8fd0e578d8fd4257d623b0a08e9a88f39"
+}

@@ -1,0 +1,20 @@
+{
+  "corpus": "pubchem",
+  "seed": 8301,
+  "batch_size": 1024,
+  "prepared_hash": "af4aa9914fa89f8462f45fbabbd5873c54b7d850626e3abaf7d98a9a40cf6d0e",
+  "original_checkpoint_sha256": "c376624d3407204e780a0ed13a9ac097cc9bb1c13ef89cdbc633c1715c183651",
+  "epochs": 30,
+  "min_epochs": 5,
+  "patience": 3,
+  "mask_dropout": 0.3,
+  "head_warmup_epochs": 1,
+  "lr": [
+    1e-05,
+    0.0001,
+    1e-05
+  ],
+  "head": "2048-LeakyReLU-descriptors",
+  "aggregation": "mean",
+  "precision": "bf16 train / fp32 validation"
+}

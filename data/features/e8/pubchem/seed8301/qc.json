@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha256": "99887e91b8838b5144d924f9a20d75db461f94d96469fb754381113cbaf1fe43",
+  "metadata_sha256": "60aaa34b6c46728f157f9cc64c611e2b47d92cc2dc331abf573eb76eb4a09f89",
+  "embedding_sha256": "eb3dbd06425b4497a7d216daab2cd69458fecf9062973fb6ac784f04912b3d01",
+  "rows": 84331,
+  "dim": 2048,
+  "adapter": "same E6 Molfeat CheMeleonTransformer",
+  "pooling": "mean",
+  "precision": "float32"
+}

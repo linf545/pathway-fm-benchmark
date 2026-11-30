@@ -1,0 +1,56 @@
+[
+  {
+    "batch_size": 64,
+    "memory_budget_bytes": 71867354316,
+    "estimated_cache_bytes": 2275224681,
+    "ok": true,
+    "peak_reserved_bytes": 3657433088,
+    "molecules_per_second": 3963.17503765737,
+    "gpu_cache_safe": true
+  },
+  {
+    "batch_size": 128,
+    "memory_budget_bytes": 71867354316,
+    "estimated_cache_bytes": 2275224681,
+    "ok": true,
+    "peak_reserved_bytes": 6383730688,
+    "molecules_per_second": 9147.795521039077,
+    "gpu_cache_safe": true
+  },
+  {
+    "batch_size": 256,
+    "memory_budget_bytes": 71867354316,
+    "estimated_cache_bytes": 2275224681,
+    "ok": true,
+    "peak_reserved_bytes": 11295260672,
+    "molecules_per_second": 11700.20508136693,
+    "gpu_cache_safe": true
+  },
+  {
+    "batch_size": 512,
+    "memory_budget_bytes": 71867354316,
+    "estimated_cache_bytes": 2275224681,
+    "ok": true,
+    "peak_reserved_bytes": 19759366144,
+    "molecules_per_second": 13836.96080842294,
+    "gpu_cache_safe": true
+  },
+  {
+    "batch_size": 1024,
+    "memory_budget_bytes": 71867354316,
+    "estimated_cache_bytes": 2275224681,
+    "ok": true,
+    "peak_reserved_bytes": 34093400064,
+    "molecules_per_second": 15358.016594494577,
+    "gpu_cache_safe": true
+  },
+  {
+    "batch_size": 2048,
+    "memory_budget_bytes": 71867354316,
+    "estimated_cache_bytes": 2275224681,
+    "ok": true,
+    "peak_reserved_bytes": 57849937920,
+    "molecules_per_second": 15986.474282686124,
+    "gpu_cache_safe": true
+  }
+]

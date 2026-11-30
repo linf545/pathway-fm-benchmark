@@ -1,0 +1,8 @@
+{
+  "n": 64,
+  "max_relative_l2_error": 3.770111334233661e-07,
+  "trainable_encoder_vs_e6_adapter_max_relative_l2_error": 2.0104290854305873e-07,
+  "checkpoint_sha256": "c376624d3407204e780a0ed13a9ac097cc9bb1c13ef89cdbc633c1715c183651",
+  "e6_metadata_sha256": "477a5a013905fbb2b4809cd1245e0d364167aaea1b88cac9f995f74323a32208",
+  "e6_embeddings_sha256": "3ea34b2744dd955ef6a48aabc500024951ef7b03a46ff6fd5c0bb76b9dcd4886"
+}

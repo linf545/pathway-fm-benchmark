@@ -1,0 +1,10 @@
+{
+  "corpus": "pubchem",
+  "seed": 8302,
+  "best_epoch": 30,
+  "best_validation_mse": 0.0834989845752716,
+  "joint_epochs_completed": 30,
+  "hit_epoch_cap": true,
+  "best_encoder_sha256": "8cb206118f420fefa00531c65035b5760ee62f5e346163c946e6c0553d369e2c",
+  "gpu_cache": true
+}

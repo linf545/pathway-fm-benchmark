@@ -1,0 +1,23 @@
+{
+  "native_evaluator": "src/modeling/pmn_secondary_pathway/run_pmn_secondary_pathway_full_ensemble.py",
+  "sha256": "4963991d3e8dbbb05917a5fe97303bed2ab9dcbad792a787fb6e2ca3e8d681df",
+  "C_grid": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "threshold_grid": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "max_iter": 3000,
+  "split_seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ]
+}

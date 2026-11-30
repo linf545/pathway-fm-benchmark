@@ -1,0 +1,8 @@
+{
+  "examined": 152580,
+  "benchmark_or_original_overlap": 2198,
+  "known_coconut_overlap": 279,
+  "graph_filter": 102,
+  "duplicate_connectivity": 1,
+  "eligible_candidates": 150000
+}
