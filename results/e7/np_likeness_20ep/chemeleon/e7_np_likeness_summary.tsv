@@ -1,0 +1,3 @@
+feature	adaptation_mode	split_mode	mean	std	count
+chemeleon	full	random	0.9794444391307833	0.0005995243120923043	5
+chemeleon	full	scaffold	0.9686519236269022	0.0004960268154862163	5
