@@ -1,0 +1,3 @@
+feature	adaptation_mode	split_mode	mean_test_auroc	sd_test_auroc	mean_test_auprc	n_seeds
+chemeleon	full	random	0.9984333520448624	0.00022061414423139972	0.9886475094300267	5
+chemeleon	full	scaffold	0.9979926086364012	0.0004757603139704146	0.9819357574840684	5

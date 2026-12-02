@@ -1,0 +1,3 @@
+feature	adaptation_mode	split_mode	mean	std	count
+molclr_gin	full	random	0.9489018909480865	0.008023294052571357	5
+molclr_gin	full	scaffold	0.931324861320045	0.004893958690373273	5

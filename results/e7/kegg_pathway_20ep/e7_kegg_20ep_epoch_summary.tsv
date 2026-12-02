@@ -1,0 +1,13 @@
+feature	adaptation_mode	split_mode	median_epochs	stopped_early	selected_final_epoch
+chemberta_77m_mlm	full	random	20.0	4	1
+chemberta_77m_mlm	full	scaffold	19.0	4	1
+chemberta_77m_mlm	lora	random	20.0	2	3
+chemberta_77m_mlm	lora	scaffold	19.0	4	1
+chemeleon	full	random	17.0	5	0
+chemeleon	full	scaffold	15.0	5	0
+molclr_gin	full	random	20.0	1	4
+molclr_gin	full	scaffold	20.0	1	1
+molformer_c3_1_1b	full	random	12.0	5	0
+molformer_c3_1_1b	full	scaffold	13.0	5	0
+molformer_c3_1_1b	lora	random	16.0	5	1
+molformer_c3_1_1b	lora	scaffold	17.0	5	0

@@ -1,0 +1,5 @@
+feature	adaptation_mode	split_mode	mean	std	count
+chemberta_77m_mlm	full	random	0.9390699759625939	0.006778439480065195	5
+chemberta_77m_mlm	full	scaffold	0.9282955173192701	0.011526349784970412	5
+chemberta_77m_mlm	lora	random	0.9114622379241734	0.0065614704515989004	5
+chemberta_77m_mlm	lora	scaffold	0.907942742885495	0.013016331205240775	5
