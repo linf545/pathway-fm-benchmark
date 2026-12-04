@@ -34,14 +34,14 @@ from common import (
 TASK_CONFIG = {
     "pmn": {
         "title": "PMN secondary-pathway task",
-        "repeated_runs": "results/pmn_secondary_pathway/full/pmn_secondary_pathway_full_ensemble_repeated_runs.tsv",
+        "repeated_runs": "results/e6/pathway_ensembles/pmn_ensemble_repeated_runs.tsv",
         "eval_set": "bao_B_external_test",
         "metric": "macro_auroc",
         "ylabel": "Macro AUROC",
     },
     "kegg": {
         "title": "KEGG pathway task",
-        "repeated_runs": "results/kegg_pathway/full/kegg_pathway_full_ensemble_repeated_runs.tsv",
+        "repeated_runs": "results/e6/pathway_ensembles/kegg_ensemble_repeated_runs.tsv",
         "eval_set": "test",
         "metric": "macro_auroc",
         "ylabel": "Macro AUROC",
@@ -65,7 +65,9 @@ def _ensemble_panel_features(df: pd.DataFrame) -> list[str]:
         include_ensembles=True,
     )
     keep = ["morgan_r2_2048"] + ensembles
-    return [f for f in keep if f in available]
+    if len(keep) != 12 or set(keep) != available:
+        raise ValueError("Expected Morgan r2, ten pairwise ensembles, and the expanded all-model ensemble")
+    return keep
 
 
 def make_figure(
@@ -73,7 +75,7 @@ def make_figure(
     output_dir: Path | None = None,
     formats: tuple[str, ...] = ("pdf", "png"),
     dpi: int = 600,
-    tasks: tuple[str, ...] = ("pmn", "kegg"),
+    tasks: tuple[str, ...] = ("pmn",),
 ) -> list[Path]:
     paths = resolve_paths(__file__, project_root, output_dir)
     configure_matplotlib()
@@ -96,6 +98,8 @@ def make_figure(
         df = _load_pathway_full(paths.project_root / cfg["repeated_runs"], cfg["eval_set"])
         df = df[(df["feature"] == "morgan_r2_2048") | (df["feature_type"] == "probability_ensemble")].copy()
         assert_unique(df, ["feature", "split_mode", "split_seed"], f"{task} ensemble showcase")
+        if len(df) != 120 or set(df.split_seed) != set(range(2026, 2031)) or not df.groupby(["feature", "split_mode"]).size().eq(5).all():
+            raise ValueError(f"Incomplete expanded ensemble results: {task}")
         features = _ensemble_panel_features(df)
         plotted = plot_full_dot_summary(
             ax,
@@ -131,7 +135,7 @@ def main() -> None:
     parser.add_argument("--dpi", type=int, default=600)
     parser.add_argument(
         "--tasks",
-        default="pmn,kegg",
+        default="pmn",
         help="Comma-separated task list: pmn, kegg, or pmn,kegg",
     )
     args = parser.parse_args()

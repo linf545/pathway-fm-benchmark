@@ -37,8 +37,6 @@ def main() -> None:
         help="Also generate the PMN/KEGG ensemble showcase figure",
     )
     args = parser.parse_args()
-    if args.include_pathway_ensemble_figure:
-        parser.error("E6 ensemble update is a separate analysis; do not regenerate the old ensemble figure.")
 
     formats = parse_formats(args.formats)
     outputs = []

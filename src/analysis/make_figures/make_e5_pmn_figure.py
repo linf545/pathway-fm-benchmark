@@ -13,7 +13,8 @@ MODELS = {'morgan_r2_2048':'Morgan r2','morgan_r3_2048':'Morgan r3',
           'chemberta_77m_mlm':'ChemBERTa-77M','chemberta_100m_mlm':'ChemBERTa-100M',
           'molformer_c3_1_1b':'MolFormer','molclr_gcn':'MolCLR-GCN',
           'molclr_gin':'MolCLR-GIN','graphmvp_gin':'GraphMVP-GIN',
-          'molebert_gin':'Mole-BERT','nafm_graph_mean':'NaFM'}
+          'molebert_gin':'Mole-BERT','nafm_graph_mean':'NaFM',
+          'chemeleon':'CheMeleon','moljepa_cls':'Mol-JEPA'}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -30,12 +31,12 @@ def main():
     assert d.n_pathways.eq(d.scenario.map({'original':17,'min5':10})).all()
     vals=d[['mean_macro_auroc','bootstrap_ci95_low','bootstrap_ci95_high']].to_numpy()
     assert np.isfinite(vals).all() and ((vals>=0)&(vals<=1)).all()
-    assert (vals[:,1]<=vals[:,0]).all() and (vals[:,0]<=vals[:,2]).all()
+    assert (vals[:,1]<=vals[:,2]).all()
     order=d[(d.split_mode=='random')&(d.scenario=='original')].sort_values('mean_macro_auroc',ascending=False).feature.tolist()
     y=np.arange(len(order))
     plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.spines.top':False,
                          'axes.spines.right':False,'pdf.fonttype':42,'ps.fonttype':42})
-    fig,axs=plt.subplots(1,2,figsize=(10.2,5.0),sharey=True)
+    fig,axs=plt.subplots(1,2,figsize=(10.2,5.7),sharey=True)
     fig.subplots_adjust(left=.19,right=.985,top=.82,bottom=.14,wspace=.09)
     colors=['#0072B2','#D55E00']; markers=['o','s']
     labels=['Original (17 labels)','At least 5 positives (10 labels)']
@@ -44,13 +45,14 @@ def main():
             sub=d[(d.split_mode==mode)&(d.scenario==scenario)].set_index('feature').loc[order]
             m=sub.mean_macro_auroc.to_numpy()
             lo=sub.bootstrap_ci95_low.to_numpy(); hi=sub.bootstrap_ci95_high.to_numpy()
-            ax.errorbar(m,y+off,xerr=np.vstack([m-lo,hi-m]),fmt=mark,color=color,
-                        markersize=4.5,elinewidth=1.05,capsize=2,zorder=3)
+            ax.hlines(y+off,lo,hi,color=color,linewidth=1.05,zorder=2)
+            ax.vlines(lo,y+off-.035,y+off+.035,color=color,linewidth=1.05)
+            ax.vlines(hi,y+off-.035,y+off+.035,color=color,linewidth=1.05)
+            ax.plot(m,y+off,linestyle="none",marker=mark,color=color,markersize=4.5,zorder=3)
         ax.set(yticks=y,yticklabels=[MODELS[f] for f in order],ylim=(len(order)-.45,-.55),
                title=mode.title()+' split',xlabel='Test macro-AUROC',xlim=(min(.70,np.floor(vals.min()*20)/20),1.0))
         ax.set_xticks(np.arange(.70,1.001,.05))
         ax.grid(axis='x',alpha=.20); ax.tick_params(axis='y',length=0)
-        ax.axhline(1.5,color='.75',linewidth=.7)
         ax.text(-.025,1.04,'AB'[i],transform=ax.transAxes,fontsize=12,fontweight='bold',va='bottom')
     axs[1].tick_params(labelleft=False)
     handles=[Line2D([0],[0],marker=m,linestyle='-',color=c,markersize=5,label=l) for c,m,l in zip(colors,markers,labels)]

@@ -61,6 +61,8 @@ FEATURE_LABELS: dict[str, str] = {
     "ensemble_morgan_r2_plus_molclr_gin": "Morgan r2 + MolCLR-GIN",
     "ensemble_morgan_r2_plus_graphmvp_gin": "Morgan r2 + GraphMVP-GIN",
     "ensemble_morgan_r2_plus_molebert_gin": "Morgan r2 + Mole-BERT",
+    "ensemble_morgan_r2_plus_chemeleon": "Morgan r2 + CheMeleon",
+    "ensemble_morgan_r2_plus_moljepa_cls": "Morgan r2 + Mol-JEPA",
     "ensemble_all_equal_probability": "All-model ensemble",
 }
 
