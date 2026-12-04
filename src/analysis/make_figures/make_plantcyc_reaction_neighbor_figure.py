@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate the main PlantCyc reaction-neighbor figure.
 
-The current project has no PlantCyc label-efficiency output. This figure therefore
-focuses on full-data performance across negative-set difficulty and split scheme.
+This figure focuses on full-data performance across negative-set difficulty
+and split scheme; sample efficiency is plotted separately.
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from common import (
     feature_label,
     ordered_features,
     parse_formats,
-    read_tsv,
+    read_e6_tsv,
     resolve_paths,
     save_figure,
     set_panel_label,
@@ -124,7 +124,7 @@ def make_figure(
     paths = resolve_paths(__file__, project_root, output_dir)
     configure_matplotlib()
 
-    data = read_tsv(
+    data = read_e6_tsv(
         paths.project_root / "results/plantcyc_reaction_neighbor/full/reaction_neighbor_repeated_runs.tsv",
         [
             "feature",

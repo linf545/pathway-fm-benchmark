@@ -22,7 +22,7 @@ from common import (
     plot_full_dot_summary,
     plot_learning_curves,
     padded_limits,
-    read_tsv,
+    read_e6_tsv,
     resolve_paths,
     save_figure,
     set_panel_label,
@@ -44,8 +44,8 @@ def make_figure(
     full_path = paths.project_root / "results/np_likeness/full/np_likeness_full_ensemble_repeated_runs.tsv"
     efficiency_path = paths.project_root / "results/np_likeness/label_efficiency/np_likeness_label_efficiency_repeated_runs.tsv"
 
-    full = read_tsv(full_path, ["feature", "feature_type", "split_mode", "split_seed", "eval_set", "auroc"])
-    efficiency = read_tsv(
+    full = read_e6_tsv(full_path, ["feature", "feature_type", "split_mode", "split_seed", "eval_set", "auroc"])
+    efficiency = read_e6_tsv(
         efficiency_path,
         ["feature", "split_mode", "sample_seed", "requested_n_train", "eval_set", "auroc"],
     )

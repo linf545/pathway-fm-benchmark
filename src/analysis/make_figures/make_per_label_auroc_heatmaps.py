@@ -4,8 +4,7 @@
 For each task, rows are class/pathway labels, columns are molecular
 representations, and cell color is mean one-vs-rest AUROC across split seeds.
 Two panels show random and scaffold splits. By default, the heatmap includes
-Morgan r2, Morgan r3, and the five frozen FMs with the highest mean per-label
-AUROC across both split schemes.
+Morgan r2, Morgan r3, and all ten frozen FMs.
 
 The script uses the existing NP-class per-class table and reconstructs PMN/KEGG
 per-label AUROC from the saved full-data prediction NPZ files. It writes both
@@ -30,48 +29,9 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 try:
-    from common import FEATURE_LABELS, configure_matplotlib, parse_formats, resolve_paths, save_figure
+    from common import FEATURE_LABELS, E6_FEATURES, read_e6_tsv, merge_e6_frames, configure_matplotlib, parse_formats, resolve_paths, save_figure
 except ImportError:
-    FEATURE_LABELS = {
-        "morgan_r2_2048": "Morgan r2",
-        "morgan_r3_2048": "Morgan r3",
-        "chemberta_77m_mlm": "ChemBERTa-77M",
-        "chemberta_100m_mlm": "ChemBERTa-100M",
-        "molformer_c3_1_1b": "MolFormer",
-        "nafm_graph_mean": "NaFM",
-        "molclr_gcn": "MolCLR-GCN",
-        "molclr_gin": "MolCLR-GIN",
-        "graphmvp_gin": "GraphMVP-GIN",
-        "molebert_gin": "Mole-BERT",
-    }
-
-    def configure_matplotlib() -> None:
-        plt.rcParams.update({"font.size": 8, "pdf.fonttype": 42, "ps.fonttype": 42})
-
-    def parse_formats(value: str) -> tuple[str, ...]:
-        return tuple(item.strip() for item in value.split(",") if item.strip())
-
-    class _Paths:
-        def __init__(self, root: Path, output: Path):
-            self.project_root = root
-            self.output_dir = output
-            self.source_data_dir = output.parent / "source_data"
-
-    def resolve_paths(script_file, project_root, output_dir):
-        root = Path(project_root).resolve() if project_root else Path(script_file).resolve().parents[3]
-        output = Path(output_dir).resolve() if output_dir else root / "results/figures/main"
-        output.mkdir(parents=True, exist_ok=True)
-        (output.parent / "source_data").mkdir(parents=True, exist_ok=True)
-        return _Paths(root, output)
-
-    def save_figure(fig, stem, formats, dpi):
-        paths = []
-        for fmt in formats:
-            path = Path(stem).with_suffix(f".{fmt}")
-            fig.savefig(path, dpi=dpi, bbox_inches="tight")
-            paths.append(path)
-        plt.close(fig)
-        return paths
+    raise
 
 
 BASELINES = ("morgan_r2_2048", "morgan_r3_2048")
@@ -104,8 +64,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--top-fms",
         type=int,
-        default=5,
-        help="Number of highest-performing frozen FMs shown in addition to Morgan r2/r3. Use 0 for all FMs.",
+        default=0,
+        help="Number of highest-performing frozen FMs shown in addition to Morgan r2/r3. Use 0 for all FMs (manuscript default).",
     )
     parser.add_argument(
         "--label-order",
@@ -174,7 +134,7 @@ def map_np_class_label(raw_label: object, label_index: object) -> str:
 
 def load_np_classification(root: Path) -> pd.DataFrame:
     path = root / "results/np_classification/full/npclassification_per_class.tsv"
-    df = read_tsv(path, ("feature", "split", "split_seed", "eval_set", "class_index", "label", "support", "auroc"))
+    df = read_e6_tsv(path, ("feature", "split", "split_seed", "eval_set", "class_index", "label", "support", "auroc"))
     df = df[df["eval_set"].astype(str) == "test"].copy()
     df = df.rename(
         columns={
@@ -252,8 +212,7 @@ def per_label_from_predictions(
             for feature in features:
                 probability_key = f"{prefix}_{feature}_probability"
                 if probability_key not in payload.files:
-                    warnings.warn(f"Skipping missing probability array: {probability_key}")
-                    continue
+                    raise KeyError(f"Missing probability array: {probability_key} in {prediction_path}")
                 probability = np.asarray(payload[probability_key], dtype=float)
                 if probability.shape != y_true.shape:
                     raise ValueError(f"{probability_key} shape {probability.shape} != y_true {y_true.shape}")
@@ -276,22 +235,22 @@ def per_label_from_predictions(
     return pd.DataFrame(rows)
 
 
-def load_pmn(root: Path) -> pd.DataFrame:
+def load_pmn(root: Path, results_prefix="results") -> pd.DataFrame:
     return per_label_from_predictions(
         root,
         task="pmn_secondary_pathway",
-        results_dir="results/pmn_secondary_pathway/full",
+        results_dir=f"{results_prefix}/pmn_secondary_pathway/full",
         runs_name="pmn_secondary_pathway_full_ensemble_repeated_runs.tsv",
         prediction_names=("pmn_secondary_pathway_full_ensemble_predictions.npz",),
         eval_set="bao_B_external_test",
     )
 
 
-def load_kegg(root: Path) -> pd.DataFrame:
+def load_kegg(root: Path, results_prefix="results") -> pd.DataFrame:
     return per_label_from_predictions(
         root,
         task="kegg_pathway",
-        results_dir="results/kegg_pathway/full",
+        results_dir=f"{results_prefix}/kegg_pathway/full",
         runs_name="kegg_pathway_full_ensemble_repeated_runs.tsv",
         prediction_names=(
             "kegg_pathway_full_ensemble_repeated_predictions.npz",
@@ -301,10 +260,18 @@ def load_kegg(root: Path) -> pd.DataFrame:
     )
 
 
+
+def expanded_pathway_labels(loader, root: Path) -> pd.DataFrame:
+    old = loader(root)
+    new = loader(root, results_prefix="results/e6")
+    keys = ["task", "split_mode", "split_seed", "label_index", "label", "positive_support"]
+    return merge_e6_frames(old, new, keys, loader.__name__)
+
+
 LOADERS = {
     "np_classification": load_np_classification,
-    "pmn_secondary_pathway": load_pmn,
-    "kegg_pathway": load_kegg,
+    "pmn_secondary_pathway": lambda root: expanded_pathway_labels(load_pmn, root),
+    "kegg_pathway": lambda root: expanded_pathway_labels(load_kegg, root),
 }
 
 

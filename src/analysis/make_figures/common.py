@@ -35,6 +35,8 @@ FEATURE_ORDER: tuple[str, ...] = (
     "molclr_gin",
     "graphmvp_gin",
     "molebert_gin",
+    "chemeleon",
+    "moljepa_cls",
 )
 
 FEATURE_LABELS: dict[str, str] = {
@@ -49,6 +51,8 @@ FEATURE_LABELS: dict[str, str] = {
     "molclr_gin": "MolCLR-GIN",
     "graphmvp_gin": "GraphMVP-GIN",
     "molebert_gin": "Mole-BERT",
+    "chemeleon": "CheMeleon",
+    "moljepa_cls": "Mol-JEPA",
     "ensemble_morgan_r2_plus_chemberta_77m_mlm": "Morgan r2 + ChemBERTa-77M",
     "ensemble_morgan_r2_plus_chemberta_100m_mlm": "Morgan r2 + ChemBERTa-100M",
     "ensemble_morgan_r2_plus_molformer_c3_1_1b": "Morgan r2 + MolFormer",
@@ -283,6 +287,10 @@ def feature_style(feature: str) -> dict[str, object]:
     if feature in BASELINE_STYLES:
         return dict(BASELINE_STYLES[feature])
 
+    if feature == "chemeleon":
+        return {"color": "#bcbd22", "linestyle": "-", "marker": "D", "linewidth": 1.25}
+    if feature == "moljepa_cls":
+        return {"color": "#17becf", "linestyle": "-", "marker": "^", "linewidth": 1.25}
     cmap = plt.get_cmap("tab10")
     try:
         index = FM_FEATURE_ORDER.index(feature)
@@ -574,3 +582,65 @@ def parse_formats(value: str) -> tuple[str, ...]:
     if not formats:
         raise ValueError("At least one output format is required")
     return formats
+
+
+# E6 keeps the original results and the two new models in separate directories.
+E6_FEATURES = ("chemeleon", "moljepa_cls")
+BENCHMARK_FEATURES = tuple(f for f in FEATURE_ORDER if f != "rdkit_descriptors")
+E6_KEYS = {
+    "np_likeness_full_ensemble_repeated_runs.tsv": ("split_mode", "split_seed", "eval_set"),
+    "np_likeness_label_efficiency_repeated_runs.tsv": ("split_mode", "sample_seed", "requested_n_train", "eval_set"),
+    "npclassification_repeated_runs.tsv": ("split", "split_seed", "eval_set"),
+    "npclassification_label_efficiency_runs.tsv": ("split", "sample_seed", "requested_n_train", "eval_set"),
+    "npclassification_per_class.tsv": ("split", "split_seed", "eval_set", "class_index"),
+    "pmn_secondary_pathway_full_ensemble_repeated_runs.tsv": ("split_mode", "split_seed", "eval_set"),
+    "pmn_secondary_pathway_data_efficiency_repeated_runs.tsv": ("split_mode", "split_seed", "sampling_seed", "requested_n_per_label", "eval_set"),
+    "kegg_pathway_full_ensemble_repeated_runs.tsv": ("split_mode", "split_seed", "eval_set"),
+    "kegg_pathway_data_efficiency_repeated_runs.tsv": ("split_mode", "split_seed", "sampling_seed", "requested_n_per_label", "eval_set"),
+    "reaction_neighbor_repeated_runs.tsv": ("negative_variant", "split_scheme", "split_seed", "eval_set"),
+    "plantcyc_reaction_neighbor_data_efficiency_summary.tsv": ("negative_variant", "split_scheme", "requested_n_train", "eval_set"),
+}
+
+
+def merge_e6_frames(old: pd.DataFrame, new: pd.DataFrame, keys: Sequence[str], name: str) -> pd.DataFrame:
+    """Preserve original rows; take only the two E6 models from the new file.
+
+    Every individual representation must cover exactly the same design keys as
+    Morgan r2. Never silently drop a model or use an incomplete learning curve.
+    """
+    keys = list(keys)
+    for frame in (old, new):
+        missing = set(["feature", *keys]) - set(frame.columns)
+        if missing:
+            raise ValueError(f"{name}: missing merge columns {sorted(missing)}")
+    if old["feature"].isin(E6_FEATURES).any():
+        raise ValueError(f"{name}: original result already contains E6 models; avoid double counting")
+    new = new[new["feature"].isin(E6_FEATURES)].copy()
+    if set(new["feature"]) != set(E6_FEATURES):
+        raise ValueError(f"{name}: incomplete E6 features: {sorted(set(new['feature']))}")
+    result = pd.concat([old, new], ignore_index=True, sort=False)
+    if result[["feature", *keys]].isna().any().any():
+        raise ValueError(f"{name}: null design keys")
+    assert_unique(result, ["feature", *keys], name)
+    ref = set(result.loc[result["feature"].eq("morgan_r2_2048"), keys].itertuples(index=False, name=None))
+    if not ref:
+        raise ValueError(f"{name}: Morgan r2 reference missing")
+    for feature in BENCHMARK_FEATURES:
+        observed = set(result.loc[result["feature"].eq(feature), keys].itertuples(index=False, name=None))
+        if observed != ref:
+            raise ValueError(f"{name}: {feature}: design mismatch; missing={len(ref-observed)}, extra={len(observed-ref)}")
+    return result
+
+
+def read_e6_tsv(path: Path, required_columns: Iterable[str] = ()) -> pd.DataFrame:
+    """Read a paired original/E6 result table using the original relative path."""
+    path = Path(path)
+    if path.name not in E6_KEYS or path.parents[2].name != "results":
+        raise ValueError(f"Unexpected original result path: {path}")
+    e6_path = path.parents[2] / "e6" / path.relative_to(path.parents[2])
+    keys = E6_KEYS[path.name]
+    required = list(dict.fromkeys(["feature", *keys, *required_columns]))
+    original = read_tsv(path, required)
+    updated = read_tsv(e6_path, required)
+    return merge_e6_frames(original, updated, keys, path.name)
+

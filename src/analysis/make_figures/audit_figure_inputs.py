@@ -12,7 +12,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from common import assert_finite, assert_unique, infer_project_root, read_tsv
+from common import E6_FEATURES, assert_finite, assert_unique, infer_project_root, read_e6_tsv
 
 
 INDIVIDUAL_FEATURES = {
@@ -205,20 +205,22 @@ def main() -> None:
     root = args.project_root.resolve()
 
     failures: list[str] = []
-    optional_tables = {"kegg_full", "kegg_efficiency"}
     for name, spec in TABLES.items():
         path = root / spec.relative_path
-        if name in optional_tables and not path.exists():
-            print(f"SKIP {name}: {path} does not exist")
-            continue
         try:
             required = [*spec.key, *spec.metrics, *spec.expected_values.keys()]
-            df = read_tsv(path, required)
-            if len(df) != spec.expected_rows:
-                raise ValueError(f"expected {spec.expected_rows:,} rows, found {len(df):,}")
+            df = read_e6_tsv(path, required)
+            expected = dict(spec.expected_values)
+            old_features = expected["feature"]
+            if spec.expected_rows % len(old_features):
+                raise ValueError(f"{name}: original design row count is not divisible by feature count")
+            expected_rows = spec.expected_rows + len(E6_FEATURES) * (spec.expected_rows // len(old_features))
+            expected["feature"] = old_features | set(E6_FEATURES)
+            if len(df) != expected_rows:
+                raise ValueError(f"expected {expected_rows:,} rows, found {len(df):,}")
             assert_unique(df, spec.key, name)
             assert_finite(df, spec.metrics, name)
-            assert_expected_values(name, df, spec.expected_values)
+            assert_expected_values(name, df, expected)
             if "reached_max_iter" in df.columns and bool(df["reached_max_iter"].any()):
                 raise ValueError(f"{int(df['reached_max_iter'].sum())} selected fits reached max_iter")
             if "solver_converged" in df.columns and not bool(df["solver_converged"].all()):

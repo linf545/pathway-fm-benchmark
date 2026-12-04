@@ -27,6 +27,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from common import read_e6_tsv, feature_style
+
 
 DEFAULT_FEATURE_ORDER = [
     "morgan_r2_2048",
@@ -41,6 +43,8 @@ DEFAULT_FEATURE_ORDER = [
     "graphmvp_gcn",
     "graphmvp_gin",
     "molebert_gin",
+    "chemeleon",
+    "moljepa_cls",
 ]
 
 DISPLAY_NAME = {
@@ -56,6 +60,8 @@ DISPLAY_NAME = {
     "graphmvp_gcn": "GraphMVP-GCN",
     "graphmvp_gin": "GraphMVP-GIN",
     "molebert_gin": "Mole-BERT-GIN",
+    "chemeleon": "CheMeleon",
+    "moljepa_cls": "Mol-JEPA",
 }
 
 COLOR = {
@@ -183,7 +189,7 @@ def choose_feature_order(
 def load_summary(path: Path) -> pd.DataFrame:
     if not path.exists():
         raise FileNotFoundError(path)
-    frame = pd.read_csv(path, sep="\t", low_memory=False)
+    frame = read_e6_tsv(path, ["auroc_mean", "auroc_ci95_low", "auroc_ci95_high", "n_split_seeds", "n_sampling_replicates_per_split_min", "n_sampling_replicates_per_split_max", "actual_n_train_mean"])
     frame["split_scheme"] = frame["split_scheme"].replace(
         {"scaffold_pair": "scaffold"}
     )
@@ -248,8 +254,9 @@ def plot_metric_panel(ax, subset: pd.DataFrame, feature_order: list[str], metric
         y = one[f"{metric}_mean"].to_numpy(dtype=float)
         y_low = one[f"{metric}_ci95_low"].to_numpy(dtype=float)
         y_high = one[f"{metric}_ci95_high"].to_numpy(dtype=float)
-        color = COLOR.get(feature)
-        marker = MARKER.get(feature, "o")
+        style = feature_style(feature)
+        color = style["color"]
+        marker = style["marker"] if feature in ("chemeleon", "moljepa_cls") else MARKER.get(feature, "o")
         label = DISPLAY_NAME.get(feature, feature)
         ax.plot(x, y, marker=marker, label=label, linewidth=1.8, markersize=5.5, color=color)
         if np.all(np.isfinite(y_low)) and np.all(np.isfinite(y_high)):

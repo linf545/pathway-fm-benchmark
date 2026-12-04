@@ -28,7 +28,7 @@ from common import (
     plot_full_dot_summary,
     plot_learning_curves,
     padded_limits,
-    read_tsv,
+    read_e6_tsv,
     resolve_paths,
     save_figure,
     set_panel_label,
@@ -47,13 +47,13 @@ def make_figure(
     paths = resolve_paths(__file__, project_root, output_dir)
     configure_matplotlib()
 
-    full = read_tsv(
+    full = read_e6_tsv(
         paths.project_root
         / "results/pmn_secondary_pathway/full/"
         "pmn_secondary_pathway_full_ensemble_repeated_runs.tsv",
         ["feature", "feature_type", "split_mode", "split_seed", "eval_set", "macro_auroc"],
     )
-    efficiency = read_tsv(
+    efficiency = read_e6_tsv(
         paths.project_root
         / "results/pmn_secondary_pathway/data_efficiency/"
         "pmn_secondary_pathway_data_efficiency_repeated_runs.tsv",
