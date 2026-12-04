@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +26,8 @@ MODEL_NAMES = {
     "molebert_gin": "Mole-BERT",
     "morgan_r2_2048": "Morgan (r=2)",
     "morgan_r3_2048": "Morgan (r=3)",
+    "chemeleon": "CheMeleon",
+    "moljepa_cls": "Mol-JEPA",
     "mw_logp_rings": "MW + logP + rings",
 }
 
@@ -43,13 +46,16 @@ def parse_args():
         "--matched",
         default=f"results/np_likeness/matched/full/{STAT_NAME}",
     )
+    p.add_argument("--original-e6", default=f"results/e6/np_likeness/full/{STAT_NAME}")
+    p.add_argument("--matched-e6", default=f"results/e6/np_likeness/matched/full/{STAT_NAME}")
     p.add_argument(
         "--output",
         default="results/np_likeness/matched/original_vs_matched_metrics.tsv",
     )
     p.add_argument(
         "--figure",
-        default="results/figures/supplementary/np_likeness_original_vs_matched.png",
+        default=None,
+        help="Optional legacy comparison-only plot; the manuscript uses make_e1_np_likeness_figure.py.",
     )
     return p.parse_args()
 
@@ -57,9 +63,52 @@ def parse_args():
 def load(path):
     df = pd.read_csv(path, sep="\t")
     df = df[df["feature_type"].ne("probability_ensemble")].copy()
-    return df[
-        ["feature", "split_mode", "auroc_mean", "auprc_mean"]
-    ].drop_duplicates(["feature", "split_mode"])
+    df = df[df["eval_set"].eq("test")].copy()
+    if df.duplicated(["feature", "split_mode"]).any():
+        raise ValueError(f"Duplicate E1 statistics: {path}")
+    if not df["n_split_replicates"].eq(5).all():
+        raise ValueError(f"Incomplete split replicates: {path}")
+    return df[["feature", "split_mode", "auroc_mean", "auprc_mean"]]
+
+
+
+NEW_FMS = {"chemeleon", "moljepa_cls"}
+SEEDS = set(range(2026, 2031))
+
+
+def load_extension(path):
+    d = load(path)
+    d = d[d.feature.isin(NEW_FMS)].copy()
+    expected = {(f, mode) for f in NEW_FMS for mode in ("random", "scaffold")}
+    if len(d) != len(expected) or set(zip(d.feature, d.split_mode)) != expected:
+        raise ValueError(f"Incomplete E6 E1 statistics: {path}")
+    return d
+
+
+def check_matched_extension(old_stats, new_stats):
+    old_dir, new_dir = Path(old_stats).parent, Path(new_stats).parent
+    config_name = "np_likeness_full_ensemble_config.json"
+    qc_name = "np_likeness_full_ensemble_split_qc.tsv"
+    runs_name = "np_likeness_full_ensemble_repeated_runs.tsv"
+    old, new = (json.loads((d / config_name).read_text()) for d in (old_dir, new_dir))
+    for k in ("script_version", "task_file", "split_dir", "split_modes", "split_seeds",
+              "C_grid", "threshold_grid", "max_iter", "tol", "class_weight"):
+        if old[k] != new[k]:
+            raise ValueError(f"E1 protocol mismatch: {k}: {old[k]} != {new[k]}")
+    if set(new["individual_features"]) != NEW_FMS:
+        raise ValueError("E1 extension must contain only CheMeleon and Mol-JEPA")
+    a, b = (pd.read_csv(d / qc_name, sep="\t") for d in (old_dir, new_dir))
+    pd.testing.assert_frame_equal(a, b, check_dtype=False)
+    r = pd.read_csv(new_dir / runs_name, sep="\t")
+    expected = {(f, mode, seed, part) for f in NEW_FMS
+                for mode in ("random", "scaffold") for seed in SEEDS
+                for part in ("validation", "test")}
+    keys = ["feature", "split_mode", "split_seed", "eval_set"]
+    if len(r) != len(expected) or set(r[keys].itertuples(index=False, name=None)) != expected:
+        raise ValueError("Missing, duplicate, or unexpected E1 extension runs")
+    if not np.isfinite(r[["auroc", "auprc"]].to_numpy()).all():
+        raise ValueError("Nonfinite E1 metrics")
+    print("PASS E1 extension: 20 test and 20 validation runs; original matched split QC identical")
 
 
 def main():
@@ -76,7 +125,13 @@ def main():
             ["feature", "split_mode"], keep="last"
         )
 
-    matched = load(args.matched)
+    check_matched_extension(args.matched, args.matched_e6)
+    original = pd.concat([original, load_extension(args.original_e6)], ignore_index=True)
+    matched = pd.concat([load(args.matched), load_extension(args.matched_e6)], ignore_index=True)
+    expected = {(f, mode) for f in MODEL_NAMES for mode in ("random", "scaffold")}
+    for table in (original, matched):
+        if len(table) != len(expected) or set(zip(table.feature, table.split_mode)) != expected:
+            raise ValueError("E1 comparison must contain all 13 representations including the three-descriptor control")
 
     comparison = original.merge(
         matched,
@@ -115,7 +170,10 @@ def main():
         ].to_string(index=False)
     )
 
-    # AUROC-only figure, two vertically stacked panels.
+    if args.figure is None:
+        return
+
+    # Optional legacy AUROC-only figure, two vertically stacked panels.
     n_models = comparison["feature"].nunique()
 
     fig, axs = plt.subplots(

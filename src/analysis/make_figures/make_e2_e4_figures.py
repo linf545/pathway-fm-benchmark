@@ -15,7 +15,8 @@ MODELS = {'morgan_r2_2048':'Morgan r2','morgan_r3_2048':'Morgan r3',
           'chemberta_77m_mlm':'ChemBERTa-77M','chemberta_100m_mlm':'ChemBERTa-100M',
           'molformer_c3_1_1b':'MolFormer','molclr_gcn':'MolCLR-GCN',
           'molclr_gin':'MolCLR-GIN','graphmvp_gin':'GraphMVP-GIN',
-          'molebert_gin':'Mole-BERT','nafm_graph_mean':'NaFM'}
+          'molebert_gin':'Mole-BERT','nafm_graph_mean':'NaFM',
+          'chemeleon':'CheMeleon','moljepa_cls':'Mol-JEPA'}
 SEEDS = set(range(2026,2031))
 MODES = ['random','scaffold','chemical_cluster']
 COLORS = ['#0072B2','#D55E00','#009E73']
@@ -72,7 +73,7 @@ def e4(root,out,dpi):
     d['ci95']=t.ppf(.975,d.n_runs-1)*d.auroc_sd/np.sqrt(d.n_runs)
     # Common ordering by chemical-cluster mean; offsets prevent overlap.
     order=d.loc[d.split_mode.eq('chemical_cluster')].sort_values('auroc_mean',ascending=False).feature.tolist()
-    y=np.arange(len(order)); fig,ax=plt.subplots(figsize=(7.5,4.9),layout='constrained')
+    y=np.arange(len(order)); fig,ax=plt.subplots(figsize=(7.5,5.6),layout='constrained')
     for mode,color,mark,off,label in zip(MODES,COLORS,['o','s','^'],[-.23,0,.23],['Random','Scaffold','Chemical cluster']):
         sub=d.loc[d.split_mode.eq(mode)].set_index('feature').loc[order]
         ax.errorbar(sub.auroc_mean,y+off,xerr=sub.ci95,fmt=mark,color=color,
@@ -81,7 +82,8 @@ def e4(root,out,dpi):
            xlabel='Test macro-AUROC',title='KEGG pathway prediction',
            xlim=(min(.84,np.floor((d.auroc_mean-d.ci95).min()*100)/100),1.0))
     ax.grid(axis='x',alpha=.2); ax.tick_params(axis='y',length=0)
-    ax.axhline(1.5,color='.75',linewidth=.7)
+    if set(order[:2])=={'morgan_r2_2048','morgan_r3_2048'}:
+        ax.axhline(1.5,color='.75',linewidth=.7)
     ax.legend(loc='lower center',bbox_to_anchor=(.5,1.08),ncol=3,frameon=False)
     save(fig,out/'supplementary/kegg_chemical_cluster_e4',dpi)
 

@@ -6,6 +6,30 @@ source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate plantfm_data
 mkdir -p logs/modeling/np_likeness
 
+if [[ "${1:-}" == "--extend-e6" ]]; then
+  # Reuse the original matched task/splits and the full-dataset E6 embeddings.
+  # The NP-likeness runner aligns the embeddings by InChIKey.
+  for f in chemeleon moljepa_cls; do
+    test -s "data/features/np_likeness/${f}.embeddings.npy"
+    test -s "data/features/np_likeness/${f}.metadata.tsv"
+  done
+  test -s results/np_likeness/matched/full/np_likeness_full_ensemble_config.json
+  test -s results/e6/np_likeness/full/np_likeness_full_ensemble_main_statistics.tsv
+  python src/modeling/np_likeness/run_np_likeness_full_ensemble.py \
+    --task-file data/tasks/np_likeness_matched/np_likeness_task.tsv \
+    --split-dir data/splits/np_likeness_matched \
+    --feature-dir data/features/np_likeness \
+    --output-dir results/e6/np_likeness/matched/full \
+    --fm-patterns chemeleon moljepa_cls --fp-radii --individual-only \
+    --split-mode both --split-seeds 2026 2027 2028 2029 2030 \
+    --C-grid 0.01 0.1 --threshold-grid 0.2 0.4 0.6 0.8 \
+    --max-iter 2000 --tol 0.001 --class-weight balanced --skip-predictions \
+    2>&1 | tee logs/modeling/np_likeness/E1_e6_matched.log
+  python src/analysis/compare_np_likeness_e1.py
+  python src/analysis/make_figures/make_e1_np_likeness_figure.py --project-root .
+  exit 0
+fi
+
 # STEP 1: Match NP/ZINC molecules by molecular weight, logP, exact ring count.
 # Also create new random/scaffold splits, 3-descriptor embedding features,
 # QC plots, and symlinks to the already extracted FM embeddings.
@@ -46,5 +70,5 @@ python src/modeling/np_likeness/run_np_likeness_full_ensemble.py \
   --skip-predictions \
   2>&1 | tee logs/modeling/np_likeness/E1_matched_full.log
 
-# STEP 4: Assemble original vs matched AUROC/AUPRC table and figure.
-python src/analysis/compare_np_likeness_e1.py
+# STEP 4: Extend the matched evaluation and generate the final comparison.
+bash additional_experiment/np_likeness/usage_E1.sh --extend-e6

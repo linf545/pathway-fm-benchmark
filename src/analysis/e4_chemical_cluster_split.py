@@ -38,6 +38,7 @@ DEFAULT_FEATURES = [
     "chemberta_77m_mlm", "chemberta_100m_mlm", "molformer_c3_1_1b",
     "nafm_graph_mean", "molclr_gcn", "molclr_gin",
     "graphmvp_gin", "molebert_gin",
+    "chemeleon", "moljepa_cls",
 ]
 SPLIT_NAMES = ("train", "validation", "test")
 TARGETS = (0.80, 0.10, 0.10)
@@ -213,19 +214,25 @@ def summarize_metrics(path: Path):
 
 def compare_with_original(root: Path, current_metrics: Path, output: Path):
     """Side-by-side individual-model ranks; different test sets are not paired."""
-    original_path = root / "results/kegg_pathway/full/kegg_pathway_full_ensemble_repeated_runs.tsv"
-    if not original_path.exists() or not current_metrics.exists():
-        print("Original KEGG full-run metrics unavailable; comparison not generated.", flush=True)
-        return
-    old = pd.read_csv(original_path, sep="\t")
+    original_path = root / "results/e6/consolidated/e6_all_models_per_seed.tsv"
+    if not current_metrics.exists():
+        raise FileNotFoundError(current_metrics)
+    original = pd.read_csv(original_path, sep="\t")
+    old = original.loc[original.task.eq("kegg_pathway") & original.condition.eq("all")].copy()
+    old = old.rename(columns={"split": "split_mode", "split_seed": "seed", "auroc": "macro_auroc"})
     current = pd.read_csv(current_metrics, sep="\t")
-    required = {"feature", "split_mode", "eval_set", "macro_auroc"}
-    if not required.issubset(old.columns):
-        raise RuntimeError(f"Unexpected KEGG reference metrics schema: {original_path}")
-    old = old.loc[old.eval_set.eq("test") & ~old.feature.str.startswith("ensemble_")]
-    current = current.loc[current.eval_set.eq("test")]
-    old = old[["feature", "split_mode", "macro_auroc"]]
-    current = current[["feature", "split_mode", "macro_auroc"]]
+    current = current.loc[current.eval_set.eq("test")].copy()
+    cols = ["feature", "split_mode", "seed", "macro_auroc"]
+    old, current = old[cols], current[cols]
+    keys = ["feature", "split_mode", "seed"]
+    seeds = set(range(2026, 2031))
+    expected_old = {(f, mode, seed) for f in DEFAULT_FEATURES for mode in ("random", "scaffold") for seed in seeds}
+    expected_new = {(f, "chemical_cluster", seed) for f in DEFAULT_FEATURES for seed in seeds}
+    for frame, expected in ((old, expected_old), (current, expected_new)):
+        if len(frame) != len(expected) or set(frame[keys].itertuples(index=False, name=None)) != expected:
+            raise ValueError("E4 comparison incomplete or duplicated; require all 12 representations across five seeds")
+        if not frame.macro_auroc.between(0, 1).all():
+            raise ValueError("Invalid macro-AUROC in E4 comparison")
     both = pd.concat([old, current], ignore_index=True)
     comparison = both.groupby(["split_mode", "feature"], as_index=False).agg(
         auroc_mean=("macro_auroc", "mean"), auroc_sd=("macro_auroc", "std"),
@@ -254,8 +261,8 @@ def main():
     parser.add_argument("--features", nargs="+", default=DEFAULT_FEATURES)
     parser.add_argument("--C-grid", nargs="+", type=float, default=[0.01, 0.1, 1.0])
     parser.add_argument("--max-iter", type=int, default=3000)
-    parser.add_argument("--output", type=Path, default=Path("results/e4_chemical_cluster"))
-    parser.add_argument("--split-dir", type=Path, default=Path("data/splits/kegg_pathway"))
+    parser.add_argument("--output", type=Path, default=Path("results/e4_chemical_cluster_min5"))
+    parser.add_argument("--split-dir", type=Path, default=Path("data/splits/kegg_pathway_cluster_min5"))
     parser.add_argument("--split-only", action="store_true", help="Write audited partitions only")
     parser.add_argument("--skip-missing-fm", action="store_true")
     parser.add_argument("--force", action="store_true", help="Recalculate completed metrics")
@@ -291,6 +298,11 @@ def main():
     )
     if len(task) > 20000:
         raise RuntimeError("Exact all-pairs E4 is restricted to <=20k compounds; NP-likeness needs a scalable strategy")
+    if (out / "metrics_by_seed.tsv").exists() and not args.force:
+        for seed in args.seeds:
+            path = split_dir / f"kegg_pathway_cluster_split_seed{seed}.tsv"
+            if not path.is_file():
+                raise FileNotFoundError(f"Existing E4 metrics require the original split file: {path}")
     fps = make_rdkit_fps(task.canonical_smiles)
     clusters, sizes = exact_similarity_components(fps, args.threshold)
     ids = task.internal_compound_id.astype(str).to_numpy()

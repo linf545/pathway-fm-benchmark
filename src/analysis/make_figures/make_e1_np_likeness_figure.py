@@ -18,6 +18,7 @@ MODELS = {
     'molformer_c3_1_1b': 'MolFormer', 'molclr_gcn': 'MolCLR-GCN',
     'molclr_gin': 'MolCLR-GIN', 'graphmvp_gin': 'GraphMVP-GIN',
     'molebert_gin': 'Mole-BERT', 'nafm_graph_mean': 'NaFM',
+    'chemeleon': 'CheMeleon', 'moljepa_cls': 'Mol-JEPA',
     'mw_logp_rings': 'MW + logP + rings',
 }
 PROPS = ['molecular_weight', 'logp', 'ring_count']
@@ -62,16 +63,20 @@ def main():
     desc=read_stats(base/'original_descriptors'/STAT)
     original=pd.concat([original.loc[original.feature.ne('mw_logp_rings')],
                         desc.loc[desc.feature.eq('mw_logp_rings')]],ignore_index=True)
-    matched=read_stats(base/'matched/full'/STAT)
+    new={'chemeleon','moljepa_cls'}
+    original_e6=read_stats(root/'results/e6/np_likeness/full'/STAT)
+    matched_e6=read_stats(root/'results/e6/np_likeness/matched/full'/STAT)
+    original=pd.concat([original, original_e6.loc[original_e6.feature.isin(new)]],ignore_index=True)
+    matched=pd.concat([read_stats(base/'matched/full'/STAT), matched_e6.loc[matched_e6.feature.isin(new)]],ignore_index=True)
     expected={(f,s) for f in MODELS for s in ['random','scaffold']}
     for d in [original,matched]:
-        assert set(zip(d.feature,d.split_mode))==expected, 'Missing E1 feature/split result'
+        assert len(d)==len(expected) and set(zip(d.feature,d.split_mode))==expected, 'Missing or duplicate E1 feature/split result'
     qc=json.loads((base/'matched/matching_qc.json').read_text())
     raw=[descriptor_data(root,'np_likeness'),descriptor_data(root,'np_likeness_matched')]
     assert [len(d) for d in raw]==[qc['n_original'],qc['n_matched']]
     plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.spines.top':False,
                          'axes.spines.right':False,'pdf.fonttype':42,'ps.fonttype':42})
-    fig=plt.figure(figsize=(10.6,8.4),layout='constrained')
+    fig=plt.figure(figsize=(10.6,9.0),layout='constrained')
     outer=fig.add_gridspec(2,1,height_ratios=[1,1.16])
     top=outer[0].subgridspec(2,3,hspace=.12)
     bottom=outer[1].subgridspec(1,2,wspace=.10)

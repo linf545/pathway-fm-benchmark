@@ -122,7 +122,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--fp-radii",
-        nargs="+",
+        nargs="*",
         type=int,
         default=[2, 3],
     )
@@ -160,6 +160,8 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Do not write the compressed validation/test probability archive.",
     )
+    parser.add_argument("--individual-only", action="store_true",
+                        help="Skip probability ensembles; evaluate selected representations only.")
     return parser.parse_args()
 
 
@@ -876,7 +878,7 @@ def aggregate_main_statistics(runs: pd.DataFrame) -> pd.DataFrame:
     metric_columns.extend(
         column
         for column in test.columns
-        if column.startswith("gain_vs_")
+        if column.startswith("gain_vs_") and test[column].notna().any()
     )
 
     rows = []
@@ -1136,7 +1138,7 @@ def main() -> None:
         if not feature.startswith("morgan_r")
     ]
 
-    for experiment in experiments:
+    for experiment in ([] if args.individual_only else experiments):
         split_task = experiment["task"]
         split_mode = experiment["split_mode"]
         split_seed = experiment["split_seed"]
