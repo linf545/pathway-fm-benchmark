@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Generate the main PlantCyc reaction-neighbor figure.
+"""Generate the main PlantCyc reaction-neighbor figure from E6-consolidated results.
 
-This figure focuses on full-data performance across negative-set difficulty
-and split scheme; sample efficiency is plotted separately.
+The input combines the original benchmark representations with CheMeleon and
+Mol-JEPA after the E6 split/protocol QC. It contains test AUROCs for five
+independent split seeds, three negative-set variants, and two split schemes.
+Sample-efficiency curves are generated separately.
 """
 from __future__ import annotations
 
@@ -27,7 +29,7 @@ from common import (
     feature_label,
     ordered_features,
     parse_formats,
-    read_e6_tsv,
+    read_tsv,
     resolve_paths,
     save_figure,
     set_panel_label,
@@ -35,6 +37,77 @@ from common import (
     uncertainty_half_width,
     write_source_data,
 )
+
+EXPECTED_FEATURES = {
+    "morgan_r2_2048",
+    "morgan_r3_2048",
+    "chemberta_77m_mlm",
+    "chemberta_100m_mlm",
+    "molformer_c3_1_1b",
+    "nafm_graph_mean",
+    "molclr_gcn",
+    "molclr_gin",
+    "graphmvp_gin",
+    "molebert_gin",
+    "chemeleon",
+    "moljepa_cls",
+}
+EXPECTED_SEEDS = {2026, 2027, 2028, 2029, 2030}
+EXPECTED_VARIANTS = {"easy", "mixed", "hard"}
+EXPECTED_SPLITS = {"random", "scaffold_pair"}
+
+
+def load_full_results(project_root: Path) -> pd.DataFrame:
+    result_path = project_root / "results/e6/consolidated/e6_all_models_per_seed.tsv"
+    qc_path = project_root / "results/e6/consolidated/e6_qc.tsv"
+
+    qc = read_tsv(qc_path, ["task", "conditions", "status"])
+    task_qc = qc.loc[qc["task"].eq("plantcyc_reaction_neighbor")]
+    if len(task_qc) != 1 or task_qc.iloc[0]["status"] != "PASS":
+        raise ValueError("E6 PlantCyc full-data QC is missing or did not pass")
+    if int(task_qc.iloc[0]["conditions"]) != 6:
+        raise ValueError("E6 PlantCyc QC does not report all six split/variant conditions")
+
+    data = read_tsv(
+        result_path,
+        ["task", "split", "condition", "split_seed", "feature", "auroc"],
+    )
+    data = data.loc[data["task"].eq("plantcyc_reaction_neighbor")].copy()
+    if data.empty:
+        raise ValueError(f"No PlantCyc rows found in {result_path}")
+
+    data["split_seed"] = pd.to_numeric(data["split_seed"], errors="raise").astype(int)
+    data["auroc"] = pd.to_numeric(data["auroc"], errors="raise")
+    data = data.rename(columns={"split": "split_scheme", "condition": "negative_variant"})
+    data["eval_set"] = "test"  # E6 consolidated per-seed table contains test-set metrics only.
+
+    features = set(data["feature"].astype(str))
+    missing_features = EXPECTED_FEATURES - features
+    if missing_features:
+        raise ValueError(f"E6 PlantCyc results are missing representations: {sorted(missing_features)}")
+    if not EXPECTED_VARIANTS.issubset(set(data["negative_variant"])):
+        raise ValueError("E6 PlantCyc results are missing a negative-set variant")
+    if not EXPECTED_SPLITS.issubset(set(data["split_scheme"])):
+        raise ValueError("E6 PlantCyc results are missing a split scheme")
+
+    assert_unique(
+        data,
+        ["feature", "negative_variant", "split_scheme", "split_seed"],
+        "E6 PlantCyc full-data test results",
+    )
+    assert_finite(data, ["auroc"], "E6 PlantCyc full-data test results")
+
+    observed_seeds = set(data["split_seed"])
+    if observed_seeds != EXPECTED_SEEDS:
+        raise ValueError(f"Unexpected PlantCyc split seeds: {sorted(observed_seeds)}")
+    counts = data.groupby(["feature", "negative_variant", "split_scheme"]).size()
+    if not counts.eq(len(EXPECTED_SEEDS)).all():
+        raise ValueError("Each PlantCyc representation/variant/split must have exactly five seeds")
+
+    expected_rows = len(EXPECTED_FEATURES) * len(EXPECTED_VARIANTS) * len(EXPECTED_SPLITS) * len(EXPECTED_SEEDS)
+    if len(data) != expected_rows:
+        raise ValueError(f"Expected {expected_rows} PlantCyc rows, found {len(data)}")
+    return data
 
 
 def plot_negative_panel(
@@ -70,9 +143,11 @@ def plot_negative_panel(
             sd = float(current["auroc"].std(ddof=1)) if len(current) > 1 else 0.0
             n = int(len(current))
             se = sd / np.sqrt(n) if n else 0.0
-            half_width = float(uncertainty_half_width(
-                pd.DataFrame({"sd": [sd], "se": [se], "n": [n]}), "ci95"
-            )[0])
+            half_width = float(
+                uncertainty_half_width(
+                    pd.DataFrame({"sd": [sd], "se": [se], "n": [n]}), "ci95"
+                )[0]
+            )
             ax.errorbar(
                 mean,
                 y_center,
@@ -123,42 +198,14 @@ def make_figure(
 ) -> list[Path]:
     paths = resolve_paths(__file__, project_root, output_dir)
     configure_matplotlib()
-
-    data = read_e6_tsv(
-        paths.project_root / "results/plantcyc_reaction_neighbor/full/reaction_neighbor_repeated_runs.tsv",
-        [
-            "feature",
-            "negative_variant",
-            "split_scheme",
-            "split_seed",
-            "eval_set",
-            "auroc",
-            "solver_converged",
-        ],
-    )
-    data = data[data["eval_set"] == "test"].copy()
-    
-    # Exclude RDKit descriptors from the manuscript figure and source-data files.
-    data = data[
-        data["feature"].astype(str) != "rdkit_descriptors"
-    ].copy()
-    
-    if not data["solver_converged"].all():
-        raise ValueError("At least one selected PlantCyc model did not converge")
-    assert_unique(
-        data,
-        ["feature", "negative_variant", "split_scheme", "split_seed"],
-        "PlantCyc test results",
-    )
-    assert_finite(data, ["auroc"], "PlantCyc test results")
-
+    data = load_full_results(paths.project_root)
     features = ordered_features(data["feature"])
     variants = [variant for variant in ("easy", "mixed", "hard") if variant in set(data["negative_variant"])]
 
     fig, axes = plt.subplots(
         1,
         len(variants),
-        figsize=(7.15, 4.8),
+        figsize=(7.35, 5.2),
         sharex=True,
         sharey=True,
         constrained_layout=True,
