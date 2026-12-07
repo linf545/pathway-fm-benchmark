@@ -1,0 +1,41 @@
+comparison_id	task	split	replicate	model_1	model_1_label	model_1_value	model_2	model_2_label	model_2_value	difference_model_1_minus_model_2
+np_likeness_random	np_likeness	random	2026	chemeleon	CheMeleon	0.9526257701302558	morgan_r2_2048	Morgan r2	0.9418968471434565	0.010728922986799394
+np_likeness_random	np_likeness	random	2027	chemeleon	CheMeleon	0.9526274288116396	morgan_r2_2048	Morgan r2	0.942082166983396	0.010545261828243668
+np_likeness_random	np_likeness	random	2028	chemeleon	CheMeleon	0.950684878994562	morgan_r2_2048	Morgan r2	0.9408809473261484	0.009803931668413646
+np_likeness_random	np_likeness	random	2029	chemeleon	CheMeleon	0.9525373803697316	morgan_r2_2048	Morgan r2	0.9416371394602012	0.010900240909530345
+np_likeness_random	np_likeness	random	2030	chemeleon	CheMeleon	0.9520652846785408	morgan_r2_2048	Morgan r2	0.9402131650363688	0.011852119642172032
+np_class_random_n10	np_classification	random	2026:2026	chemberta_77m_mlm	ChemBERTa-77M	0.8954878550847016	morgan_r2_2048	Morgan r2	0.8887148767887362	0.006772978295965459
+np_class_random_n10	np_classification	random	2026:2027	chemberta_77m_mlm	ChemBERTa-77M	0.9062693679828052	morgan_r2_2048	Morgan r2	0.8615038484254532	0.044765519557351974
+np_class_random_n10	np_classification	random	2026:2028	chemberta_77m_mlm	ChemBERTa-77M	0.9181284989459264	morgan_r2_2048	Morgan r2	0.8641395785462835	0.05398892039964287
+np_class_random_n10	np_classification	random	2026:2029	chemberta_77m_mlm	ChemBERTa-77M	0.8550084017204931	morgan_r2_2048	Morgan r2	0.81977575353831	0.03523264818218308
+np_class_random_n10	np_classification	random	2026:2030	chemberta_77m_mlm	ChemBERTa-77M	0.8945433220632069	morgan_r2_2048	Morgan r2	0.8366437237107744	0.05789959835243241
+pmn_random_n1	pmn_secondary_pathway	random	2026	graphmvp_gin	GraphMVP-GIN	0.6757665323671829	morgan_r2_2048	Morgan r2	0.6631879483766825	0.01257858399050038
+pmn_random_n1	pmn_secondary_pathway	random	2027	graphmvp_gin	GraphMVP-GIN	0.7349550806480977	morgan_r2_2048	Morgan r2	0.7037346491016655	0.03122043154643217
+pmn_random_n1	pmn_secondary_pathway	random	2028	graphmvp_gin	GraphMVP-GIN	0.7125490617564246	morgan_r2_2048	Morgan r2	0.6916219587276912	0.020927103028733463
+pmn_random_n1	pmn_secondary_pathway	random	2030	graphmvp_gin	GraphMVP-GIN	0.724932411498496	morgan_r2_2048	Morgan r2	0.6999077205512082	0.025024690947287764
+pmn_random_n1	pmn_secondary_pathway	random	2031	graphmvp_gin	GraphMVP-GIN	0.7505858773747385	morgan_r2_2048	Morgan r2	0.7064092460204014	0.044176631354337026
+pmn_random_ensemble	pmn_secondary_pathway	random	2026	ensemble_morgan_r2_plus_graphmvp_gin	Morgan r2 + GraphMVP-GIN	0.9235956818263912	morgan_r2_2048	Morgan r2	0.9159662518631342	0.007629429963256995
+pmn_random_ensemble	pmn_secondary_pathway	random	2027	ensemble_morgan_r2_plus_graphmvp_gin	Morgan r2 + GraphMVP-GIN	0.9357821114208448	morgan_r2_2048	Morgan r2	0.9220631652387926	0.01371894618205216
+pmn_random_ensemble	pmn_secondary_pathway	random	2028	ensemble_morgan_r2_plus_graphmvp_gin	Morgan r2 + GraphMVP-GIN	0.934843361218182	morgan_r2_2048	Morgan r2	0.9249795195419602	0.009863841676221785
+pmn_random_ensemble	pmn_secondary_pathway	random	2029	ensemble_morgan_r2_plus_graphmvp_gin	Morgan r2 + GraphMVP-GIN	0.9368086842798404	morgan_r2_2048	Morgan r2	0.913646179467679	0.023162504812161422
+pmn_random_ensemble	pmn_secondary_pathway	random	2030	ensemble_morgan_r2_plus_graphmvp_gin	Morgan r2 + GraphMVP-GIN	0.938212278934808	morgan_r2_2048	Morgan r2	0.9179714702304989	0.02024080870430911
+np_likeness_scaffold	np_likeness	scaffold	2026	chemeleon	CheMeleon	0.9448699336091768	morgan_r2_2048	Morgan r2	0.9245879025341726	0.02028203107500426
+np_likeness_scaffold	np_likeness	scaffold	2027	chemeleon	CheMeleon	0.944923579407632	morgan_r2_2048	Morgan r2	0.9243759996911132	0.020547579716518882
+np_likeness_scaffold	np_likeness	scaffold	2028	chemeleon	CheMeleon	0.9459739352236208	morgan_r2_2048	Morgan r2	0.9234526888312298	0.02252124639239106
+np_likeness_scaffold	np_likeness	scaffold	2029	chemeleon	CheMeleon	0.9498262947020236	morgan_r2_2048	Morgan r2	0.9363999516036724	0.013426343098351223
+np_likeness_scaffold	np_likeness	scaffold	2030	chemeleon	CheMeleon	0.9495665646238418	morgan_r2_2048	Morgan r2	0.9361779936963658	0.013388570927476029
+np_class_scaffold_n10	np_classification	scaffold	2026:2026	chemberta_77m_mlm	ChemBERTa-77M	0.9213605033069578	morgan_r2_2048	Morgan r2	0.8829565246965894	0.03840397861036848
+np_class_scaffold_n10	np_classification	scaffold	2026:2027	chemberta_77m_mlm	ChemBERTa-77M	0.9210840414752052	morgan_r2_2048	Morgan r2	0.8596719249782304	0.061412116496974756
+np_class_scaffold_n10	np_classification	scaffold	2026:2028	chemberta_77m_mlm	ChemBERTa-77M	0.8866396064601888	morgan_r2_2048	Morgan r2	0.8497075649171749	0.03693204154301388
+np_class_scaffold_n10	np_classification	scaffold	2026:2029	chemberta_77m_mlm	ChemBERTa-77M	0.9381215085918482	morgan_r2_2048	Morgan r2	0.9057993379136008	0.032322170678247386
+np_class_scaffold_n10	np_classification	scaffold	2026:2030	chemberta_77m_mlm	ChemBERTa-77M	0.8627948055257023	morgan_r2_2048	Morgan r2	0.8098741103345469	0.05292069519115539
+pmn_scaffold_n1	pmn_secondary_pathway	scaffold	2026	graphmvp_gin	GraphMVP-GIN	0.7235894273373928	morgan_r2_2048	Morgan r2	0.6949593336679095	0.028630093669483325
+pmn_scaffold_n1	pmn_secondary_pathway	scaffold	2027	graphmvp_gin	GraphMVP-GIN	0.6926305868067042	morgan_r2_2048	Morgan r2	0.7057673306955401	-0.0131367438888359
+pmn_scaffold_n1	pmn_secondary_pathway	scaffold	2028	graphmvp_gin	GraphMVP-GIN	0.719536918848274	morgan_r2_2048	Morgan r2	0.6980218646626224	0.021515054185651583
+pmn_scaffold_n1	pmn_secondary_pathway	scaffold	2030	graphmvp_gin	GraphMVP-GIN	0.7178339679869679	morgan_r2_2048	Morgan r2	0.6644315762721463	0.05340239171482153
+pmn_scaffold_n1	pmn_secondary_pathway	scaffold	2031	graphmvp_gin	GraphMVP-GIN	0.6932843596182018	morgan_r2_2048	Morgan r2	0.6901237678390608	0.0031605917791409643
+pmn_scaffold_ensemble	pmn_secondary_pathway	scaffold	2026	ensemble_morgan_r2_plus_graphmvp_gin	Morgan r2 + GraphMVP-GIN	0.9193427459447978	morgan_r2_2048	Morgan r2	0.9151195136885044	0.004223232256293397
+pmn_scaffold_ensemble	pmn_secondary_pathway	scaffold	2027	ensemble_morgan_r2_plus_graphmvp_gin	Morgan r2 + GraphMVP-GIN	0.9068606234624575	morgan_r2_2048	Morgan r2	0.892700390405673	0.014160233056784599
+pmn_scaffold_ensemble	pmn_secondary_pathway	scaffold	2028	ensemble_morgan_r2_plus_graphmvp_gin	Morgan r2 + GraphMVP-GIN	0.9046451229378164	morgan_r2_2048	Morgan r2	0.8852334560023031	0.019411666935513328
+pmn_scaffold_ensemble	pmn_secondary_pathway	scaffold	2029	ensemble_morgan_r2_plus_graphmvp_gin	Morgan r2 + GraphMVP-GIN	0.9357783900623304	morgan_r2_2048	Morgan r2	0.9177230160642764	0.018055373998054014
+pmn_scaffold_ensemble	pmn_secondary_pathway	scaffold	2030	ensemble_morgan_r2_plus_graphmvp_gin	Morgan r2 + GraphMVP-GIN	0.9199646980205513	morgan_r2_2048	Morgan r2	0.904820560091969	0.015144137928582269

@@ -3,7 +3,7 @@
 
 Comparisons
 -----------
-1. NP-likeness full data: MolFormer versus Morgan r2
+1. NP-likeness full data: CheMeleon versus Morgan r2
 2. NP-class sample efficiency at 10 training examples:
    ChemBERTa-77M versus Morgan r2
 3. PMN sample efficiency at one positive example per pathway:
@@ -26,7 +26,7 @@ from scipy.stats import t, ttest_rel
 
 
 LABELS = {
-    "molformer_c3_1_1b": "MolFormer",
+    "chemeleon": "CheMeleon",
     "chemberta_77m_mlm": "ChemBERTa-77M",
     "graphmvp_gin": "GraphMVP-GIN",
     "morgan_r2_2048": "Morgan r2",
@@ -108,19 +108,19 @@ def make_pair_table(
 def load_np_likeness(root: Path, split: str) -> tuple[pd.DataFrame, dict]:
     path = (
         root
-        / "results/np_likeness/full/"
-        "np_likeness_full_ensemble_repeated_runs.tsv"
+        / "results/e6/consolidated/e6_all_models_per_seed.tsv"
     )
     df = read_tsv(
         path,
-        ("feature", "split_mode", "split_seed", "eval_set", "auroc"),
+        ("task", "feature", "split", "condition", "split_seed", "auroc"),
     )
     df = df.loc[
-        (df["eval_set"].astype(str) == "test")
-        & (df["split_mode"].astype(str) == split)
+        (df["task"] == "np_likeness")
+        & (df["condition"] == "all")
+        & (df["split"] == split)
     ].copy()
 
-    model_1 = "molformer_c3_1_1b"
+    model_1 = "chemeleon"
     model_2 = "morgan_r2_2048"
     comparison_id = f"np_likeness_{split}"
 

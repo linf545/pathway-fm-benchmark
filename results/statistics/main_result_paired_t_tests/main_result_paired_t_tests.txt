@@ -1,0 +1,120 @@
+Main-result paired t-tests
+==========================
+
+Each focal comparison was tested separately under random and 
+scaffold splitting.
+All tests are two-sided paired t-tests on matched replicate-level 
+estimates.
+No multiplicity adjustment was applied.
+
+np_class_random_n10
+-------------------
+Split: random
+ChemBERTa-77M: 0.893887
+Morgan r2: 0.854156
+Mean paired difference: 0.039732
+95% CI: [0.014398, 0.065066]
+t(4) = 4.354333
+Two-sided P = 0.01211583
+Cohen dz = 1.947317
+Matched pairs = 5
+Matched replicates: 2026:2026,2026:2027,2026:2028,2026:2029,2026:2030
+Significant at alpha=0.05: True
+
+np_class_scaffold_n10
+---------------------
+Split: scaffold
+ChemBERTa-77M: 0.906000
+Morgan r2: 0.861602
+Mean paired difference: 0.044398
+95% CI: [0.029196, 0.059600]
+t(4) = 8.108594
+Two-sided P = 0.00125767
+Cohen dz = 3.626274
+Matched pairs = 5
+Matched replicates: 2026:2026,2026:2027,2026:2028,2026:2029,2026:2030
+Significant at alpha=0.05: True
+
+np_likeness_random
+------------------
+Split: random
+CheMeleon: 0.952108
+Morgan r2: 0.941342
+Mean paired difference: 0.010766
+95% CI: [0.009851, 0.011681]
+t(4) = 32.659399
+Two-sided P = 0.00000524
+Cohen dz = 14.605727
+Matched pairs = 5
+Matched replicates: 2026,2027,2028,2029,2030
+Significant at alpha=0.05: True
+
+np_likeness_scaffold
+--------------------
+Split: scaffold
+CheMeleon: 0.947032
+Morgan r2: 0.928999
+Mean paired difference: 0.018033
+95% CI: [0.012681, 0.023385]
+t(4) = 9.354936
+Two-sided P = 0.00072712
+Cohen dz = 4.183654
+Matched pairs = 5
+Matched replicates: 2026,2027,2028,2029,2030
+Significant at alpha=0.05: True
+
+pmn_random_ensemble
+-------------------
+Split: random
+Morgan r2 + GraphMVP-GIN: 0.933848
+Morgan r2: 0.918925
+Mean paired difference: 0.014923
+95% CI: [0.006677, 0.023169]
+t(4) = 5.024736
+Two-sided P = 0.00736074
+Cohen dz = 2.247130
+Matched pairs = 5
+Matched replicates: 2026,2027,2028,2029,2030
+Significant at alpha=0.05: True
+
+pmn_scaffold_ensemble
+---------------------
+Split: scaffold
+Morgan r2 + GraphMVP-GIN: 0.917318
+Morgan r2: 0.903119
+Mean paired difference: 0.014199
+95% CI: [0.006789, 0.021609]
+t(4) = 5.320260
+Two-sided P = 0.00600451
+Cohen dz = 2.379293
+Matched pairs = 5
+Matched replicates: 2026,2027,2028,2029,2030
+Significant at alpha=0.05: True
+
+pmn_random_n1
+-------------
+Split: random
+GraphMVP-GIN: 0.719758
+Morgan r2: 0.692972
+Mean paired difference: 0.026785
+95% CI: [0.012076, 0.041495]
+t(4) = 5.055766
+Two-sided P = 0.00720189
+Cohen dz = 2.261007
+Matched pairs = 5
+Matched replicates: 2026,2027,2028,2030,2031
+Significant at alpha=0.05: True
+
+pmn_scaffold_n1
+---------------
+Split: scaffold
+GraphMVP-GIN: 0.709375
+Morgan r2: 0.690661
+Mean paired difference: 0.018714
+95% CI: [-0.012733, 0.050162]
+t(4) = 1.652241
+Two-sided P = 0.17382935
+Cohen dz = 0.738905
+Matched pairs = 5
+Matched replicates: 2026,2027,2028,2030,2031
+Significant at alpha=0.05: False
