@@ -1,4 +1,436 @@
 task,split_mode,feature,label_index,label,n_split_seeds,positive_support_mean,positive_support_min,positive_support_max,auroc_mean,auroc_sd
+kegg_pathway,random,chemberta_100m_mlm,0,label_0_Carbohydrate_metabolism,5,47.4,47,48,0.9618565513713497,0.020501569385742578
+kegg_pathway,random,chemberta_100m_mlm,1,label_1_Energy_metabolism,5,18.0,18,18,0.8860553390494893,0.06496379836749028
+kegg_pathway,random,chemberta_100m_mlm,2,label_2_Lipid_metabolism,5,54.6,54,55,0.9814823624361202,0.008266621906767954
+kegg_pathway,random,chemberta_100m_mlm,3,label_3_Nucleotide_metabolism,5,15.0,15,15,0.9747861191231342,0.011062315205038677
+kegg_pathway,random,chemberta_100m_mlm,4,label_4_Amino_acid_metabolism,5,54.0,54,54,0.9138630426337784,0.007828383240146682
+kegg_pathway,random,chemberta_100m_mlm,5,label_5_Metabolism_of_other_amino_acids,5,23.4,23,24,0.910181436220534,0.025529287267345064
+kegg_pathway,random,chemberta_100m_mlm,6,label_6_Glycan_biosynthesis_and_metabolism,5,19.0,19,19,0.9716444532728306,0.01579145534947084
+kegg_pathway,random,chemberta_100m_mlm,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.0,37,37,0.8680644453460797,0.0220475992422137
+kegg_pathway,random,chemberta_100m_mlm,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,98.4,98,99,0.96187391508074,0.009698922337698031
+kegg_pathway,random,chemberta_100m_mlm,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,136.0,136,136,0.8987339582552437,0.013631445592012584
+kegg_pathway,random,chemberta_100m_mlm,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,95.6,95,96,0.95544085196421,0.006222230389728145
+kegg_pathway,random,chemberta_77m_mlm,0,label_0_Carbohydrate_metabolism,5,47.4,47,48,0.9737586209337372,0.01192986832954062
+kegg_pathway,random,chemberta_77m_mlm,1,label_1_Energy_metabolism,5,18.0,18,18,0.899475945819551,0.034668916385579084
+kegg_pathway,random,chemberta_77m_mlm,2,label_2_Lipid_metabolism,5,54.6,54,55,0.9884703537913136,0.003933005519834169
+kegg_pathway,random,chemberta_77m_mlm,3,label_3_Nucleotide_metabolism,5,15.0,15,15,0.9746588479269562,0.010465131778904839
+kegg_pathway,random,chemberta_77m_mlm,4,label_4_Amino_acid_metabolism,5,54.0,54,54,0.9193937074106195,0.014511482559592916
+kegg_pathway,random,chemberta_77m_mlm,5,label_5_Metabolism_of_other_amino_acids,5,23.4,23,24,0.9212485048249401,0.028858268108703174
+kegg_pathway,random,chemberta_77m_mlm,6,label_6_Glycan_biosynthesis_and_metabolism,5,19.0,19,19,0.9763781613702603,0.028082844286421414
+kegg_pathway,random,chemberta_77m_mlm,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.0,37,37,0.8862580173439525,0.02691764498672756
+kegg_pathway,random,chemberta_77m_mlm,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,98.4,98,99,0.9584040117287751,0.0054230609056142125
+kegg_pathway,random,chemberta_77m_mlm,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,136.0,136,136,0.9160788365748853,0.00877583724822434
+kegg_pathway,random,chemberta_77m_mlm,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,95.6,95,96,0.9460913594416482,0.014027420938911473
+kegg_pathway,random,chemeleon,0,label_0_Carbohydrate_metabolism,5,47.4,47,48,0.9795589242636144,0.00797218523338031
+kegg_pathway,random,chemeleon,1,label_1_Energy_metabolism,5,18.0,18,18,0.9248391770736533,0.07115596718419363
+kegg_pathway,random,chemeleon,2,label_2_Lipid_metabolism,5,54.6,54,55,0.9893516467246,0.005119206634751255
+kegg_pathway,random,chemeleon,3,label_3_Nucleotide_metabolism,5,15.0,15,15,0.9931966980819762,0.0015776391756911732
+kegg_pathway,random,chemeleon,4,label_4_Amino_acid_metabolism,5,54.0,54,54,0.951729555641835,0.010269924638571046
+kegg_pathway,random,chemeleon,5,label_5_Metabolism_of_other_amino_acids,5,23.4,23,24,0.9539968950945743,0.02820553599758789
+kegg_pathway,random,chemeleon,6,label_6_Glycan_biosynthesis_and_metabolism,5,19.0,19,19,0.9758324958277231,0.016888808023854306
+kegg_pathway,random,chemeleon,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.0,37,37,0.9441069478095315,0.014624908670395677
+kegg_pathway,random,chemeleon,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,98.4,98,99,0.980970730772847,0.011114551545794372
+kegg_pathway,random,chemeleon,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,136.0,136,136,0.9593057931446938,0.006439612496848754
+kegg_pathway,random,chemeleon,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,95.6,95,96,0.9821689766871808,0.01045146885764024
+kegg_pathway,random,graphmvp_gin,0,label_0_Carbohydrate_metabolism,5,47.4,47,48,0.9745141589378473,0.010182144594955063
+kegg_pathway,random,graphmvp_gin,1,label_1_Energy_metabolism,5,18.0,18,18,0.8947001308510696,0.01880309663775567
+kegg_pathway,random,graphmvp_gin,2,label_2_Lipid_metabolism,5,54.6,54,55,0.957998311409986,0.0032249363666371636
+kegg_pathway,random,graphmvp_gin,3,label_3_Nucleotide_metabolism,5,15.0,15,15,0.9726971692337791,0.009170552903838275
+kegg_pathway,random,graphmvp_gin,4,label_4_Amino_acid_metabolism,5,54.0,54,54,0.929602395693385,0.0073402670844055235
+kegg_pathway,random,graphmvp_gin,5,label_5_Metabolism_of_other_amino_acids,5,23.4,23,24,0.9339887675869679,0.02019242748917748
+kegg_pathway,random,graphmvp_gin,6,label_6_Glycan_biosynthesis_and_metabolism,5,19.0,19,19,0.9696581652423436,0.014735740641497788
+kegg_pathway,random,graphmvp_gin,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.0,37,37,0.8620682956783782,0.023772513263270834
+kegg_pathway,random,graphmvp_gin,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,98.4,98,99,0.9136606701698151,0.02457070808536015
+kegg_pathway,random,graphmvp_gin,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,136.0,136,136,0.8736612585505323,0.027445378575650308
+kegg_pathway,random,graphmvp_gin,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,95.6,95,96,0.9320340498853248,0.008331768097089891
+kegg_pathway,random,molclr_gcn,0,label_0_Carbohydrate_metabolism,5,47.4,47,48,0.9582586852929129,0.010810536332823705
+kegg_pathway,random,molclr_gcn,1,label_1_Energy_metabolism,5,18.0,18,18,0.863011550301021,0.03576688837311988
+kegg_pathway,random,molclr_gcn,2,label_2_Lipid_metabolism,5,54.6,54,55,0.9713532971521355,0.00548848617321731
+kegg_pathway,random,molclr_gcn,3,label_3_Nucleotide_metabolism,5,15.0,15,15,0.9754841815832934,0.017442830036294484
+kegg_pathway,random,molclr_gcn,4,label_4_Amino_acid_metabolism,5,54.0,54,54,0.9144587941538056,0.008625574336531102
+kegg_pathway,random,molclr_gcn,5,label_5_Metabolism_of_other_amino_acids,5,23.4,23,24,0.9155429114781102,0.022427080382394167
+kegg_pathway,random,molclr_gcn,6,label_6_Glycan_biosynthesis_and_metabolism,5,19.0,19,19,0.9608374248362646,0.02137056209737985
+kegg_pathway,random,molclr_gcn,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.0,37,37,0.8467000692734036,0.02390883819091817
+kegg_pathway,random,molclr_gcn,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,98.4,98,99,0.9151943916553309,0.009750948870386422
+kegg_pathway,random,molclr_gcn,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,136.0,136,136,0.8677271788176599,0.016029526029044075
+kegg_pathway,random,molclr_gcn,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,95.6,95,96,0.907557126030334,0.01204722356592742
+kegg_pathway,random,molclr_gin,0,label_0_Carbohydrate_metabolism,5,47.4,47,48,0.9643288913809552,0.009395463754242429
+kegg_pathway,random,molclr_gin,1,label_1_Energy_metabolism,5,18.0,18,18,0.8780663658435431,0.029158171335543496
+kegg_pathway,random,molclr_gin,2,label_2_Lipid_metabolism,5,54.6,54,55,0.9580994689275549,0.009233292233142554
+kegg_pathway,random,molclr_gin,3,label_3_Nucleotide_metabolism,5,15.0,15,15,0.9774238967811048,0.009817731753186535
+kegg_pathway,random,molclr_gin,4,label_4_Amino_acid_metabolism,5,54.0,54,54,0.9020656334517918,0.025072327412717654
+kegg_pathway,random,molclr_gin,5,label_5_Metabolism_of_other_amino_acids,5,23.4,23,24,0.9130179194605104,0.03067959480538059
+kegg_pathway,random,molclr_gin,6,label_6_Glycan_biosynthesis_and_metabolism,5,19.0,19,19,0.9565663994321196,0.026782634722496267
+kegg_pathway,random,molclr_gin,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.0,37,37,0.8615051458884257,0.024854879513322096
+kegg_pathway,random,molclr_gin,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,98.4,98,99,0.9308203844161149,0.006438785500986466
+kegg_pathway,random,molclr_gin,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,136.0,136,136,0.8662612419682711,0.025085822414253434
+kegg_pathway,random,molclr_gin,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,95.6,95,96,0.9276045519887604,0.021545782772171417
+kegg_pathway,random,molebert_gin,0,label_0_Carbohydrate_metabolism,5,47.4,47,48,0.9682745105058576,0.02016875511047508
+kegg_pathway,random,molebert_gin,1,label_1_Energy_metabolism,5,18.0,18,18,0.9005683230165358,0.025962860165866637
+kegg_pathway,random,molebert_gin,2,label_2_Lipid_metabolism,5,54.6,54,55,0.9812139199011585,0.005098758195323464
+kegg_pathway,random,molebert_gin,3,label_3_Nucleotide_metabolism,5,15.0,15,15,0.9791511853820115,0.012521796278038885
+kegg_pathway,random,molebert_gin,4,label_4_Amino_acid_metabolism,5,54.0,54,54,0.9296659067462494,0.009460623492727794
+kegg_pathway,random,molebert_gin,5,label_5_Metabolism_of_other_amino_acids,5,23.4,23,24,0.9407050176209839,0.006033094402347554
+kegg_pathway,random,molebert_gin,6,label_6_Glycan_biosynthesis_and_metabolism,5,19.0,19,19,0.9757112444297151,0.021452024554177287
+kegg_pathway,random,molebert_gin,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.0,37,37,0.8727678752132597,0.035600405037110254
+kegg_pathway,random,molebert_gin,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,98.4,98,99,0.9533559627194084,0.007138576132737191
+kegg_pathway,random,molebert_gin,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,136.0,136,136,0.9182820846566344,0.010779605945340581
+kegg_pathway,random,molebert_gin,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,95.6,95,96,0.9456481452609354,0.009540644554142646
+kegg_pathway,random,molformer_c3_1_1b,0,label_0_Carbohydrate_metabolism,5,47.4,47,48,0.9791153861775885,0.012191295873540104
+kegg_pathway,random,molformer_c3_1_1b,1,label_1_Energy_metabolism,5,18.0,18,18,0.9190214875620606,0.05392662202998306
+kegg_pathway,random,molformer_c3_1_1b,2,label_2_Lipid_metabolism,5,54.6,54,55,0.9871288242748223,0.0060029270625317965
+kegg_pathway,random,molformer_c3_1_1b,3,label_3_Nucleotide_metabolism,5,15.0,15,15,0.9820075544891129,0.011166429919007076
+kegg_pathway,random,molformer_c3_1_1b,4,label_4_Amino_acid_metabolism,5,54.0,54,54,0.9275739557326425,0.013049634127451993
+kegg_pathway,random,molformer_c3_1_1b,5,label_5_Metabolism_of_other_amino_acids,5,23.4,23,24,0.9353489377689908,0.018979297200794165
+kegg_pathway,random,molformer_c3_1_1b,6,label_6_Glycan_biosynthesis_and_metabolism,5,19.0,19,19,0.9771156036622319,0.018406557887470535
+kegg_pathway,random,molformer_c3_1_1b,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.0,37,37,0.8971834844394946,0.024695510936729875
+kegg_pathway,random,molformer_c3_1_1b,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,98.4,98,99,0.9722047188736097,0.007189135100728031
+kegg_pathway,random,molformer_c3_1_1b,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,136.0,136,136,0.9145902718759942,0.01709537043077783
+kegg_pathway,random,molformer_c3_1_1b,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,95.6,95,96,0.969608018521332,0.005686294644562672
+kegg_pathway,random,moljepa_cls,0,label_0_Carbohydrate_metabolism,5,47.4,47,48,0.981339673328111,0.0037441606120112575
+kegg_pathway,random,moljepa_cls,1,label_1_Energy_metabolism,5,18.0,18,18,0.9379347532182196,0.025553162711320153
+kegg_pathway,random,moljepa_cls,2,label_2_Lipid_metabolism,5,54.6,54,55,0.9857694663851699,0.009225756294647053
+kegg_pathway,random,moljepa_cls,3,label_3_Nucleotide_metabolism,5,15.0,15,15,0.9783827532802191,0.01673584966007598
+kegg_pathway,random,moljepa_cls,4,label_4_Amino_acid_metabolism,5,54.0,54,54,0.9474573744178796,0.010255375185582994
+kegg_pathway,random,moljepa_cls,5,label_5_Metabolism_of_other_amino_acids,5,23.4,23,24,0.9537804879048366,0.018756194518773472
+kegg_pathway,random,moljepa_cls,6,label_6_Glycan_biosynthesis_and_metabolism,5,19.0,19,19,0.9795934024135263,0.01568489045719291
+kegg_pathway,random,moljepa_cls,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.0,37,37,0.8971272332993289,0.02349687477197049
+kegg_pathway,random,moljepa_cls,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,98.4,98,99,0.9698071700882682,0.007949983413415499
+kegg_pathway,random,moljepa_cls,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,136.0,136,136,0.9259574697858719,0.007016591438731162
+kegg_pathway,random,moljepa_cls,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,95.6,95,96,0.9773285092675412,0.007503710206191607
+kegg_pathway,random,morgan_r2_2048,0,label_0_Carbohydrate_metabolism,5,47.4,47,48,0.9803751861266017,0.004542407410362375
+kegg_pathway,random,morgan_r2_2048,1,label_1_Energy_metabolism,5,18.0,18,18,0.925963990155072,0.01809567977454099
+kegg_pathway,random,morgan_r2_2048,2,label_2_Lipid_metabolism,5,54.6,54,55,0.9963157917194947,0.0018633892236627567
+kegg_pathway,random,morgan_r2_2048,3,label_3_Nucleotide_metabolism,5,15.0,15,15,0.9904052837401238,0.0037129996508519026
+kegg_pathway,random,morgan_r2_2048,4,label_4_Amino_acid_metabolism,5,54.0,54,54,0.9521462446524251,0.011323774663996778
+kegg_pathway,random,morgan_r2_2048,5,label_5_Metabolism_of_other_amino_acids,5,23.4,23,24,0.9679969356601085,0.015306321533471685
+kegg_pathway,random,morgan_r2_2048,6,label_6_Glycan_biosynthesis_and_metabolism,5,19.0,19,19,0.9832524557517187,0.0130834542591984
+kegg_pathway,random,morgan_r2_2048,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.0,37,37,0.9528858476526867,0.013597652613224766
+kegg_pathway,random,morgan_r2_2048,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,98.4,98,99,0.9780313293145456,0.01383187835763974
+kegg_pathway,random,morgan_r2_2048,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,136.0,136,136,0.9646304458367183,0.01022195211043
+kegg_pathway,random,morgan_r2_2048,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,95.6,95,96,0.9857973879841438,0.005445572705883345
+kegg_pathway,random,morgan_r3_2048,0,label_0_Carbohydrate_metabolism,5,47.4,47,48,0.9810417668107633,0.004732441236413282
+kegg_pathway,random,morgan_r3_2048,1,label_1_Energy_metabolism,5,18.0,18,18,0.9232035959088689,0.024876005245503156
+kegg_pathway,random,morgan_r3_2048,2,label_2_Lipid_metabolism,5,54.6,54,55,0.995873543549737,0.0019961823688806825
+kegg_pathway,random,morgan_r3_2048,3,label_3_Nucleotide_metabolism,5,15.0,15,15,0.990047629518973,0.002826740161239592
+kegg_pathway,random,morgan_r3_2048,4,label_4_Amino_acid_metabolism,5,54.0,54,54,0.9440346311512947,0.011355916478503971
+kegg_pathway,random,morgan_r3_2048,5,label_5_Metabolism_of_other_amino_acids,5,23.4,23,24,0.9644473266048037,0.016038052925809634
+kegg_pathway,random,morgan_r3_2048,6,label_6_Glycan_biosynthesis_and_metabolism,5,19.0,19,19,0.9816070577154962,0.015361608225887377
+kegg_pathway,random,morgan_r3_2048,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.0,37,37,0.9516859033802941,0.012971821238942654
+kegg_pathway,random,morgan_r3_2048,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,98.4,98,99,0.9725562011655333,0.010819548851357807
+kegg_pathway,random,morgan_r3_2048,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,136.0,136,136,0.9556541675413289,0.00957235950450636
+kegg_pathway,random,morgan_r3_2048,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,95.6,95,96,0.9788280323413175,0.005029990731198601
+kegg_pathway,random,nafm_graph_mean,0,label_0_Carbohydrate_metabolism,5,47.4,47,48,0.9733897407781334,0.012817677976849049
+kegg_pathway,random,nafm_graph_mean,1,label_1_Energy_metabolism,5,18.0,18,18,0.9038163454868464,0.04791819771938834
+kegg_pathway,random,nafm_graph_mean,2,label_2_Lipid_metabolism,5,54.6,54,55,0.9829953733049521,0.005527639303603233
+kegg_pathway,random,nafm_graph_mean,3,label_3_Nucleotide_metabolism,5,15.0,15,15,0.9627082804185632,0.030321724792518403
+kegg_pathway,random,nafm_graph_mean,4,label_4_Amino_acid_metabolism,5,54.0,54,54,0.9139305584743947,0.020443936723943238
+kegg_pathway,random,nafm_graph_mean,5,label_5_Metabolism_of_other_amino_acids,5,23.4,23,24,0.9381588862942667,0.02920497084276086
+kegg_pathway,random,nafm_graph_mean,6,label_6_Glycan_biosynthesis_and_metabolism,5,19.0,19,19,0.9682948066341354,0.02452037728858312
+kegg_pathway,random,nafm_graph_mean,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.0,37,37,0.8927671272126071,0.01987079390281086
+kegg_pathway,random,nafm_graph_mean,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,98.4,98,99,0.9576693546071393,0.012188646426038658
+kegg_pathway,random,nafm_graph_mean,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,136.0,136,136,0.9033690100564392,0.013080500845610946
+kegg_pathway,random,nafm_graph_mean,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,95.6,95,96,0.9394516214886874,0.016325142338219332
+kegg_pathway,scaffold,chemberta_100m_mlm,0,label_0_Carbohydrate_metabolism,5,44.8,23,101,0.9569876055250374,0.022974259487426936
+kegg_pathway,scaffold,chemberta_100m_mlm,1,label_1_Energy_metabolism,5,15.4,12,20,0.8934414446749944,0.09156743862464675
+kegg_pathway,scaffold,chemberta_100m_mlm,2,label_2_Lipid_metabolism,5,57.8,37,84,0.9768856273656763,0.013945510801104713
+kegg_pathway,scaffold,chemberta_100m_mlm,3,label_3_Nucleotide_metabolism,5,10.2,7,13,0.9725630506611849,0.028867711941565854
+kegg_pathway,scaffold,chemberta_100m_mlm,4,label_4_Amino_acid_metabolism,5,48.8,28,60,0.8936227687275012,0.018407219647848576
+kegg_pathway,scaffold,chemberta_100m_mlm,5,label_5_Metabolism_of_other_amino_acids,5,21.2,18,27,0.9279940381600215,0.00974184576293878
+kegg_pathway,scaffold,chemberta_100m_mlm,6,label_6_Glycan_biosynthesis_and_metabolism,5,13.4,1,32,0.9449625968142256,0.08361132541287847
+kegg_pathway,scaffold,chemberta_100m_mlm,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.8,30,44,0.8276617654809705,0.04898998071158028
+kegg_pathway,scaffold,chemberta_100m_mlm,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,101.6,83,124,0.9450212241789666,0.05216416176372359
+kegg_pathway,scaffold,chemberta_100m_mlm,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,132.8,122,139,0.8261977634604051,0.0228311344679111
+kegg_pathway,scaffold,chemberta_100m_mlm,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,88.2,81,94,0.9141183546955312,0.02427502984247121
+kegg_pathway,scaffold,chemberta_77m_mlm,0,label_0_Carbohydrate_metabolism,5,44.8,23,101,0.97295954236969,0.011646273369828875
+kegg_pathway,scaffold,chemberta_77m_mlm,1,label_1_Energy_metabolism,5,15.4,12,20,0.928308649521037,0.04446110110117774
+kegg_pathway,scaffold,chemberta_77m_mlm,2,label_2_Lipid_metabolism,5,57.8,37,84,0.9747432925031709,0.02372126276544476
+kegg_pathway,scaffold,chemberta_77m_mlm,3,label_3_Nucleotide_metabolism,5,10.2,7,13,0.9605895201709339,0.03396727906077747
+kegg_pathway,scaffold,chemberta_77m_mlm,4,label_4_Amino_acid_metabolism,5,48.8,28,60,0.9114257210738316,0.03147456098359955
+kegg_pathway,scaffold,chemberta_77m_mlm,5,label_5_Metabolism_of_other_amino_acids,5,21.2,18,27,0.9388351082642068,0.018598901868287037
+kegg_pathway,scaffold,chemberta_77m_mlm,6,label_6_Glycan_biosynthesis_and_metabolism,5,13.4,1,32,0.9625456164998605,0.04366498401956891
+kegg_pathway,scaffold,chemberta_77m_mlm,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.8,30,44,0.8778971475010777,0.03184235803658647
+kegg_pathway,scaffold,chemberta_77m_mlm,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,101.6,83,124,0.9413420636491521,0.028020614030552837
+kegg_pathway,scaffold,chemberta_77m_mlm,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,132.8,122,139,0.8669411713249904,0.027839530736987295
+kegg_pathway,scaffold,chemberta_77m_mlm,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,88.2,81,94,0.9179657834068671,0.019368315522606015
+kegg_pathway,scaffold,chemeleon,0,label_0_Carbohydrate_metabolism,5,44.8,23,101,0.9823677952468888,0.011299609739388048
+kegg_pathway,scaffold,chemeleon,1,label_1_Energy_metabolism,5,15.4,12,20,0.9306218560512038,0.04504428338026626
+kegg_pathway,scaffold,chemeleon,2,label_2_Lipid_metabolism,5,57.8,37,84,0.9824748616776955,0.01796911219237602
+kegg_pathway,scaffold,chemeleon,3,label_3_Nucleotide_metabolism,5,10.2,7,13,0.9919958022001255,0.008905737491621714
+kegg_pathway,scaffold,chemeleon,4,label_4_Amino_acid_metabolism,5,48.8,28,60,0.9364660999298353,0.006561455453347173
+kegg_pathway,scaffold,chemeleon,5,label_5_Metabolism_of_other_amino_acids,5,21.2,18,27,0.9519723537490374,0.02767438493876351
+kegg_pathway,scaffold,chemeleon,6,label_6_Glycan_biosynthesis_and_metabolism,5,13.4,1,32,0.9654434433779754,0.03383527174682028
+kegg_pathway,scaffold,chemeleon,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.8,30,44,0.9180183411816252,0.02257800363457668
+kegg_pathway,scaffold,chemeleon,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,101.6,83,124,0.9689811145883731,0.010138311634334408
+kegg_pathway,scaffold,chemeleon,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,132.8,122,139,0.919841389841455,0.027496754961379512
+kegg_pathway,scaffold,chemeleon,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,88.2,81,94,0.9677375629598928,0.00792990674654648
+kegg_pathway,scaffold,graphmvp_gin,0,label_0_Carbohydrate_metabolism,5,44.8,23,101,0.9816303340932542,0.017025230768172004
+kegg_pathway,scaffold,graphmvp_gin,1,label_1_Energy_metabolism,5,15.4,12,20,0.8873492571373228,0.051040833482250705
+kegg_pathway,scaffold,graphmvp_gin,2,label_2_Lipid_metabolism,5,57.8,37,84,0.9573944344037619,0.022651744571005265
+kegg_pathway,scaffold,graphmvp_gin,3,label_3_Nucleotide_metabolism,5,10.2,7,13,0.9689480335156528,0.021637755050777193
+kegg_pathway,scaffold,graphmvp_gin,4,label_4_Amino_acid_metabolism,5,48.8,28,60,0.9243477386728868,0.010654097443678939
+kegg_pathway,scaffold,graphmvp_gin,5,label_5_Metabolism_of_other_amino_acids,5,21.2,18,27,0.936916548422815,0.02515240005282035
+kegg_pathway,scaffold,graphmvp_gin,6,label_6_Glycan_biosynthesis_and_metabolism,5,13.4,1,32,0.9495221405014412,0.03747270516331487
+kegg_pathway,scaffold,graphmvp_gin,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.8,30,44,0.8364122764610695,0.056843725970266164
+kegg_pathway,scaffold,graphmvp_gin,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,101.6,83,124,0.9139976524638677,0.029227722980828864
+kegg_pathway,scaffold,graphmvp_gin,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,132.8,122,139,0.8295402359139649,0.03400394558323995
+kegg_pathway,scaffold,graphmvp_gin,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,88.2,81,94,0.8847311440516854,0.03927716593635009
+kegg_pathway,scaffold,molclr_gcn,0,label_0_Carbohydrate_metabolism,5,44.8,23,101,0.9627761882585529,0.019936703603710314
+kegg_pathway,scaffold,molclr_gcn,1,label_1_Energy_metabolism,5,15.4,12,20,0.869070406764525,0.04643734707135181
+kegg_pathway,scaffold,molclr_gcn,2,label_2_Lipid_metabolism,5,57.8,37,84,0.9646440822983775,0.017750201098958272
+kegg_pathway,scaffold,molclr_gcn,3,label_3_Nucleotide_metabolism,5,10.2,7,13,0.9614728494483187,0.01609819798166256
+kegg_pathway,scaffold,molclr_gcn,4,label_4_Amino_acid_metabolism,5,48.8,28,60,0.8995453472361788,0.0326142885717186
+kegg_pathway,scaffold,molclr_gcn,5,label_5_Metabolism_of_other_amino_acids,5,21.2,18,27,0.9177459024450905,0.030725828011207514
+kegg_pathway,scaffold,molclr_gcn,6,label_6_Glycan_biosynthesis_and_metabolism,5,13.4,1,32,0.94722942720415,0.056984281158677846
+kegg_pathway,scaffold,molclr_gcn,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.8,30,44,0.7731051347758249,0.11952599298259854
+kegg_pathway,scaffold,molclr_gcn,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,101.6,83,124,0.9029050135260279,0.030272532386914443
+kegg_pathway,scaffold,molclr_gcn,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,132.8,122,139,0.8149176858115876,0.050694915705812
+kegg_pathway,scaffold,molclr_gcn,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,88.2,81,94,0.8515226147678912,0.0593241518920457
+kegg_pathway,scaffold,molclr_gin,0,label_0_Carbohydrate_metabolism,5,44.8,23,101,0.9596758018775903,0.015969107334174962
+kegg_pathway,scaffold,molclr_gin,1,label_1_Energy_metabolism,5,15.4,12,20,0.860968711780487,0.030744832741225372
+kegg_pathway,scaffold,molclr_gin,2,label_2_Lipid_metabolism,5,57.8,37,84,0.9385653622569002,0.05240261001085629
+kegg_pathway,scaffold,molclr_gin,3,label_3_Nucleotide_metabolism,5,10.2,7,13,0.9403657776015587,0.07966869751561792
+kegg_pathway,scaffold,molclr_gin,4,label_4_Amino_acid_metabolism,5,48.8,28,60,0.9097200769745035,0.015112938688382302
+kegg_pathway,scaffold,molclr_gin,5,label_5_Metabolism_of_other_amino_acids,5,21.2,18,27,0.9271788637457989,0.02064538923839215
+kegg_pathway,scaffold,molclr_gin,6,label_6_Glycan_biosynthesis_and_metabolism,5,13.4,1,32,0.9583401589972474,0.03206595512319921
+kegg_pathway,scaffold,molclr_gin,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.8,30,44,0.8212039452742452,0.06241801458898723
+kegg_pathway,scaffold,molclr_gin,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,101.6,83,124,0.9080298712961461,0.019448482984385645
+kegg_pathway,scaffold,molclr_gin,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,132.8,122,139,0.8227425232495651,0.03554522569967312
+kegg_pathway,scaffold,molclr_gin,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,88.2,81,94,0.9016262545542926,0.025017745244435296
+kegg_pathway,scaffold,molebert_gin,0,label_0_Carbohydrate_metabolism,5,44.8,23,101,0.96837644121065,0.011176055303299877
+kegg_pathway,scaffold,molebert_gin,1,label_1_Energy_metabolism,5,15.4,12,20,0.8939790003124685,0.050823442853365194
+kegg_pathway,scaffold,molebert_gin,2,label_2_Lipid_metabolism,5,57.8,37,84,0.970492131572134,0.02247810842504211
+kegg_pathway,scaffold,molebert_gin,3,label_3_Nucleotide_metabolism,5,10.2,7,13,0.9810675618001945,0.01743228902108752
+kegg_pathway,scaffold,molebert_gin,4,label_4_Amino_acid_metabolism,5,48.8,28,60,0.913434241646699,0.0300307801880876
+kegg_pathway,scaffold,molebert_gin,5,label_5_Metabolism_of_other_amino_acids,5,21.2,18,27,0.9245313358531988,0.0555998881469203
+kegg_pathway,scaffold,molebert_gin,6,label_6_Glycan_biosynthesis_and_metabolism,5,13.4,1,32,0.9744135356166532,0.022076870118848357
+kegg_pathway,scaffold,molebert_gin,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.8,30,44,0.8075535297717271,0.07791831388599427
+kegg_pathway,scaffold,molebert_gin,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,101.6,83,124,0.9362223753759066,0.022506868171299266
+kegg_pathway,scaffold,molebert_gin,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,132.8,122,139,0.8613883557731972,0.027020468163978552
+kegg_pathway,scaffold,molebert_gin,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,88.2,81,94,0.9181225010683269,0.021563162986496506
+kegg_pathway,scaffold,molformer_c3_1_1b,0,label_0_Carbohydrate_metabolism,5,44.8,23,101,0.9792620380412644,0.014719362339057927
+kegg_pathway,scaffold,molformer_c3_1_1b,1,label_1_Energy_metabolism,5,15.4,12,20,0.9199471459064845,0.07193887221029226
+kegg_pathway,scaffold,molformer_c3_1_1b,2,label_2_Lipid_metabolism,5,57.8,37,84,0.9800182062553107,0.017414961168964013
+kegg_pathway,scaffold,molformer_c3_1_1b,3,label_3_Nucleotide_metabolism,5,10.2,7,13,0.9591187953408415,0.04940459895217891
+kegg_pathway,scaffold,molformer_c3_1_1b,4,label_4_Amino_acid_metabolism,5,48.8,28,60,0.9173071700673763,0.02670379380436114
+kegg_pathway,scaffold,molformer_c3_1_1b,5,label_5_Metabolism_of_other_amino_acids,5,21.2,18,27,0.9324761535266038,0.037559837413332964
+kegg_pathway,scaffold,molformer_c3_1_1b,6,label_6_Glycan_biosynthesis_and_metabolism,5,13.4,1,32,0.9536683476006133,0.05476202211981556
+kegg_pathway,scaffold,molformer_c3_1_1b,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.8,30,44,0.8546922052507284,0.04439058376151277
+kegg_pathway,scaffold,molformer_c3_1_1b,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,101.6,83,124,0.9390299828616655,0.033880560862586374
+kegg_pathway,scaffold,molformer_c3_1_1b,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,132.8,122,139,0.8499631947071803,0.036492215559656656
+kegg_pathway,scaffold,molformer_c3_1_1b,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,88.2,81,94,0.9468504638270321,0.023127712738405644
+kegg_pathway,scaffold,moljepa_cls,0,label_0_Carbohydrate_metabolism,5,44.8,23,101,0.9766676219668099,0.009794048799343523
+kegg_pathway,scaffold,moljepa_cls,1,label_1_Energy_metabolism,5,15.4,12,20,0.9321620687667673,0.0472414807576618
+kegg_pathway,scaffold,moljepa_cls,2,label_2_Lipid_metabolism,5,57.8,37,84,0.9819844646736314,0.011813992804991047
+kegg_pathway,scaffold,moljepa_cls,3,label_3_Nucleotide_metabolism,5,10.2,7,13,0.9771780542273879,0.015464190792527838
+kegg_pathway,scaffold,moljepa_cls,4,label_4_Amino_acid_metabolism,5,48.8,28,60,0.9283417649870694,0.0244328324027499
+kegg_pathway,scaffold,moljepa_cls,5,label_5_Metabolism_of_other_amino_acids,5,21.2,18,27,0.9304077472533931,0.020473426734224663
+kegg_pathway,scaffold,moljepa_cls,6,label_6_Glycan_biosynthesis_and_metabolism,5,13.4,1,32,0.9631718634232638,0.03571427847220094
+kegg_pathway,scaffold,moljepa_cls,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.8,30,44,0.8371686358355637,0.06543388374763917
+kegg_pathway,scaffold,moljepa_cls,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,101.6,83,124,0.9563873965375187,0.008723108995198018
+kegg_pathway,scaffold,moljepa_cls,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,132.8,122,139,0.8880122775896524,0.023042107872189667
+kegg_pathway,scaffold,moljepa_cls,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,88.2,81,94,0.9518631921447496,0.021795806062868357
+kegg_pathway,scaffold,morgan_r2_2048,0,label_0_Carbohydrate_metabolism,5,44.8,23,101,0.9847347755670393,0.008556072727166795
+kegg_pathway,scaffold,morgan_r2_2048,1,label_1_Energy_metabolism,5,15.4,12,20,0.9455188898573905,0.017203464498250626
+kegg_pathway,scaffold,morgan_r2_2048,2,label_2_Lipid_metabolism,5,57.8,37,84,0.9932436067576201,0.00472007387829054
+kegg_pathway,scaffold,morgan_r2_2048,3,label_3_Nucleotide_metabolism,5,10.2,7,13,0.98610209566655,0.010663733525762433
+kegg_pathway,scaffold,morgan_r2_2048,4,label_4_Amino_acid_metabolism,5,48.8,28,60,0.9182985844393052,0.02039041047061758
+kegg_pathway,scaffold,morgan_r2_2048,5,label_5_Metabolism_of_other_amino_acids,5,21.2,18,27,0.9380351175215198,0.009415928167222788
+kegg_pathway,scaffold,morgan_r2_2048,6,label_6_Glycan_biosynthesis_and_metabolism,5,13.4,1,32,0.9794163665619406,0.022942096550645195
+kegg_pathway,scaffold,morgan_r2_2048,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.8,30,44,0.922811784415493,0.033655320101787976
+kegg_pathway,scaffold,morgan_r2_2048,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,101.6,83,124,0.9597502100404206,0.0107360796583974
+kegg_pathway,scaffold,morgan_r2_2048,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,132.8,122,139,0.9355548623286396,0.021923640504230818
+kegg_pathway,scaffold,morgan_r2_2048,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,88.2,81,94,0.9666630473715975,0.014701932472288735
+kegg_pathway,scaffold,morgan_r3_2048,0,label_0_Carbohydrate_metabolism,5,44.8,23,101,0.982872223932701,0.010759651618001293
+kegg_pathway,scaffold,morgan_r3_2048,1,label_1_Energy_metabolism,5,15.4,12,20,0.9426585511845584,0.024529574923079545
+kegg_pathway,scaffold,morgan_r3_2048,2,label_2_Lipid_metabolism,5,57.8,37,84,0.9928715514906866,0.0049424040941127316
+kegg_pathway,scaffold,morgan_r3_2048,3,label_3_Nucleotide_metabolism,5,10.2,7,13,0.9839830271410579,0.01690127743764532
+kegg_pathway,scaffold,morgan_r3_2048,4,label_4_Amino_acid_metabolism,5,48.8,28,60,0.9290768863764406,0.011991447107210895
+kegg_pathway,scaffold,morgan_r3_2048,5,label_5_Metabolism_of_other_amino_acids,5,21.2,18,27,0.9350281189561084,0.0045755497908261285
+kegg_pathway,scaffold,morgan_r3_2048,6,label_6_Glycan_biosynthesis_and_metabolism,5,13.4,1,32,0.9803156207085019,0.02221522366653618
+kegg_pathway,scaffold,morgan_r3_2048,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.8,30,44,0.9143677701148583,0.04225598167549538
+kegg_pathway,scaffold,morgan_r3_2048,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,101.6,83,124,0.9585371514908676,0.010508893881926024
+kegg_pathway,scaffold,morgan_r3_2048,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,132.8,122,139,0.9190497730683438,0.020527242323855544
+kegg_pathway,scaffold,morgan_r3_2048,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,88.2,81,94,0.9562423717660697,0.013095178068831547
+kegg_pathway,scaffold,nafm_graph_mean,0,label_0_Carbohydrate_metabolism,5,44.8,23,101,0.9742886349229867,0.020077437103962356
+kegg_pathway,scaffold,nafm_graph_mean,1,label_1_Energy_metabolism,5,15.4,12,20,0.8732930657029048,0.05159419812686695
+kegg_pathway,scaffold,nafm_graph_mean,2,label_2_Lipid_metabolism,5,57.8,37,84,0.9766415267582718,0.01995711319624487
+kegg_pathway,scaffold,nafm_graph_mean,3,label_3_Nucleotide_metabolism,5,10.2,7,13,0.9618280156477199,0.013690513509603845
+kegg_pathway,scaffold,nafm_graph_mean,4,label_4_Amino_acid_metabolism,5,48.8,28,60,0.885551444838185,0.010904293685650926
+kegg_pathway,scaffold,nafm_graph_mean,5,label_5_Metabolism_of_other_amino_acids,5,21.2,18,27,0.9200972991301073,0.04247483631136254
+kegg_pathway,scaffold,nafm_graph_mean,6,label_6_Glycan_biosynthesis_and_metabolism,5,13.4,1,32,0.9494997354780489,0.05308478326204675
+kegg_pathway,scaffold,nafm_graph_mean,7,label_7_Metabolism_of_cofactors_and_vitamins,5,37.8,30,44,0.833870168167166,0.06428761071110792
+kegg_pathway,scaffold,nafm_graph_mean,8,label_8_Metabolism_of_terpenoids_and_polyketides,5,101.6,83,124,0.9261572649221629,0.02696943342905486
+kegg_pathway,scaffold,nafm_graph_mean,9,label_9_Biosynthesis_of_other_secondary_metabolites,5,132.8,122,139,0.8342548271178757,0.028235283680252517
+kegg_pathway,scaffold,nafm_graph_mean,10,label_10_Xenobiotics_biodegradation_and_metabolism,5,88.2,81,94,0.8914926328937662,0.053076969707118136
+np_classification,random,chemberta_100m_mlm,0,Alkaloids,5,856.0,856,856,0.9796179849620839,0.0015762333569657111
+np_classification,random,chemberta_100m_mlm,1,Amino acids and peptides,5,403.0,403,403,0.9886155943196849,0.002039122148754976
+np_classification,random,chemberta_100m_mlm,2,Carbohydrates,5,95.0,95,95,0.9954140681850641,0.0019649073927509603
+np_classification,random,chemberta_100m_mlm,3,Fatty acids,5,2421.0,2421,2421,0.9987802552531413,0.0002607784005150394
+np_classification,random,chemberta_100m_mlm,4,Polyketides,5,769.0,769,769,0.9623611697805166,0.0024143665485911996
+np_classification,random,chemberta_100m_mlm,5,Shikimates and phenylpropanoids,5,988.0,988,988,0.9904775802176513,0.0007746757105251488
+np_classification,random,chemberta_100m_mlm,6,Terpenoids,5,2302.0,2302,2302,0.9908057409288539,0.0004840065843337918
+np_classification,random,chemberta_77m_mlm,0,Alkaloids,5,856.0,856,856,0.9902078762894331,0.0016974851963344653
+np_classification,random,chemberta_77m_mlm,1,Amino acids and peptides,5,403.0,403,403,0.9927401573383314,0.0008238188064099513
+np_classification,random,chemberta_77m_mlm,2,Carbohydrates,5,95.0,95,95,0.9979211240402336,0.001567543698411087
+np_classification,random,chemberta_77m_mlm,3,Fatty acids,5,2421.0,2421,2421,0.9991460886343576,0.00011673492191125428
+np_classification,random,chemberta_77m_mlm,4,Polyketides,5,769.0,769,769,0.9758312051294086,0.0020160225086730786
+np_classification,random,chemberta_77m_mlm,5,Shikimates and phenylpropanoids,5,988.0,988,988,0.9932771404679703,0.0010494885933352049
+np_classification,random,chemberta_77m_mlm,6,Terpenoids,5,2302.0,2302,2302,0.9938692453919475,0.000870462549810726
+np_classification,random,chemeleon,0,Alkaloids,5,856.0,856,856,0.997164050969268,0.0009144523055514332
+np_classification,random,chemeleon,1,Amino acids and peptides,5,403.0,403,403,0.9980359923371109,0.0006044136182704135
+np_classification,random,chemeleon,2,Carbohydrates,5,95.0,95,95,0.9956597139573315,0.005472402569742244
+np_classification,random,chemeleon,3,Fatty acids,5,2421.0,2421,2421,0.9996602637812666,0.00018464335457162213
+np_classification,random,chemeleon,4,Polyketides,5,769.0,769,769,0.9949861080050837,0.0007902884313572453
+np_classification,random,chemeleon,5,Shikimates and phenylpropanoids,5,988.0,988,988,0.9977642903861825,0.0009901989501058688
+np_classification,random,chemeleon,6,Terpenoids,5,2302.0,2302,2302,0.9983502666422922,0.0002765664761178344
+np_classification,random,graphmvp_gin,0,Alkaloids,5,856.0,856,856,0.9889081639759671,0.0015597627552343474
+np_classification,random,graphmvp_gin,1,Amino acids and peptides,5,403.0,403,403,0.9875607950464371,0.0025628141888743607
+np_classification,random,graphmvp_gin,2,Carbohydrates,5,95.0,95,95,0.9971197149094471,0.0009191432114020703
+np_classification,random,graphmvp_gin,3,Fatty acids,5,2421.0,2421,2421,0.9977748735146079,0.00025559844785974744
+np_classification,random,graphmvp_gin,4,Polyketides,5,769.0,769,769,0.9446288550400931,0.0033973804072695603
+np_classification,random,graphmvp_gin,5,Shikimates and phenylpropanoids,5,988.0,988,988,0.9899913481201825,0.001641325240569609
+np_classification,random,graphmvp_gin,6,Terpenoids,5,2302.0,2302,2302,0.9860719686047469,0.0011031415835036581
+np_classification,random,molclr_gcn,0,Alkaloids,5,856.0,856,856,0.9750695778186718,0.0025830135464555066
+np_classification,random,molclr_gcn,1,Amino acids and peptides,5,403.0,403,403,0.98090949556432,0.0019445799391192408
+np_classification,random,molclr_gcn,2,Carbohydrates,5,95.0,95,95,0.9937981923409117,0.0027819525567890726
+np_classification,random,molclr_gcn,3,Fatty acids,5,2421.0,2421,2421,0.9972605610142121,0.0007238456092059421
+np_classification,random,molclr_gcn,4,Polyketides,5,769.0,769,769,0.9317900196669051,0.003969744184971531
+np_classification,random,molclr_gcn,5,Shikimates and phenylpropanoids,5,988.0,988,988,0.9886206786432812,0.0009645762473249566
+np_classification,random,molclr_gcn,6,Terpenoids,5,2302.0,2302,2302,0.9837223031561727,0.0011448690932156923
+np_classification,random,molclr_gin,0,Alkaloids,5,856.0,856,856,0.9673680365260111,0.0024982836912934175
+np_classification,random,molclr_gin,1,Amino acids and peptides,5,403.0,403,403,0.9832308687401345,0.004449610576276786
+np_classification,random,molclr_gin,2,Carbohydrates,5,95.0,95,95,0.994852864167137,0.00360270446396561
+np_classification,random,molclr_gin,3,Fatty acids,5,2421.0,2421,2421,0.9980081913041051,0.0005110526409012245
+np_classification,random,molclr_gin,4,Polyketides,5,769.0,769,769,0.9508576224672073,0.0026217271553745395
+np_classification,random,molclr_gin,5,Shikimates and phenylpropanoids,5,988.0,988,988,0.9890696538420141,0.0011531503555704463
+np_classification,random,molclr_gin,6,Terpenoids,5,2302.0,2302,2302,0.9859468926702739,0.0013544130375280354
+np_classification,random,molebert_gin,0,Alkaloids,5,856.0,856,856,0.9857457550164336,0.0024502333092667633
+np_classification,random,molebert_gin,1,Amino acids and peptides,5,403.0,403,403,0.9893129612951979,0.0012451389278463308
+np_classification,random,molebert_gin,2,Carbohydrates,5,95.0,95,95,0.9968718928734163,0.0014396727827202598
+np_classification,random,molebert_gin,3,Fatty acids,5,2421.0,2421,2421,0.9992881579241555,7.172463091190527e-05
+np_classification,random,molebert_gin,4,Polyketides,5,769.0,769,769,0.978405977561138,0.0018796261781242813
+np_classification,random,molebert_gin,5,Shikimates and phenylpropanoids,5,988.0,988,988,0.9932720250366358,0.0015910599032479599
+np_classification,random,molebert_gin,6,Terpenoids,5,2302.0,2302,2302,0.9931789484198406,0.0007169631129548645
+np_classification,random,molformer_c3_1_1b,0,Alkaloids,5,856.0,856,856,0.9888383182927386,0.0005292440659347143
+np_classification,random,molformer_c3_1_1b,1,Amino acids and peptides,5,403.0,403,403,0.9926154033151311,0.0014222388908792976
+np_classification,random,molformer_c3_1_1b,2,Carbohydrates,5,95.0,95,95,0.9943172312484274,0.00504091857184826
+np_classification,random,molformer_c3_1_1b,3,Fatty acids,5,2421.0,2421,2421,0.9993731034249626,0.00024053768214641374
+np_classification,random,molformer_c3_1_1b,4,Polyketides,5,769.0,769,769,0.9728761261074712,0.0029312156197937957
+np_classification,random,molformer_c3_1_1b,5,Shikimates and phenylpropanoids,5,988.0,988,988,0.99329434960691,0.0008370294911698592
+np_classification,random,molformer_c3_1_1b,6,Terpenoids,5,2302.0,2302,2302,0.9936340841030434,0.0009773016633781231
+np_classification,random,moljepa_cls,0,Alkaloids,5,856.0,856,856,0.9943906148295175,0.0005639366605300476
+np_classification,random,moljepa_cls,1,Amino acids and peptides,5,403.0,403,403,0.9953780905087767,0.0012573114629261825
+np_classification,random,moljepa_cls,2,Carbohydrates,5,95.0,95,95,0.9965707523751878,0.004935793063504869
+np_classification,random,moljepa_cls,3,Fatty acids,5,2421.0,2421,2421,0.999261328209743,0.00012574673023557655
+np_classification,random,moljepa_cls,4,Polyketides,5,769.0,769,769,0.9762417161100206,0.001463599565999875
+np_classification,random,moljepa_cls,5,Shikimates and phenylpropanoids,5,988.0,988,988,0.9949600878080052,0.000988810014141026
+np_classification,random,moljepa_cls,6,Terpenoids,5,2302.0,2302,2302,0.9940380523585075,0.0007222568485638354
+np_classification,random,morgan_r2_2048,0,Alkaloids,5,856.0,856,856,0.9962809684910923,0.0008971349696596098
+np_classification,random,morgan_r2_2048,1,Amino acids and peptides,5,403.0,403,403,0.9972598860717943,0.0009895685518233417
+np_classification,random,morgan_r2_2048,2,Carbohydrates,5,95.0,95,95,0.9988335226229419,0.0010079173060632148
+np_classification,random,morgan_r2_2048,3,Fatty acids,5,2421.0,2421,2421,0.9994846955021999,0.00010303116311708165
+np_classification,random,morgan_r2_2048,4,Polyketides,5,769.0,769,769,0.9939403293033203,0.0008065256941664979
+np_classification,random,morgan_r2_2048,5,Shikimates and phenylpropanoids,5,988.0,988,988,0.9975266150274222,0.0009471069140986094
+np_classification,random,morgan_r2_2048,6,Terpenoids,5,2302.0,2302,2302,0.9974372233142548,0.0007469774789697735
+np_classification,random,morgan_r3_2048,0,Alkaloids,5,856.0,856,856,0.9950202974368041,0.0008152008374396391
+np_classification,random,morgan_r3_2048,1,Amino acids and peptides,5,403.0,403,403,0.997016722582248,0.0011278858157716721
+np_classification,random,morgan_r3_2048,2,Carbohydrates,5,95.0,95,95,0.9989347188879293,0.0005924859984645896
+np_classification,random,morgan_r3_2048,3,Fatty acids,5,2421.0,2421,2421,0.9995091367920926,0.00011734802499639662
+np_classification,random,morgan_r3_2048,4,Polyketides,5,769.0,769,769,0.9924146854813699,0.0008717179249687943
+np_classification,random,morgan_r3_2048,5,Shikimates and phenylpropanoids,5,988.0,988,988,0.997209073888118,0.000982449409137082
+np_classification,random,morgan_r3_2048,6,Terpenoids,5,2302.0,2302,2302,0.9968339957771952,0.0007839742243019818
+np_classification,random,nafm_graph_mean,0,Alkaloids,5,856.0,856,856,0.9856048247764001,0.001132422025399568
+np_classification,random,nafm_graph_mean,1,Amino acids and peptides,5,403.0,403,403,0.9886089826235944,0.00187779213354183
+np_classification,random,nafm_graph_mean,2,Carbohydrates,5,95.0,95,95,0.9965470855067634,0.0012790014944617646
+np_classification,random,nafm_graph_mean,3,Fatty acids,5,2421.0,2421,2421,0.9990758246951345,0.0001975812108257149
+np_classification,random,nafm_graph_mean,4,Polyketides,5,769.0,769,769,0.9664672735153881,0.003083898885172957
+np_classification,random,nafm_graph_mean,5,Shikimates and phenylpropanoids,5,988.0,988,988,0.9918158421064458,0.0005802486293227131
+np_classification,random,nafm_graph_mean,6,Terpenoids,5,2302.0,2302,2302,0.9924860208325873,0.0012181154358116607
+np_classification,scaffold,chemberta_100m_mlm,0,Alkaloids,5,870.0,736,969,0.9726328278346417,0.004244255776765857
+np_classification,scaffold,chemberta_100m_mlm,1,Amino acids and peptides,5,372.2,237,452,0.9807316205015992,0.005734480800227482
+np_classification,scaffold,chemberta_100m_mlm,2,Carbohydrates,5,79.0,47,180,0.9939401491225806,0.006138872233097416
+np_classification,scaffold,chemberta_100m_mlm,3,Fatty acids,5,2387.8,2142,2599,0.9964660411884768,0.004176883455386427
+np_classification,scaffold,chemberta_100m_mlm,4,Polyketides,5,681.2,629,737,0.9416199915816001,0.003726558221387273
+np_classification,scaffold,chemberta_100m_mlm,5,Shikimates and phenylpropanoids,5,1030.4,808,1423,0.9870092676406077,0.0022670579021328817
+np_classification,scaffold,chemberta_100m_mlm,6,Terpenoids,5,2372.0,2218,2527,0.9901558532365881,0.0015167330137479849
+np_classification,scaffold,chemberta_77m_mlm,0,Alkaloids,5,870.0,736,969,0.9874180808302757,0.0023909310659526984
+np_classification,scaffold,chemberta_77m_mlm,1,Amino acids and peptides,5,372.2,237,452,0.9879097465675686,0.004685175805817881
+np_classification,scaffold,chemberta_77m_mlm,2,Carbohydrates,5,79.0,47,180,0.9975231678328035,0.0015143741960032629
+np_classification,scaffold,chemberta_77m_mlm,3,Fatty acids,5,2387.8,2142,2599,0.9982079254454824,0.0017972705514450312
+np_classification,scaffold,chemberta_77m_mlm,4,Polyketides,5,681.2,629,737,0.9632984950980029,0.00420195199931236
+np_classification,scaffold,chemberta_77m_mlm,5,Shikimates and phenylpropanoids,5,1030.4,808,1423,0.9920769711829424,0.001550371691929039
+np_classification,scaffold,chemberta_77m_mlm,6,Terpenoids,5,2372.0,2218,2527,0.993227392785608,0.0011658496355705847
+np_classification,scaffold,chemeleon,0,Alkaloids,5,870.0,736,969,0.99601777303661,0.0008759977674827585
+np_classification,scaffold,chemeleon,1,Amino acids and peptides,5,372.2,237,452,0.9967861598128616,0.0011996965109691944
+np_classification,scaffold,chemeleon,2,Carbohydrates,5,79.0,47,180,0.9987777898848226,0.001023391170354734
+np_classification,scaffold,chemeleon,3,Fatty acids,5,2387.8,2142,2599,0.9995009277595195,0.00022517739192775136
+np_classification,scaffold,chemeleon,4,Polyketides,5,681.2,629,737,0.9906013784267704,0.001790607584931392
+np_classification,scaffold,chemeleon,5,Shikimates and phenylpropanoids,5,1030.4,808,1423,0.9974956372949322,0.0004836242740308976
+np_classification,scaffold,chemeleon,6,Terpenoids,5,2372.0,2218,2527,0.998290445589066,0.0003375532090082822
+np_classification,scaffold,graphmvp_gin,0,Alkaloids,5,870.0,736,969,0.9886086050002156,0.002693121121310157
+np_classification,scaffold,graphmvp_gin,1,Amino acids and peptides,5,372.2,237,452,0.9839321499852444,0.004219514266317405
+np_classification,scaffold,graphmvp_gin,2,Carbohydrates,5,79.0,47,180,0.995379088290625,0.003195792056016685
+np_classification,scaffold,graphmvp_gin,3,Fatty acids,5,2387.8,2142,2599,0.9966119818480103,0.00342195299163307
+np_classification,scaffold,graphmvp_gin,4,Polyketides,5,681.2,629,737,0.9314693628146834,0.006372913706769094
+np_classification,scaffold,graphmvp_gin,5,Shikimates and phenylpropanoids,5,1030.4,808,1423,0.98980634279569,0.003460816682587735
+np_classification,scaffold,graphmvp_gin,6,Terpenoids,5,2372.0,2218,2527,0.9869968443147791,0.0016229591509693848
+np_classification,scaffold,molclr_gcn,0,Alkaloids,5,870.0,736,969,0.9724574141041582,0.004938920295304922
+np_classification,scaffold,molclr_gcn,1,Amino acids and peptides,5,372.2,237,452,0.9732165943614064,0.004644271669336276
+np_classification,scaffold,molclr_gcn,2,Carbohydrates,5,79.0,47,180,0.9924842239694087,0.004993586107406397
+np_classification,scaffold,molclr_gcn,3,Fatty acids,5,2387.8,2142,2599,0.9933394657400985,0.008138260975438195
+np_classification,scaffold,molclr_gcn,4,Polyketides,5,681.2,629,737,0.9115263019670934,0.008395006970066501
+np_classification,scaffold,molclr_gcn,5,Shikimates and phenylpropanoids,5,1030.4,808,1423,0.9888173070645842,0.0014329359965577428
+np_classification,scaffold,molclr_gcn,6,Terpenoids,5,2372.0,2218,2527,0.9830613549640088,0.0028753473866482753
+np_classification,scaffold,molclr_gin,0,Alkaloids,5,870.0,736,969,0.9639119849027565,0.00235693194927126
+np_classification,scaffold,molclr_gin,1,Amino acids and peptides,5,372.2,237,452,0.9770390076581208,0.006168103976801448
+np_classification,scaffold,molclr_gin,2,Carbohydrates,5,79.0,47,180,0.9929209820175053,0.007157080870484049
+np_classification,scaffold,molclr_gin,3,Fatty acids,5,2387.8,2142,2599,0.9928637063461725,0.010418645113176236
+np_classification,scaffold,molclr_gin,4,Polyketides,5,681.2,629,737,0.935572641948377,0.007979673025124786
+np_classification,scaffold,molclr_gin,5,Shikimates and phenylpropanoids,5,1030.4,808,1423,0.9875352413940984,0.003386774150962817
+np_classification,scaffold,molclr_gin,6,Terpenoids,5,2372.0,2218,2527,0.9852336808262578,0.00230691482298029
+np_classification,scaffold,molebert_gin,0,Alkaloids,5,870.0,736,969,0.9783682238988863,0.005134314007772805
+np_classification,scaffold,molebert_gin,1,Amino acids and peptides,5,372.2,237,452,0.9857624501891717,0.005893793562524593
+np_classification,scaffold,molebert_gin,2,Carbohydrates,5,79.0,47,180,0.9915132869872482,0.0077608119125090235
+np_classification,scaffold,molebert_gin,3,Fatty acids,5,2387.8,2142,2599,0.9978850024234822,0.0015039510414414797
+np_classification,scaffold,molebert_gin,4,Polyketides,5,681.2,629,737,0.9674744557161097,0.00304952435221483
+np_classification,scaffold,molebert_gin,5,Shikimates and phenylpropanoids,5,1030.4,808,1423,0.9924197966920201,0.0009799367240935575
+np_classification,scaffold,molebert_gin,6,Terpenoids,5,2372.0,2218,2527,0.992871707487844,0.0013047522026999054
+np_classification,scaffold,molformer_c3_1_1b,0,Alkaloids,5,870.0,736,969,0.9862801775952817,0.0030213171261048092
+np_classification,scaffold,molformer_c3_1_1b,1,Amino acids and peptides,5,372.2,237,452,0.9884198192048451,0.0023099496676389363
+np_classification,scaffold,molformer_c3_1_1b,2,Carbohydrates,5,79.0,47,180,0.9959484309944134,0.005566834184268303
+np_classification,scaffold,molformer_c3_1_1b,3,Fatty acids,5,2387.8,2142,2599,0.99882122911245,0.0008067955602995186
+np_classification,scaffold,molformer_c3_1_1b,4,Polyketides,5,681.2,629,737,0.9562921646216657,0.005097680341009855
+np_classification,scaffold,molformer_c3_1_1b,5,Shikimates and phenylpropanoids,5,1030.4,808,1423,0.990953680045919,0.0029859474963296554
+np_classification,scaffold,molformer_c3_1_1b,6,Terpenoids,5,2372.0,2218,2527,0.9929449558493534,0.0011814212390389071
+np_classification,scaffold,moljepa_cls,0,Alkaloids,5,870.0,736,969,0.9936632454920197,0.0014026085627490135
+np_classification,scaffold,moljepa_cls,1,Amino acids and peptides,5,372.2,237,452,0.9911029668160423,0.0034806067779244235
+np_classification,scaffold,moljepa_cls,2,Carbohydrates,5,79.0,47,180,0.9967949579043582,0.0027465870374149036
+np_classification,scaffold,moljepa_cls,3,Fatty acids,5,2387.8,2142,2599,0.9983528583215644,0.0014869363626757563
+np_classification,scaffold,moljepa_cls,4,Polyketides,5,681.2,629,737,0.9645387647381749,0.004659567998643123
+np_classification,scaffold,moljepa_cls,5,Shikimates and phenylpropanoids,5,1030.4,808,1423,0.9936978181222476,0.0006161509978155771
+np_classification,scaffold,moljepa_cls,6,Terpenoids,5,2372.0,2218,2527,0.9938719614922544,0.0009581328980557976
+np_classification,scaffold,morgan_r2_2048,0,Alkaloids,5,870.0,736,969,0.9954587957831251,0.0011306093457781015
+np_classification,scaffold,morgan_r2_2048,1,Amino acids and peptides,5,372.2,237,452,0.9947432502430618,0.002285387961216638
+np_classification,scaffold,morgan_r2_2048,2,Carbohydrates,5,79.0,47,180,0.9986192982253506,0.0006819923975712639
+np_classification,scaffold,morgan_r2_2048,3,Fatty acids,5,2387.8,2142,2599,0.9993787830779383,0.00016940194494425903
+np_classification,scaffold,morgan_r2_2048,4,Polyketides,5,681.2,629,737,0.9888465865641415,0.0015557909476514612
+np_classification,scaffold,morgan_r2_2048,5,Shikimates and phenylpropanoids,5,1030.4,808,1423,0.9971249637280964,0.0004893078366602565
+np_classification,scaffold,morgan_r2_2048,6,Terpenoids,5,2372.0,2218,2527,0.9972958665113161,0.0006237507687145695
+np_classification,scaffold,morgan_r3_2048,0,Alkaloids,5,870.0,736,969,0.9939963218741648,0.0016748635254606576
+np_classification,scaffold,morgan_r3_2048,1,Amino acids and peptides,5,372.2,237,452,0.9940695529071274,0.002784383294257196
+np_classification,scaffold,morgan_r3_2048,2,Carbohydrates,5,79.0,47,180,0.9984872982919353,0.0010281015501060874
+np_classification,scaffold,morgan_r3_2048,3,Fatty acids,5,2387.8,2142,2599,0.9993437334686238,0.00015086977455467456
+np_classification,scaffold,morgan_r3_2048,4,Polyketides,5,681.2,629,737,0.9856020038430741,0.0016274173696138865
+np_classification,scaffold,morgan_r3_2048,5,Shikimates and phenylpropanoids,5,1030.4,808,1423,0.9967177568016126,0.0005561995547955256
+np_classification,scaffold,morgan_r3_2048,6,Terpenoids,5,2372.0,2218,2527,0.9966347759361476,0.0007332372707657134
+np_classification,scaffold,nafm_graph_mean,0,Alkaloids,5,870.0,736,969,0.9810085538678301,0.002532006752368005
+np_classification,scaffold,nafm_graph_mean,1,Amino acids and peptides,5,372.2,237,452,0.9869914567603463,0.0028630134534550623
+np_classification,scaffold,nafm_graph_mean,2,Carbohydrates,5,79.0,47,180,0.9921183933565688,0.0050339760567690165
+np_classification,scaffold,nafm_graph_mean,3,Fatty acids,5,2387.8,2142,2599,0.9966545428437813,0.0032622111297296555
+np_classification,scaffold,nafm_graph_mean,4,Polyketides,5,681.2,629,737,0.9533059079998125,0.0033298811594794993
+np_classification,scaffold,nafm_graph_mean,5,Shikimates and phenylpropanoids,5,1030.4,808,1423,0.9912673569907596,0.0018971716080724867
+np_classification,scaffold,nafm_graph_mean,6,Terpenoids,5,2372.0,2218,2527,0.9915189934044415,0.0011421152833159254
 pmn_secondary_pathway,random,chemberta_100m_mlm,0,label_0_Aroma_Compound_Biosynthesis,5,7.0,7,7,0.8445296167247387,0.04586046251797712
 pmn_secondary_pathway,random,chemberta_100m_mlm,1,label_1_Fatty_Acid_Derivative_Biosynthesis,5,2.0,2,2,0.9785542168674699,0.0013198133915786555
 pmn_secondary_pathway,random,chemberta_100m_mlm,2,label_2_Hormone_Biosynthesis,5,46.0,46,46,0.4391187155748272,0.012241314181325812
@@ -35,6 +467,24 @@ pmn_secondary_pathway,random,chemberta_77m_mlm,14,label_14_Nitrogen_Containing_S
 pmn_secondary_pathway,random,chemberta_77m_mlm,15,label_15_Phenylpropanoid_Derivative_Degradation,5,0.0,0,0,,
 pmn_secondary_pathway,random,chemberta_77m_mlm,16,label_16_Sugar_Derivative_Degradation,5,4.0,4,4,0.976997578692494,0.001482741975050334
 pmn_secondary_pathway,random,chemberta_77m_mlm,17,label_17_Terpenoid_Degradation,5,2.0,2,2,0.16602409638554216,0.04120587612257015
+pmn_secondary_pathway,random,chemeleon,0,label_0_Aroma_Compound_Biosynthesis,5,7.0,7,7,0.8202090592334494,0.04142533314034809
+pmn_secondary_pathway,random,chemeleon,1,label_1_Fatty_Acid_Derivative_Biosynthesis,5,2.0,2,2,0.996867469879518,0.003574071560046077
+pmn_secondary_pathway,random,chemeleon,2,label_2_Hormone_Biosynthesis,5,46.0,46,46,0.49405836165475214,0.051053605927900515
+pmn_secondary_pathway,random,chemeleon,3,label_3_Nitrogen_Containing_Secondary_Compound_Biosynthesis,5,135.0,135,135,0.9713291305489887,0.007614285145474953
+pmn_secondary_pathway,random,chemeleon,4,label_4_Phenylpropanoid_Derivative_Biosynthesis,5,117.0,117,117,0.9804814814814815,0.004016214973227845
+pmn_secondary_pathway,random,chemeleon,5,label_5_Polyketide_Biosynthesis,5,7.0,7,7,0.9382926829268292,0.03004819949274454
+pmn_secondary_pathway,random,chemeleon,6,label_6_Siderophore_and_Metallophore_Biosynthesis,5,4.0,4,4,0.45460048426150124,0.0871597135044591
+pmn_secondary_pathway,random,chemeleon,7,label_7_Sugar_Derivative_Biosynthesis,5,12.0,12,12,0.9682716049382716,0.05490153825046811
+pmn_secondary_pathway,random,chemeleon,8,label_8_Sulfur_Containing_Secondary_Compound_Biosynthesis,5,20.0,20,20,0.9765239294710326,0.042786750882140866
+pmn_secondary_pathway,random,chemeleon,9,label_9_Terpenoid_Biosynthesis,5,93.0,93,93,0.9576065312624452,0.007335881847900199
+pmn_secondary_pathway,random,chemeleon,10,label_10_Terpenophenolic_Biosynthesis,5,2.0,2,2,0.5024096385542169,0.0012048192771085045
+pmn_secondary_pathway,random,chemeleon,11,label_11_Toxin_Biosynthesis,5,12.0,12,12,0.7379423868312758,0.06831223040106266
+pmn_secondary_pathway,random,chemeleon,12,label_12_Xanthone_Biosynthesis,5,2.0,2,2,0.5655421686746988,0.17151143025152604
+pmn_secondary_pathway,random,chemeleon,13,label_13_Flavonoid_Degradation,5,4.0,4,4,0.9802663438256658,0.008788712548610899
+pmn_secondary_pathway,random,chemeleon,14,label_14_Nitrogen_Containing_Secondary_Compound_Degradation,5,6.0,6,6,0.9069748580697485,0.060747176274997094
+pmn_secondary_pathway,random,chemeleon,15,label_15_Phenylpropanoid_Derivative_Degradation,5,0.0,0,0,,
+pmn_secondary_pathway,random,chemeleon,16,label_16_Sugar_Derivative_Degradation,5,4.0,4,4,0.9732445520581112,0.016875488485910643
+pmn_secondary_pathway,random,chemeleon,17,label_17_Terpenoid_Degradation,5,2.0,2,2,0.723855421686747,0.07850486290531475
 pmn_secondary_pathway,random,graphmvp_gin,0,label_0_Aroma_Compound_Biosynthesis,5,7.0,7,7,0.9314982578397213,0.01071846325175553
 pmn_secondary_pathway,random,graphmvp_gin,1,label_1_Fatty_Acid_Derivative_Biosynthesis,5,2.0,2,2,0.9624096385542169,0.004121115994334244
 pmn_secondary_pathway,random,graphmvp_gin,2,label_2_Hormone_Biosynthesis,5,46.0,46,46,0.7963787647954998,0.012726271871167393
@@ -125,6 +575,24 @@ pmn_secondary_pathway,random,molformer_c3_1_1b,14,label_14_Nitrogen_Containing_S
 pmn_secondary_pathway,random,molformer_c3_1_1b,15,label_15_Phenylpropanoid_Derivative_Degradation,5,0.0,0,0,,
 pmn_secondary_pathway,random,molformer_c3_1_1b,16,label_16_Sugar_Derivative_Degradation,5,4.0,4,4,0.9759079903147698,0.003932295827823709
 pmn_secondary_pathway,random,molformer_c3_1_1b,17,label_17_Terpenoid_Degradation,5,2.0,2,2,0.6780722891566264,0.05553550387318494
+pmn_secondary_pathway,random,moljepa_cls,0,label_0_Aroma_Compound_Biosynthesis,5,7.0,7,7,0.8712891986062719,0.03140685452243207
+pmn_secondary_pathway,random,moljepa_cls,1,label_1_Fatty_Acid_Derivative_Biosynthesis,5,2.0,2,2,0.9946987951807229,0.006237194749660156
+pmn_secondary_pathway,random,moljepa_cls,2,label_2_Hormone_Biosynthesis,5,46.0,46,46,0.4744286886206493,0.04660723925253574
+pmn_secondary_pathway,random,moljepa_cls,3,label_3_Nitrogen_Containing_Secondary_Compound_Biosynthesis,5,135.0,135,135,0.9771578670869451,0.004185782856561321
+pmn_secondary_pathway,random,moljepa_cls,4,label_4_Phenylpropanoid_Derivative_Biosynthesis,5,117.0,117,117,0.9879088319088319,0.0014408745649836991
+pmn_secondary_pathway,random,moljepa_cls,5,label_5_Polyketide_Biosynthesis,5,7.0,7,7,0.9533101045296167,0.009913489017739937
+pmn_secondary_pathway,random,moljepa_cls,6,label_6_Siderophore_and_Metallophore_Biosynthesis,5,4.0,4,4,0.7962469733656174,0.06110144424440676
+pmn_secondary_pathway,random,moljepa_cls,7,label_7_Sugar_Derivative_Biosynthesis,5,12.0,12,12,0.9946090534979424,0.002033812970066099
+pmn_secondary_pathway,random,moljepa_cls,8,label_8_Sulfur_Containing_Secondary_Compound_Biosynthesis,5,20.0,20,20,0.9982871536523928,0.0007213008092331319
+pmn_secondary_pathway,random,moljepa_cls,9,label_9_Terpenoid_Biosynthesis,5,93.0,93,93,0.9413978494623656,0.008762624926700553
+pmn_secondary_pathway,random,moljepa_cls,10,label_10_Terpenophenolic_Biosynthesis,5,2.0,2,2,0.8455421686746988,0.01900027121610065
+pmn_secondary_pathway,random,moljepa_cls,11,label_11_Toxin_Biosynthesis,5,12.0,12,12,0.8294238683127573,0.014348809359350729
+pmn_secondary_pathway,random,moljepa_cls,12,label_12_Xanthone_Biosynthesis,5,2.0,2,2,0.6937349397590362,0.06897735043466019
+pmn_secondary_pathway,random,moljepa_cls,13,label_13_Flavonoid_Degradation,5,4.0,4,4,0.9835351089588377,0.005983251231550414
+pmn_secondary_pathway,random,moljepa_cls,14,label_14_Nitrogen_Containing_Secondary_Compound_Degradation,5,6.0,6,6,0.9545012165450121,0.01781822037759906
+pmn_secondary_pathway,random,moljepa_cls,15,label_15_Phenylpropanoid_Derivative_Degradation,5,0.0,0,0,,
+pmn_secondary_pathway,random,moljepa_cls,16,label_16_Sugar_Derivative_Degradation,5,4.0,4,4,0.968401937046005,0.006482934980866937
+pmn_secondary_pathway,random,moljepa_cls,17,label_17_Terpenoid_Degradation,5,2.0,2,2,0.2898795180722892,0.1670871938621756
 pmn_secondary_pathway,random,morgan_r2_2048,0,label_0_Aroma_Compound_Biosynthesis,5,7.0,7,7,0.8777700348432056,0.05016840849084159
 pmn_secondary_pathway,random,morgan_r2_2048,1,label_1_Fatty_Acid_Derivative_Biosynthesis,5,2.0,2,2,1.0,0.0
 pmn_secondary_pathway,random,morgan_r2_2048,2,label_2_Hormone_Biosynthesis,5,46.0,46,46,0.6949841790694948,0.03681292588511067
@@ -215,6 +683,24 @@ pmn_secondary_pathway,scaffold,chemberta_77m_mlm,14,label_14_Nitrogen_Containing
 pmn_secondary_pathway,scaffold,chemberta_77m_mlm,15,label_15_Phenylpropanoid_Derivative_Degradation,5,0.0,0,0,,
 pmn_secondary_pathway,scaffold,chemberta_77m_mlm,16,label_16_Sugar_Derivative_Degradation,5,4.0,4,4,0.9716707021791768,0.004754803120255564
 pmn_secondary_pathway,scaffold,chemberta_77m_mlm,17,label_17_Terpenoid_Degradation,5,2.0,2,2,0.23759036144578313,0.0622403154978848
+pmn_secondary_pathway,scaffold,chemeleon,0,label_0_Aroma_Compound_Biosynthesis,5,7.0,7,7,0.9839024390243903,0.008146904777202089
+pmn_secondary_pathway,scaffold,chemeleon,1,label_1_Fatty_Acid_Derivative_Biosynthesis,5,2.0,2,2,0.8963855421686746,0.20791599462667523
+pmn_secondary_pathway,scaffold,chemeleon,2,label_2_Hormone_Biosynthesis,5,46.0,46,46,0.47282901675846717,0.021268017345615654
+pmn_secondary_pathway,scaffold,chemeleon,3,label_3_Nitrogen_Containing_Secondary_Compound_Biosynthesis,5,135.0,135,135,0.9736432886787497,0.005471241980504866
+pmn_secondary_pathway,scaffold,chemeleon,4,label_4_Phenylpropanoid_Derivative_Biosynthesis,5,117.0,117,117,0.9770541310541312,0.0027648981853128866
+pmn_secondary_pathway,scaffold,chemeleon,5,label_5_Polyketide_Biosynthesis,5,7.0,7,7,0.9372125435540071,0.04170820488140738
+pmn_secondary_pathway,scaffold,chemeleon,6,label_6_Siderophore_and_Metallophore_Biosynthesis,5,4.0,4,4,0.7814769975786925,0.13417790842055402
+pmn_secondary_pathway,scaffold,chemeleon,7,label_7_Sugar_Derivative_Biosynthesis,5,12.0,12,12,0.9406172839506173,0.06318624842378937
+pmn_secondary_pathway,scaffold,chemeleon,8,label_8_Sulfur_Containing_Secondary_Compound_Biosynthesis,5,20.0,20,20,0.9644080604534004,0.027271525095992694
+pmn_secondary_pathway,scaffold,chemeleon,9,label_9_Terpenoid_Biosynthesis,5,93.0,93,93,0.9448626045400239,0.011500243055553491
+pmn_secondary_pathway,scaffold,chemeleon,10,label_10_Terpenophenolic_Biosynthesis,5,2.0,2,2,0.6621686746987951,0.2151059652381303
+pmn_secondary_pathway,scaffold,chemeleon,11,label_11_Toxin_Biosynthesis,5,12.0,12,12,0.6832921810699588,0.06598868408193807
+pmn_secondary_pathway,scaffold,chemeleon,12,label_12_Xanthone_Biosynthesis,5,2.0,2,2,0.44963855421686744,0.10321933628620551
+pmn_secondary_pathway,scaffold,chemeleon,13,label_13_Flavonoid_Degradation,5,4.0,4,4,0.9426150121065376,0.07488507572477009
+pmn_secondary_pathway,scaffold,chemeleon,14,label_14_Nitrogen_Containing_Secondary_Compound_Degradation,5,6.0,6,6,0.9236820762368207,0.06722284246626484
+pmn_secondary_pathway,scaffold,chemeleon,15,label_15_Phenylpropanoid_Derivative_Degradation,5,0.0,0,0,,
+pmn_secondary_pathway,scaffold,chemeleon,16,label_16_Sugar_Derivative_Degradation,5,4.0,4,4,0.962590799031477,0.017861759160361323
+pmn_secondary_pathway,scaffold,chemeleon,17,label_17_Terpenoid_Degradation,5,2.0,2,2,0.752289156626506,0.0632076716442029
 pmn_secondary_pathway,scaffold,graphmvp_gin,0,label_0_Aroma_Compound_Biosynthesis,5,7.0,7,7,0.8797212543554007,0.04232438473506658
 pmn_secondary_pathway,scaffold,graphmvp_gin,1,label_1_Fatty_Acid_Derivative_Biosynthesis,5,2.0,2,2,0.9653012048192771,0.019638923789855458
 pmn_secondary_pathway,scaffold,graphmvp_gin,2,label_2_Hormone_Biosynthesis,5,46.0,46,46,0.8088714402906364,0.013394380340945988
@@ -305,6 +791,24 @@ pmn_secondary_pathway,scaffold,molformer_c3_1_1b,14,label_14_Nitrogen_Containing
 pmn_secondary_pathway,scaffold,molformer_c3_1_1b,15,label_15_Phenylpropanoid_Derivative_Degradation,5,0.0,0,0,,
 pmn_secondary_pathway,scaffold,molformer_c3_1_1b,16,label_16_Sugar_Derivative_Degradation,5,4.0,4,4,0.974818401937046,0.0040061482101148484
 pmn_secondary_pathway,scaffold,molformer_c3_1_1b,17,label_17_Terpenoid_Degradation,5,2.0,2,2,0.6248192771084338,0.12288447888847108
+pmn_secondary_pathway,scaffold,moljepa_cls,0,label_0_Aroma_Compound_Biosynthesis,5,7.0,7,7,0.8591637630662021,0.05982964967755367
+pmn_secondary_pathway,scaffold,moljepa_cls,1,label_1_Fatty_Acid_Derivative_Biosynthesis,5,2.0,2,2,0.9795180722891565,0.038128294936016015
+pmn_secondary_pathway,scaffold,moljepa_cls,2,label_2_Hormone_Biosynthesis,5,46.0,46,46,0.5175319348412047,0.08605348918775006
+pmn_secondary_pathway,scaffold,moljepa_cls,3,label_3_Nitrogen_Containing_Secondary_Compound_Biosynthesis,5,135.0,135,135,0.9771683740478068,0.0039509264028530855
+pmn_secondary_pathway,scaffold,moljepa_cls,4,label_4_Phenylpropanoid_Derivative_Biosynthesis,5,117.0,117,117,0.9870997150997152,0.001973374116627822
+pmn_secondary_pathway,scaffold,moljepa_cls,5,label_5_Polyketide_Biosynthesis,5,7.0,7,7,0.9138675958188154,0.0483532811350522
+pmn_secondary_pathway,scaffold,moljepa_cls,6,label_6_Siderophore_and_Metallophore_Biosynthesis,5,4.0,4,4,0.7768765133171913,0.10434437809154247
+pmn_secondary_pathway,scaffold,moljepa_cls,7,label_7_Sugar_Derivative_Biosynthesis,5,12.0,12,12,0.9408641975308643,0.05974959319335992
+pmn_secondary_pathway,scaffold,moljepa_cls,8,label_8_Sulfur_Containing_Secondary_Compound_Biosynthesis,5,20.0,20,20,0.9989420654911839,0.0007213008092330488
+pmn_secondary_pathway,scaffold,moljepa_cls,9,label_9_Terpenoid_Biosynthesis,5,93.0,93,93,0.9438271604938272,0.015781422216611662
+pmn_secondary_pathway,scaffold,moljepa_cls,10,label_10_Terpenophenolic_Biosynthesis,5,2.0,2,2,0.857590361445783,0.07366856607877459
+pmn_secondary_pathway,scaffold,moljepa_cls,11,label_11_Toxin_Biosynthesis,5,12.0,12,12,0.6912345679012345,0.07272557992045658
+pmn_secondary_pathway,scaffold,moljepa_cls,12,label_12_Xanthone_Biosynthesis,5,2.0,2,2,0.6937349397590362,0.14762699324107725
+pmn_secondary_pathway,scaffold,moljepa_cls,13,label_13_Flavonoid_Degradation,5,4.0,4,4,0.9407990314769975,0.07755203577236018
+pmn_secondary_pathway,scaffold,moljepa_cls,14,label_14_Nitrogen_Containing_Secondary_Compound_Degradation,5,6.0,6,6,0.9491484184914842,0.011684885112488172
+pmn_secondary_pathway,scaffold,moljepa_cls,15,label_15_Phenylpropanoid_Derivative_Degradation,5,0.0,0,0,,
+pmn_secondary_pathway,scaffold,moljepa_cls,16,label_16_Sugar_Derivative_Degradation,5,4.0,4,4,0.9260290556900725,0.04947302158793167
+pmn_secondary_pathway,scaffold,moljepa_cls,17,label_17_Terpenoid_Degradation,5,2.0,2,2,0.3440963855421687,0.17445475268534325
 pmn_secondary_pathway,scaffold,morgan_r2_2048,0,label_0_Aroma_Compound_Biosynthesis,5,7.0,7,7,0.8951219512195122,0.04198425545866778
 pmn_secondary_pathway,scaffold,morgan_r2_2048,1,label_1_Fatty_Acid_Derivative_Biosynthesis,5,2.0,2,2,0.9853012048192771,0.03286750521144266
 pmn_secondary_pathway,scaffold,morgan_r2_2048,2,label_2_Hormone_Biosynthesis,5,46.0,46,46,0.6964607992499706,0.021054633921049858

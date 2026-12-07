@@ -1,0 +1,271 @@
+task	feature	split	split_seed	adaptation	auroc
+kegg_pathway	chemberta_77m_mlm	random	2026	Frozen	0.9328441481223309
+kegg_pathway	chemeleon	random	2026	Frozen	0.9462302084363756
+kegg_pathway	molclr_gin	random	2026	Frozen	0.908830160130659
+kegg_pathway	molformer_c3_1_1b	random	2026	Frozen	0.9403993584812104
+kegg_pathway	morgan_r2_2048	random	2026	Morgan baseline	0.9623257332314896
+kegg_pathway	chemberta_77m_mlm	random	2027	Frozen	0.9384643905321028
+kegg_pathway	chemeleon	random	2027	Frozen	0.9703035448080136
+kegg_pathway	molclr_gin	random	2027	Frozen	0.9233289741630792
+kegg_pathway	molformer_c3_1_1b	random	2027	Frozen	0.9521056565011948
+kegg_pathway	morgan_r2_2048	random	2027	Morgan baseline	0.970704159295916
+kegg_pathway	chemberta_77m_mlm	random	2028	Frozen	0.9414156804106014
+kegg_pathway	chemeleon	random	2028	Frozen	0.9703081936775966
+kegg_pathway	molclr_gin	random	2028	Frozen	0.9195418955663124
+kegg_pathway	molformer_c3_1_1b	random	2028	Frozen	0.951270235226773
+kegg_pathway	morgan_r2_2048	random	2028	Morgan baseline	0.9727787736978252
+kegg_pathway	chemberta_77m_mlm	random	2029	Frozen	0.945361420163196
+kegg_pathway	chemeleon	random	2029	Frozen	0.9766109222091678
+kegg_pathway	molclr_gin	random	2029	Frozen	0.9323889207811352
+kegg_pathway	molformer_c3_1_1b	random	2029	Frozen	0.9521793483452488
+kegg_pathway	morgan_r2_2048	random	2029	Morgan baseline	0.9732224429232494
+kegg_pathway	chemberta_77m_mlm	random	2030	Frozen	0.951103618574787
+kegg_pathway	chemeleon	random	2030	Frozen	0.9706643313789506
+kegg_pathway	molclr_gin	random	2030	Frozen	0.9230736400584284
+kegg_pathway	molformer_c3_1_1b	random	2030	Frozen	0.958999148435518
+kegg_pathway	morgan_r2_2048	random	2030	Morgan baseline	0.9745147538486284
+kegg_pathway	chemberta_77m_mlm	scaffold	2026	Frozen	0.9248966974003078
+kegg_pathway	chemeleon	scaffold	2026	Frozen	0.9494113078050028
+kegg_pathway	molclr_gin	scaffold	2026	Frozen	0.8742484281710585
+kegg_pathway	molformer_c3_1_1b	scaffold	2026	Frozen	0.9173963779185256
+kegg_pathway	morgan_r2_2048	scaffold	2026	Morgan baseline	0.9561130008709426
+kegg_pathway	chemberta_77m_mlm	scaffold	2027	Frozen	0.9081242391724872
+kegg_pathway	chemeleon	scaffold	2027	Frozen	0.9530930198485408
+kegg_pathway	molclr_gin	scaffold	2027	Frozen	0.8952719725469361
+kegg_pathway	molformer_c3_1_1b	scaffold	2027	Frozen	0.9084332510964702
+kegg_pathway	morgan_r2_2048	scaffold	2027	Morgan baseline	0.9577427827093672
+kegg_pathway	chemberta_77m_mlm	scaffold	2028	Frozen	0.938428721020818
+kegg_pathway	chemeleon	scaffold	2028	Frozen	0.951642365909258
+kegg_pathway	molclr_gin	scaffold	2028	Frozen	0.9215658614173036
+kegg_pathway	molformer_c3_1_1b	scaffold	2028	Frozen	0.938088280075192
+kegg_pathway	morgan_r2_2048	scaffold	2028	Morgan baseline	0.951516714745498
+kegg_pathway	chemberta_77m_mlm	scaffold	2029	Frozen	0.938569619432092
+kegg_pathway	chemeleon	scaffold	2029	Frozen	0.9597174953235952
+kegg_pathway	molclr_gin	scaffold	2029	Frozen	0.9147382662421218
+kegg_pathway	molformer_c3_1_1b	scaffold	2029	Frozen	0.939164574795953
+kegg_pathway	morgan_r2_2048	scaffold	2029	Morgan baseline	0.962872929261913
+kegg_pathway	chemberta_77m_mlm	scaffold	2030	Frozen	0.9506869121946668
+kegg_pathway	chemeleon	scaffold	2030	Frozen	0.9660997296609248
+kegg_pathway	molclr_gin	scaffold	2030	Frozen	0.9161833568990956
+kegg_pathway	molformer_c3_1_1b	scaffold	2030	Frozen	0.9479782903798142
+kegg_pathway	morgan_r2_2048	scaffold	2030	Morgan baseline	0.958176999924786
+np_classification	chemberta_77m_mlm	random	2026	Frozen	0.9916992656675908
+np_classification	chemeleon	random	2026	Frozen	0.9973985141333288
+np_classification	molclr_gin	random	2026	Frozen	0.9819954555861524
+np_classification	molformer_c3_1_1b	random	2026	Frozen	0.9904358845216308
+np_classification	morgan_r2_2048	random	2026	Morgan baseline	0.9970302264632174
+np_classification	chemberta_77m_mlm	random	2027	Frozen	0.9928216730827067
+np_classification	chemeleon	random	2027	Frozen	0.9983712060516357
+np_classification	molclr_gin	random	2027	Frozen	0.9824699927077588
+np_classification	molformer_c3_1_1b	random	2027	Frozen	0.9921386406048556
+np_classification	morgan_r2_2048	random	2027	Morgan baseline	0.9974630469377572
+np_classification	chemberta_77m_mlm	random	2028	Frozen	0.9914878735462528
+np_classification	chemeleon	random	2028	Frozen	0.9967686707821282
+np_classification	molclr_gin	random	2028	Frozen	0.979864700105152
+np_classification	molformer_c3_1_1b	random	2028	Frozen	0.9897934941749972
+np_classification	morgan_r2_2048	random	2028	Morgan baseline	0.9972361447567166
+np_classification	chemberta_77m_mlm	random	2029	Frozen	0.991665815907912
+np_classification	chemeleon	random	2029	Frozen	0.9965560929945764
+np_classification	molclr_gin	random	2029	Frozen	0.9806799684270036
+np_classification	molformer_c3_1_1b	random	2029	Frozen	0.9914263790484584
+np_classification	morgan_r2_2048	random	2029	Morgan baseline	0.9976639685922916
+np_classification	chemberta_77m_mlm	random	2030	Frozen	0.9916059698610248
+np_classification	chemeleon	random	2030	Frozen	0.9977774346658564
+np_classification	molclr_gin	random	2030	Frozen	0.981657118685992
+np_classification	molformer_c3_1_1b	random	2030	Frozen	0.9897403274348326
+np_classification	morgan_r2_2048	random	2030	Morgan baseline	0.99686607063075
+np_classification	chemberta_77m_mlm	scaffold	2026	Frozen	0.9906906907639202
+np_classification	chemeleon	scaffold	2026	Frozen	0.9976510906965214
+np_classification	molclr_gin	scaffold	2026	Frozen	0.9811781186995612
+np_classification	molformer_c3_1_1b	scaffold	2026	Frozen	0.990499294713155
+np_classification	morgan_r2_2048	scaffold	2026	Morgan baseline	0.996675604942656
+np_classification	chemberta_77m_mlm	scaffold	2027	Frozen	0.9882967486394516
+np_classification	chemeleon	scaffold	2027	Frozen	0.9968797343651118
+np_classification	molclr_gin	scaffold	2027	Frozen	0.9738480148436868
+np_classification	molformer_c3_1_1b	scaffold	2027	Frozen	0.9849519968414614
+np_classification	morgan_r2_2048	scaffold	2027	Morgan baseline	0.9961304383337508
+np_classification	chemberta_77m_mlm	scaffold	2028	Frozen	0.986583445887303
+np_classification	chemeleon	scaffold	2028	Frozen	0.9965769630244676
+np_classification	molclr_gin	scaffold	2028	Frozen	0.9727809478345832
+np_classification	molformer_c3_1_1b	scaffold	2028	Frozen	0.985520590623602
+np_classification	morgan_r2_2048	scaffold	2028	Morgan baseline	0.995902381925575
+np_classification	chemberta_77m_mlm	scaffold	2029	Frozen	0.988026551701016
+np_classification	chemeleon	scaffold	2029	Frozen	0.996788582462872
+np_classification	molclr_gin	scaffold	2029	Frozen	0.9750003332056172
+np_classification	molformer_c3_1_1b	scaffold	2029	Frozen	0.986935482680276
+np_classification	morgan_r2_2048	scaffold	2029	Morgan baseline	0.9948600086225408
+np_classification	chemberta_77m_mlm	scaffold	2030	Frozen	0.9890181199673688
+np_classification	chemeleon	scaffold	2030	Frozen	0.9960108521685862
+np_classification	molclr_gin	scaffold	2030	Frozen	0.9793906176260434
+np_classification	molformer_c3_1_1b	scaffold	2030	Frozen	0.9875643904443112
+np_classification	morgan_r2_2048	scaffold	2030	Morgan baseline	0.9960512405562127
+np_likeness	chemberta_77m_mlm	random	2026	Frozen	0.9399201478647824
+np_likeness	chemeleon	random	2026	Frozen	0.9526257701302558
+np_likeness	molclr_gin	random	2026	Frozen	0.9079754566002518
+np_likeness	molformer_c3_1_1b	random	2026	Frozen	0.943846598756628
+np_likeness	morgan_r2_2048	random	2026	Morgan baseline	0.9418968471434565
+np_likeness	chemberta_77m_mlm	random	2027	Frozen	0.9407492900820048
+np_likeness	chemeleon	random	2027	Frozen	0.9526274288116396
+np_likeness	molclr_gin	random	2027	Frozen	0.9075618258836502
+np_likeness	molformer_c3_1_1b	random	2027	Frozen	0.943743023319104
+np_likeness	morgan_r2_2048	random	2027	Morgan baseline	0.942082166983396
+np_likeness	chemberta_77m_mlm	random	2028	Frozen	0.9386352498582348
+np_likeness	chemeleon	random	2028	Frozen	0.950684878994562
+np_likeness	molclr_gin	random	2028	Frozen	0.907210142899985
+np_likeness	molformer_c3_1_1b	random	2028	Frozen	0.9409325696493308
+np_likeness	morgan_r2_2048	random	2028	Morgan baseline	0.9408809473261484
+np_likeness	chemberta_77m_mlm	random	2029	Frozen	0.9395130290084284
+np_likeness	chemeleon	random	2029	Frozen	0.9525373803697316
+np_likeness	molclr_gin	random	2029	Frozen	0.9081517304833856
+np_likeness	molformer_c3_1_1b	random	2029	Frozen	0.9418293775609556
+np_likeness	morgan_r2_2048	random	2029	Morgan baseline	0.9416371394602012
+np_likeness	chemberta_77m_mlm	random	2030	Frozen	0.9370920063191696
+np_likeness	chemeleon	random	2030	Frozen	0.9520652846785408
+np_likeness	molclr_gin	random	2030	Frozen	0.9071038904168656
+np_likeness	molformer_c3_1_1b	random	2030	Frozen	0.9402966709017072
+np_likeness	morgan_r2_2048	random	2030	Morgan baseline	0.9402131650363688
+np_likeness	chemberta_77m_mlm	scaffold	2026	Frozen	0.9331520067424182
+np_likeness	chemeleon	scaffold	2026	Frozen	0.9448699336091768
+np_likeness	molclr_gin	scaffold	2026	Frozen	0.9206124424812672
+np_likeness	molformer_c3_1_1b	scaffold	2026	Frozen	0.94216258326863
+np_likeness	morgan_r2_2048	scaffold	2026	Morgan baseline	0.9245879025341726
+np_likeness	chemberta_77m_mlm	scaffold	2027	Frozen	0.9338272030436374
+np_likeness	chemeleon	scaffold	2027	Frozen	0.944923579407632
+np_likeness	molclr_gin	scaffold	2027	Frozen	0.9199432403406752
+np_likeness	molformer_c3_1_1b	scaffold	2027	Frozen	0.9422327765701836
+np_likeness	morgan_r2_2048	scaffold	2027	Morgan baseline	0.9243759996911132
+np_likeness	chemberta_77m_mlm	scaffold	2028	Frozen	0.9341024122996808
+np_likeness	chemeleon	scaffold	2028	Frozen	0.9459739352236208
+np_likeness	molclr_gin	scaffold	2028	Frozen	0.9213016041968332
+np_likeness	molformer_c3_1_1b	scaffold	2028	Frozen	0.9425398799297392
+np_likeness	morgan_r2_2048	scaffold	2028	Morgan baseline	0.9234526888312298
+np_likeness	chemberta_77m_mlm	scaffold	2029	Frozen	0.938280938841808
+np_likeness	chemeleon	scaffold	2029	Frozen	0.9498262947020236
+np_likeness	molclr_gin	scaffold	2029	Frozen	0.9116282545333636
+np_likeness	molformer_c3_1_1b	scaffold	2029	Frozen	0.9393220303585764
+np_likeness	morgan_r2_2048	scaffold	2029	Morgan baseline	0.9363999516036724
+np_likeness	chemberta_77m_mlm	scaffold	2030	Frozen	0.9374446566972818
+np_likeness	chemeleon	scaffold	2030	Frozen	0.9495665646238418
+np_likeness	molclr_gin	scaffold	2030	Frozen	0.910362433767708
+np_likeness	molformer_c3_1_1b	scaffold	2030	Frozen	0.9375755861938976
+np_likeness	morgan_r2_2048	scaffold	2030	Morgan baseline	0.9361779936963658
+np_likeness	chemberta_77m_mlm	random	2026	Full fine-tuning	0.9736815878871612
+np_likeness	chemberta_77m_mlm	random	2027	Full fine-tuning	0.9744305498715922
+np_likeness	chemberta_77m_mlm	random	2028	Full fine-tuning	0.9736947380171352
+np_likeness	chemberta_77m_mlm	random	2029	Full fine-tuning	0.974117420597528
+np_likeness	chemberta_77m_mlm	random	2030	Full fine-tuning	0.9734224071069668
+np_likeness	chemberta_77m_mlm	scaffold	2026	Full fine-tuning	0.9683581813053032
+np_likeness	chemberta_77m_mlm	scaffold	2027	Full fine-tuning	0.968904897449004
+np_likeness	chemberta_77m_mlm	scaffold	2028	Full fine-tuning	0.96832378158306
+np_likeness	chemberta_77m_mlm	scaffold	2029	Full fine-tuning	0.9652995164162154
+np_likeness	chemberta_77m_mlm	scaffold	2030	Full fine-tuning	0.9639571954067137
+np_likeness	molformer_c3_1_1b	random	2026	Full fine-tuning	0.978524121182638
+np_likeness	molformer_c3_1_1b	random	2027	Full fine-tuning	0.9791767745024738
+np_likeness	molformer_c3_1_1b	random	2028	Full fine-tuning	0.9778998674652142
+np_likeness	molformer_c3_1_1b	random	2029	Full fine-tuning	0.9787170350424748
+np_likeness	molformer_c3_1_1b	random	2030	Full fine-tuning	0.977650535991784
+np_likeness	molformer_c3_1_1b	scaffold	2026	Full fine-tuning	0.97066713327178
+np_likeness	molformer_c3_1_1b	scaffold	2027	Full fine-tuning	0.9719758845566894
+np_likeness	molformer_c3_1_1b	scaffold	2028	Full fine-tuning	0.97178306811325
+np_likeness	molformer_c3_1_1b	scaffold	2029	Full fine-tuning	0.9660899637353624
+np_likeness	molformer_c3_1_1b	scaffold	2030	Full fine-tuning	0.966131800346501
+np_likeness	chemeleon	random	2026	Full fine-tuning	0.9793158166592456
+np_likeness	chemeleon	random	2027	Full fine-tuning	0.9801137995306716
+np_likeness	chemeleon	random	2028	Full fine-tuning	0.9789349862488697
+np_likeness	chemeleon	random	2029	Full fine-tuning	0.9800259142266652
+np_likeness	chemeleon	random	2030	Full fine-tuning	0.978831678988464
+np_likeness	chemeleon	scaffold	2026	Full fine-tuning	0.9692764319860132
+np_likeness	chemeleon	scaffold	2027	Full fine-tuning	0.968993908148775
+np_likeness	chemeleon	scaffold	2028	Full fine-tuning	0.9685321730647688
+np_likeness	chemeleon	scaffold	2029	Full fine-tuning	0.9684570035875542
+np_likeness	chemeleon	scaffold	2030	Full fine-tuning	0.9680001013474004
+np_likeness	molclr_gin	random	2026	Full fine-tuning	0.9665682985120664
+np_likeness	molclr_gin	random	2027	Full fine-tuning	0.9674201873470698
+np_likeness	molclr_gin	random	2028	Full fine-tuning	0.9688081327066838
+np_likeness	molclr_gin	random	2029	Full fine-tuning	0.9698706646262584
+np_likeness	molclr_gin	random	2030	Full fine-tuning	0.9671115036699058
+np_likeness	molclr_gin	scaffold	2026	Full fine-tuning	0.9577948618537736
+np_likeness	molclr_gin	scaffold	2027	Full fine-tuning	0.9553440818415372
+np_likeness	molclr_gin	scaffold	2028	Full fine-tuning	0.9574906877884622
+np_likeness	molclr_gin	scaffold	2029	Full fine-tuning	0.9532090409569912
+np_likeness	molclr_gin	scaffold	2030	Full fine-tuning	0.9535477966954456
+np_classification	chemberta_77m_mlm	random	2026	Full fine-tuning	0.9968962021126576
+np_classification	chemberta_77m_mlm	random	2027	Full fine-tuning	0.9971672219164912
+np_classification	chemberta_77m_mlm	random	2028	Full fine-tuning	0.995584531246197
+np_classification	chemberta_77m_mlm	random	2029	Full fine-tuning	0.9973314982587816
+np_classification	chemberta_77m_mlm	random	2030	Full fine-tuning	0.9966629808428112
+np_classification	chemberta_77m_mlm	scaffold	2026	Full fine-tuning	0.9961320043607002
+np_classification	chemberta_77m_mlm	scaffold	2027	Full fine-tuning	0.9938620337138284
+np_classification	chemberta_77m_mlm	scaffold	2028	Full fine-tuning	0.9947382397841724
+np_classification	chemberta_77m_mlm	scaffold	2029	Full fine-tuning	0.9951669135568012
+np_classification	chemberta_77m_mlm	scaffold	2030	Full fine-tuning	0.9939735247445306
+np_classification	molformer_c3_1_1b	random	2026	Full fine-tuning	0.9975493810549256
+np_classification	molformer_c3_1_1b	random	2027	Full fine-tuning	0.9982739610548712
+np_classification	molformer_c3_1_1b	random	2028	Full fine-tuning	0.9971309083760654
+np_classification	molformer_c3_1_1b	random	2029	Full fine-tuning	0.9979787973226534
+np_classification	molformer_c3_1_1b	random	2030	Full fine-tuning	0.9976998895316606
+np_classification	molformer_c3_1_1b	scaffold	2026	Full fine-tuning	0.9968761285244778
+np_classification	molformer_c3_1_1b	scaffold	2027	Full fine-tuning	0.9952265954478042
+np_classification	molformer_c3_1_1b	scaffold	2028	Full fine-tuning	0.996452413652372
+np_classification	molformer_c3_1_1b	scaffold	2029	Full fine-tuning	0.9966021920576742
+np_classification	molformer_c3_1_1b	scaffold	2030	Full fine-tuning	0.9962445904660028
+np_classification	chemeleon	random	2026	Full fine-tuning	0.9982516343330576
+np_classification	chemeleon	random	2027	Full fine-tuning	0.998817324869649
+np_classification	chemeleon	random	2028	Full fine-tuning	0.9983504979281664
+np_classification	chemeleon	random	2029	Full fine-tuning	0.9983628616910408
+np_classification	chemeleon	random	2030	Full fine-tuning	0.998384441402398
+np_classification	chemeleon	scaffold	2026	Full fine-tuning	0.9986937324066584
+np_classification	chemeleon	scaffold	2027	Full fine-tuning	0.9973774887786928
+np_classification	chemeleon	scaffold	2028	Full fine-tuning	0.998099546011088
+np_classification	chemeleon	scaffold	2029	Full fine-tuning	0.997844196908057
+np_classification	chemeleon	scaffold	2030	Full fine-tuning	0.99794807907751
+np_classification	molclr_gin	random	2026	Full fine-tuning	0.9972672805006978
+np_classification	molclr_gin	random	2027	Full fine-tuning	0.9973979930209306
+np_classification	molclr_gin	random	2028	Full fine-tuning	0.997092114985238
+np_classification	molclr_gin	random	2029	Full fine-tuning	0.9976577145458267
+np_classification	molclr_gin	random	2030	Full fine-tuning	0.9969750660194502
+np_classification	molclr_gin	scaffold	2026	Full fine-tuning	0.9945503069987194
+np_classification	molclr_gin	scaffold	2027	Full fine-tuning	0.9956861386523692
+np_classification	molclr_gin	scaffold	2028	Full fine-tuning	0.9956981252127396
+np_classification	molclr_gin	scaffold	2029	Full fine-tuning	0.9932998469586004
+np_classification	molclr_gin	scaffold	2030	Full fine-tuning	0.9960437318836068
+kegg_pathway	chemberta_77m_mlm	random	2026	Full fine-tuning	0.9301253846144076
+kegg_pathway	chemberta_77m_mlm	random	2027	Full fine-tuning	0.9363798544430691
+kegg_pathway	chemberta_77m_mlm	random	2028	Full fine-tuning	0.9376122817970424
+kegg_pathway	chemberta_77m_mlm	random	2029	Full fine-tuning	0.9477037696834052
+kegg_pathway	chemberta_77m_mlm	random	2030	Full fine-tuning	0.943528589275045
+kegg_pathway	chemberta_77m_mlm	scaffold	2026	Full fine-tuning	0.9199500910062344
+kegg_pathway	chemberta_77m_mlm	scaffold	2027	Full fine-tuning	0.9138399180759852
+kegg_pathway	chemberta_77m_mlm	scaffold	2028	Full fine-tuning	0.9302585769190816
+kegg_pathway	chemberta_77m_mlm	scaffold	2029	Full fine-tuning	0.9347237326997768
+kegg_pathway	chemberta_77m_mlm	scaffold	2030	Full fine-tuning	0.942705267895272
+kegg_pathway	molformer_c3_1_1b	random	2026	Full fine-tuning	0.9566472688555676
+kegg_pathway	molformer_c3_1_1b	random	2027	Full fine-tuning	0.9655693525258644
+kegg_pathway	molformer_c3_1_1b	random	2028	Full fine-tuning	0.961711598670414
+kegg_pathway	molformer_c3_1_1b	random	2029	Full fine-tuning	0.9674646143651312
+kegg_pathway	molformer_c3_1_1b	random	2030	Full fine-tuning	0.974631522839256
+kegg_pathway	molformer_c3_1_1b	scaffold	2026	Full fine-tuning	0.940320383198576
+kegg_pathway	molformer_c3_1_1b	scaffold	2027	Full fine-tuning	0.93148699365508
+kegg_pathway	molformer_c3_1_1b	scaffold	2028	Full fine-tuning	0.951159667773275
+kegg_pathway	molformer_c3_1_1b	scaffold	2029	Full fine-tuning	0.9602480233964928
+kegg_pathway	molformer_c3_1_1b	scaffold	2030	Full fine-tuning	0.9595042667178646
+kegg_pathway	chemeleon	random	2026	Full fine-tuning	0.964821963565298
+kegg_pathway	chemeleon	random	2027	Full fine-tuning	0.9761452447024036
+kegg_pathway	chemeleon	random	2028	Full fine-tuning	0.976649845825802
+kegg_pathway	chemeleon	random	2029	Full fine-tuning	0.9796382689924532
+kegg_pathway	chemeleon	random	2030	Full fine-tuning	0.9767992496637742
+kegg_pathway	chemeleon	scaffold	2026	Full fine-tuning	0.9578524197270538
+kegg_pathway	chemeleon	scaffold	2027	Full fine-tuning	0.9470556593395468
+kegg_pathway	chemeleon	scaffold	2028	Full fine-tuning	0.9584596665617346
+kegg_pathway	chemeleon	scaffold	2029	Full fine-tuning	0.9652229166713606
+kegg_pathway	chemeleon	scaffold	2030	Full fine-tuning	0.9672455598053216
+kegg_pathway	molclr_gin	random	2026	Full fine-tuning	0.9398795963198626
+kegg_pathway	molclr_gin	random	2027	Full fine-tuning	0.9480910167969088
+kegg_pathway	molclr_gin	random	2028	Full fine-tuning	0.9424435906421892
+kegg_pathway	molclr_gin	random	2029	Full fine-tuning	0.9577610844064414
+kegg_pathway	molclr_gin	random	2030	Full fine-tuning	0.9563341665750308
+kegg_pathway	molclr_gin	scaffold	2026	Full fine-tuning	0.9273726847841915
+kegg_pathway	molclr_gin	scaffold	2027	Full fine-tuning	0.9329396689955844
+kegg_pathway	molclr_gin	scaffold	2028	Full fine-tuning	0.9253665114913796
+kegg_pathway	molclr_gin	scaffold	2029	Full fine-tuning	0.933515092445402
+kegg_pathway	molclr_gin	scaffold	2030	Full fine-tuning	0.9374303488836678
