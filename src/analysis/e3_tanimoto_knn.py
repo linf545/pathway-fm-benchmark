@@ -226,18 +226,69 @@ def labels_for_task(root: Path, task: str, table: pd.DataFrame, key: str):
     return y, target_cols
 
 
-def partitions(root, task, table, key, mode, seed):
-    assign = assignments(root, task, table, key, mode, seed)
-    if task == "pmn":
-        is_a = table[key].str.startswith("BAO_A_").to_numpy()
-        is_b = table[key].str.startswith("BAO_B_").to_numpy()
-        train = np.flatnonzero(is_a & (assign == "train"))
-        test = np.flatnonzero(is_b)
-    else:
+def partitions(root, task, table, key, mode, seed,
+               pmn_combined=False, combined_split_dir=None):
+    if task == "pmn" and pmn_combined:
+        split_dir = Path(
+            combined_split_dir or "results/pmn_combined_split_audit"
+        )
+        if not split_dir.is_absolute():
+            split_dir = root / split_dir
+
+        path = split_dir / f"pmn_combined_{mode}_split_seed{seed}.tsv"
+        if not path.exists():
+            raise FileNotFoundError(f"Combined PMN split file not found: {path}")
+
+        saved = pd.read_csv(path, sep="\t", dtype={key: str},
+                            usecols=[key, "split"])
+        if saved[key].isna().any() or saved[key].duplicated().any():
+            raise ValueError(f"{path}: null or duplicate compound IDs")
+
+        expected = set(table[key].astype(str))
+        observed = set(saved[key].astype(str))
+        if expected != observed:
+            raise ValueError(
+                f"{path}: compound ID mismatch; "
+                f"missing={len(expected - observed)}, extra={len(observed - expected)}"
+            )
+
+        split_map = (
+            saved.assign(**{key: saved[key].astype(str)})
+            .set_index(key)["split"]
+            .astype(str).str.strip().str.lower()
+        )
+        assign = table[key].astype(str).map(split_map)
+        if assign.isna().any():
+            raise ValueError(f"{path}: some task compounds have no split assignment")
+        assign = assign.to_numpy()
+
+        allowed = {"train", "validation", "test"}
+        unexpected = set(assign) - allowed
+        if unexpected:
+            raise ValueError(f"{path}: unexpected split labels: {sorted(unexpected)}")
+
+        for name in ("train", "validation", "test"):
+            if not np.any(assign == name):
+                raise ValueError(f"{path}: empty {name} partition")
+
+        # Validation is deliberately excluded from the k-NN reference set.
         train = np.flatnonzero(assign == "train")
         test = np.flatnonzero(assign == "test")
+    else:
+        assign = assignments(root, task, table, key, mode, seed)
+        if task == "pmn":
+            is_a = table[key].str.startswith("BAO_A_").to_numpy()
+            is_b = table[key].str.startswith("BAO_B_").to_numpy()
+            train = np.flatnonzero(is_a & (assign == "train"))
+            test = np.flatnonzero(is_b)
+        else:
+            train = np.flatnonzero(assign == "train")
+            test = np.flatnonzero(assign == "test")
+
     if not len(train) or not len(test):
         raise ValueError(f"{task}/{mode}/{seed}: empty train/test. Check split labels.")
+    if np.intersect1d(train, test).size:
+        raise ValueError(f"{task}/{mode}/{seed}: train/test overlap")
     return train, test
 
 
@@ -291,6 +342,15 @@ def main():
     ap.add_argument("--root", type=Path, default=Path("."))
     ap.add_argument("--output", type=Path, default=Path("results/e3_tanimoto_knn"))
     ap.add_argument("--tasks", nargs="+", choices=TASKS + ("all",), default=["all"])
+    ap.add_argument(
+        "--pmn-combined", action="store_true",
+        help="Use pooled Bao A+B PMN split assignments instead of fixed Bao B."
+    )
+    ap.add_argument(
+        "--pmn-combined-split-dir", type=Path,
+        default=Path("results/pmn_combined_split_audit"),
+        help="Directory containing pmn_combined_{random,scaffold,cluster}_split_seed*.tsv."
+    )
     ap.add_argument("--seeds", nargs="+", type=int, default=list(range(2026, 2031)))
     ap.add_argument("--k", nargs="+", type=int, default=[1, 5, 10])
     ap.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1))
@@ -311,6 +371,8 @@ def main():
         summarize(output)
         return
     tasks = TASKS if "all" in args.tasks else tuple(dict.fromkeys(args.tasks))
+    if args.pmn_combined and tasks != ("pmn",):
+        ap.error("--pmn-combined requires --tasks pmn")
     out_path = output / "metrics_by_seed.tsv"
     old = pd.read_csv(out_path, sep="\t") if out_path.exists() else pd.DataFrame()
     print(f"Exact CPU Tanimoto k-NN; tasks={', '.join(tasks)}; k={ks}; workers={args.workers}", flush=True)
@@ -320,9 +382,18 @@ def main():
         y, classes = labels_for_task(root, task, table, key)
         print(f"  Compounds={len(table):,}, labels={len(classes)}", flush=True)
         work = []
-        for mode in ("random", "scaffold"):
+        modes = (
+            ("random", "scaffold", "cluster")
+            if task == "pmn" and args.pmn_combined
+            else ("random", "scaffold")
+        )
+        for mode in modes:
             for seed in args.seeds:
-                train, test = partitions(root, task, table, key, mode, seed)
+                train, test = partitions(
+                    root, task, table, key, mode, seed,
+                    pmn_combined=args.pmn_combined,
+                    combined_split_dir=args.pmn_combined_split_dir,
+                )
                 print(f"  {mode} {seed}: train={len(train):,} test={len(test):,}", flush=True)
                 if len(train) < max(ks):
                     raise ValueError(f"{task}/{mode}/{seed} training set smaller than max k")
