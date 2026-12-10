@@ -3,7 +3,7 @@
 
 E4 produces a unified four-panel figure (PMN, then KEGG). Each panel is
 ordered by its own chemical-cluster AUROC, with a shared scale and legend.
-E2 is unchanged.
+E2 includes temporal and pooled PMN similarity distributions.
 """
 from pathlib import Path
 import argparse
@@ -34,35 +34,165 @@ def save(fig, stem, dpi):
         print('Saved:', f)
     plt.close(fig)
 
+def pooled_pmn_similarity(root):
+    from rdkit import Chem, DataStructs
+    from rdkit.Chem import rdFingerprintGenerator
+
+    base = root/'results/pmn_combined_split_audit'
+    q = pd.read_csv(base/'split_feasibility_summary.tsv', sep='\t')
+    q = q.set_index(['split_mode', 'split_seed'])
+
+    gen = rdFingerprintGenerator.GetMorganGenerator(
+        radius=2, fpSize=2048
+    )
+    cache = {}
+    values = {}
+
+    for mode in MODES[:2]:
+        for seed in sorted(SEEDS):
+            f = base/f'pmn_combined_{mode}_split_seed{seed}.tsv'
+            a = pd.read_csv(f, sep='\t')
+
+            assert a.task_compound_id.is_unique
+
+            for smi in a.canonical_smiles.unique():
+                if smi not in cache:
+                    mol = Chem.MolFromSmiles(smi)
+                    assert mol is not None, smi
+                    cache[smi] = gen.GetFingerprint(mol)
+
+            train = [
+                cache[s] for s in
+                a.loc[a.split.eq('train'), 'canonical_smiles']
+            ]
+            test = [
+                cache[s] for s in
+                a.loc[a.split.eq('test'), 'canonical_smiles']
+            ]
+
+            v = np.array([
+                max(DataStructs.BulkTanimotoSimilarity(fp, train))
+                for fp in test
+            ])
+
+            assert np.isclose(
+                v.mean(), q.loc[(mode, seed), 'maxsim_mean'],
+                atol=1e-6, rtol=0
+            ), f'Similarity audit mismatch: {mode}, {seed}'
+
+            values[(mode, seed)] = v
+
+            print(f'Pooled PMN {mode} {seed}: '
+                  f'n={len(v)}, mean={v.mean():.6f}')
+
+    return values
+
+
 def e2(root,out,dpi):
-    base=root/'results/e2_similarity'
-    d=pd.read_csv(base/'summary_by_seed.tsv',sep='\t')
-    d=d.loc[d.reference.eq('train') & d.split_mode.isin(MODES[:2])]
-    expected={(a,b,c) for a in TASKS for b in MODES[:2] for c in SEEDS}
-    assert len(d)==len(expected) and set(zip(d.task,d.split_mode,d.seed))==expected
-    bins=np.linspace(0,1,41)
-    fig,axs=plt.subplots(2,2,figsize=(9,5.8),sharex=True,layout='constrained')
-    for i,(task,name) in enumerate(TASKS.items()):
-        ax=axs.flat[i]
-        for mode,color,ls in zip(MODES[:2],COLORS,['-','--']):
-            sub=d.loc[d.task.eq(task)&d.split_mode.eq(mode)]
-            hist=[]
-            for r in sub.itertuples():
-                f=base/'per_compound'/f'{task}_{mode}_seed{r.seed}_train.tsv.gz'
-                v=pd.read_csv(f,sep='\t',usecols=['max_tanimoto']).max_tanimoto.to_numpy()
-                assert len(v)==r.n_test and np.isfinite(v).all() and ((v>=0)&(v<=1)).all(), f
-                assert np.isclose(v.mean(),r.mean,atol=1e-7),f
-                hist.append(np.histogram(v,bins=bins)[0]/len(v)*100)
-            ax.stairs(np.mean(hist,axis=0),bins,color=color,linestyle=ls,
-                      linewidth=1.6,label=mode.title(),baseline=None)
-        ax.axvline(.7,color='.45',linestyle=':',linewidth=1.1,zorder=0)
-        ax.set(title=name,xlim=(0,1),ylim=(0,None),xticks=np.arange(0,1.01,.2))
-        if i%2==0: ax.set_ylabel('Test compounds per bin (%)')
-        if i>=2: ax.set_xlabel('Maximum Tanimoto similarity')
-        ax.text(-.10,1.04,'ABCD'[i],transform=ax.transAxes,fontsize=12,fontweight='bold')
+    base = root/'results/e2_similarity'
+    d = pd.read_csv(base/'summary_by_seed.tsv', sep='\t')
+    d = d.loc[d.reference.eq('train') &
+              d.split_mode.isin(MODES[:2])]
+
+    expected = {
+        (a,b,c) for a in TASKS
+        for b in MODES[:2] for c in SEEDS
+    }
+    assert len(d) == len(expected)
+    assert set(zip(d.task,d.split_mode,d.seed)) == expected
+
+    pooled = pooled_pmn_similarity(root)
+    bins = np.linspace(0,1,41)
+
+    panels = [
+        ('np_likeness', 'NP-likeness'),
+        ('np_classification', 'NP chemical classes'),
+        ('kegg', 'KEGG pathway'),
+        ('pmn', 'PMN pathway (temporal holdout)'),
+        ('pmn_pooled', 'PMN pathway (pooled dataset)')
+    ]
+
+    fig, axs = plt.subplots(
+        2, 3, figsize=(12,6.2),
+        sharex=True, layout='constrained'
+    )
+
+    for i, (task, name) in enumerate(panels):
+        ax = axs.flat[i]
+
+        for mode, color, ls in zip(
+            MODES[:2], COLORS, ['-', '--']
+        ):
+            hist = []
+
+            if task == 'pmn_pooled':
+                for seed in sorted(SEEDS):
+                    v = pooled[(mode, seed)]
+                    hist.append(
+                        np.histogram(v,bins=bins)[0]/len(v)*100
+                    )
+            else:
+                sub = d.loc[d.task.eq(task) &
+                            d.split_mode.eq(mode)]
+
+                for r in sub.itertuples():
+                    f = base/'per_compound'/(
+                        f'{task}_{mode}_seed{r.seed}_train.tsv.gz'
+                    )
+                    v = pd.read_csv(
+                        f,sep='\t',usecols=['max_tanimoto']
+                    ).max_tanimoto.to_numpy()
+
+                    assert len(v) == r.n_test
+                    assert np.isfinite(v).all()
+                    assert ((v>=0)&(v<=1)).all()
+                    assert np.isclose(v.mean(),r.mean,atol=1e-7)
+
+                    hist.append(
+                        np.histogram(v,bins=bins)[0]/len(v)*100
+                    )
+
+            ax.stairs(
+                np.mean(hist,axis=0),bins,
+                color=color,linestyle=ls,
+                linewidth=1.6,label=mode.title(),
+                baseline=None
+            )
+
+
+        ax.set(
+            title=name,xlim=(0,1),ylim=(0,None),
+            xticks=np.arange(0,1.01,.2)
+        )
+
+        if i%3 == 0:
+            ax.set_ylabel('Test compounds per bin (%)')
+
+        if i >= 2:
+            ax.set_xlabel('Maximum Tanimoto similarity')
+            ax.tick_params(axis='x',labelbottom=True)
+
+        ax.text(
+            -.10,1.04,'ABCDE'[i],
+            transform=ax.transAxes,
+            fontsize=12,fontweight='bold'
+        )
         ax.grid(axis='y',alpha=.15)
-    axs[0,0].legend(loc='upper left',frameon=False)
+
+    ymax = max(
+        axs[1,0].get_ylim()[1],
+        axs[1,1].get_ylim()[1]
+    )
+
+    for ax in axs[1,:2]:
+        ax.set_ylim(0,ymax)
+
+    handles, labels = axs[0,0].get_legend_handles_labels()
+    axs[1,2].axis('off')
+    axs[1,2].legend(handles, labels, loc='upper center', bbox_to_anchor=(0.5, 0.62), frameon=False)
+
     save(fig,out/'supplementary/test_train_similarity_e2',dpi)
+
 
 def checked_summary(d):
     expected={(a,b) for a in MODES for b in MODELS}
