@@ -1,0 +1,3 @@
+feature	adaptation_mode	split_mode	mean	std	count
+nafm_graph_mean	full	random	0.9562277898296416	0.004094420301448537	5
+nafm_graph_mean	full	scaffold	0.9287255323565254	0.012851614593295604	5

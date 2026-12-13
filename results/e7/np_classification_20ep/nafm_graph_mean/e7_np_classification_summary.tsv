@@ -1,0 +1,3 @@
+feature	adaptation_mode	split_mode	mean_test_auroc	sd_test_auroc	mean_test_auprc	n_seeds
+nafm_graph_mean	full	random	0.9968419534635344	0.0003182454451225949	0.9787800272156979	5
+nafm_graph_mean	full	scaffold	0.9958025065090494	0.0009008084911915706	0.9624910334308074	5

@@ -8,13 +8,13 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import FormatStrFormatter, MaxNLocator
+from matplotlib.ticker import FormatStrFormatter, MaxNLocator, MultipleLocator
 from scipy.stats import t
 
 TASKS = ['np_likeness', 'np_classification', 'kegg_pathway']
 TASK_LABELS = ['NP-likeness', 'NP chemical-class prediction', 'KEGG pathway prediction']
-MODELS = ['morgan_r2_2048', 'chemberta_77m_mlm', 'molformer_c3_1_1b', 'chemeleon', 'molclr_gin']
-MODEL_LABELS = ['Morgan r2', 'ChemBERTa-77M', 'MolFormer', 'CheMeleon', 'MolCLR-GIN']
+MODELS = ['morgan_r2_2048', 'chemberta_77m_mlm', 'molformer_c3_1_1b', 'chemeleon', 'molclr_gin', 'nafm_graph_mean']
+MODEL_LABELS = ['Morgan r2', 'ChemBERTa-77M', 'MolFormer', 'CheMeleon', 'MolCLR-GIN', 'NaFM']
 SPLITS = ['random', 'scaffold']
 SEEDS = list(range(2026, 2031))
 KEY = ['task', 'feature', 'split', 'split_seed', 'adaptation']
@@ -59,7 +59,7 @@ def validate(d):
         raise ValueError(f'Unexpected or duplicate run keys: missing={expected-observed}, extra={observed-expected}')
     if not np.isfinite(d.auroc).all() or not d.auroc.between(0, 1).all():
         raise ValueError('Invalid AUROC')
-    print(f'QC passed: {len(d)} runs including 180 E7 and 150 frozen/baseline runs')
+    print(f'QC passed: {len(d)} runs including 210 E7 and 180 frozen/baseline runs')
 
 
 def summarize(d, keys, metric):
@@ -133,12 +133,15 @@ def plot_comparison(d, summary, models, mode, output, stem, dpi):
             ax.set_title(f'{TASK_LABELS[i]} — {split.capitalize()} split',pad=6)
             ax.text(-.13,1.07,chr(65+i*2+j),transform=ax.transAxes,fontweight='bold',fontsize=10,va='top')
             if j==0: ax.set_ylabel('AUROC' if i==0 else 'Macro-AUROC')
-            ax.yaxis.set_major_locator(MaxNLocator(5))
-            ax.yaxis.set_major_formatter(FormatStrFormatter('%.3f' if i==1 else '%.2f'))
+            if ax.get_ylim()[1] - ax.get_ylim()[0] < 0.05:
+                ax.yaxis.set_major_locator(MultipleLocator(0.01))
+            else:
+                ax.yaxis.set_major_locator(MaxNLocator(5))
+            ax.yaxis.set_major_formatter(FormatStrFormatter('%.2f'))
             ax.grid(axis='y',color='#e6e6e6',lw=.65)
             ax.set_axisbelow(True)
             ax.spines[['top','right']].set_visible(False)
-    handles = [Line2D([0],[0],color=c,marker=m,linestyle='none',label=mode,markersize=5) for mode,(c,m,_) in style.items()]
+    handles = [Line2D([0],[0],color=c,marker=m,linestyle='none',label='Frozen representations' if mode == 'Frozen' else mode,markersize=5) for mode,(c,m,_) in style.items()]
     fig.legend(handles=handles,loc='outside lower center',ncol=len(style),frameon=False)
     for ext in ['png','pdf']:
         fig.savefig(output/f'{stem}.{ext}',dpi=dpi,bbox_inches='tight')
