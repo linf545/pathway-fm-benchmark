@@ -1,0 +1,345 @@
+task	regime	split	condition	training_level	model_1	model_2	n_pairs	family_size	model_1_mean	model_2_mean	ci_low	ci_high	p_value	p_holm	significant_raw	significant_holm
+kegg_pathway	full_data	random	all		chemberta_100m_mlm	morgan_r2_2048	5	10	0.9349074977	0.9707091726	-0.0388164605	-0.03278688929	5.046015942e-06	5.046015942e-05	True	True
+kegg_pathway	full_data	random	all		chemberta_77m_mlm	morgan_r2_2048	5	10	0.9418378516	0.9707091726	-0.03320658348	-0.02453605859	5.034639036e-05	0.0003524247325	True	True
+kegg_pathway	full_data	random	all		chemeleon	morgan_r2_2048	5	10	0.9668234401	0.9707091726	-0.01301308487	0.005241619877	0.3026728108	0.3026728108	False	False
+kegg_pathway	full_data	random	all		graphmvp_gin	morgan_r2_2048	5	10	0.9285984885	0.9707091726	-0.0489848106	-0.03523655765	7.007338109e-05	0.0003973188789	True	True
+kegg_pathway	full_data	random	all		molclr_gcn	morgan_r2_2048	5	10	0.917829601	0.9707091726	-0.06138903605	-0.04437010722	6.621981316e-05	0.0003973188789	True	True
+kegg_pathway	full_data	random	all		molclr_gin	morgan_r2_2048	5	10	0.9214327181	0.9707091726	-0.05587802121	-0.0426748877	3.202683094e-05	0.0002562146475	True	True
+kegg_pathway	full_data	random	all		molebert_gin	morgan_r2_2048	5	10	0.942304016	0.9707091726	-0.03494196291	-0.02186835039	0.0002706668746	0.0008120006239	True	True
+kegg_pathway	full_data	random	all		molformer_c3_1_1b	morgan_r2_2048	5	10	0.9509907494	0.9707091726	-0.02304739223	-0.01638945417	8.004150162e-05	0.0003973188789	True	True
+kegg_pathway	full_data	random	all		moljepa_cls	morgan_r2_2048	5	10	0.9576798449	0.9707091726	-0.01451064465	-0.01154801084	1.66824394e-05	0.0001501419546	True	True
+kegg_pathway	full_data	random	all		nafm_graph_mean	morgan_r2_2048	5	10	0.9396864641	0.9707091726	-0.03818869992	-0.02385671714	0.0002746640628	0.0008120006239	True	True
+kegg_pathway	full_data	scaffold	all		chemberta_100m_mlm	morgan_r2_2048	5	10	0.9163142036	0.9572844855	-0.0630769029	-0.01886366088	0.00676503032	0.0338251516	True	True
+kegg_pathway	full_data	scaffold	all		chemberta_77m_mlm	morgan_r2_2048	5	10	0.9321412378	0.9572844855	-0.04567384191	-0.004612653407	0.02727141845	0.06646582626	True	False
+kegg_pathway	full_data	scaffold	all		chemeleon	morgan_r2_2048	5	10	0.9559927837	0.9572844855	-0.008395623725	0.005812220138	0.6402153541	0.6402153541	False	False
+kegg_pathway	full_data	scaffold	all		graphmvp_gin	morgan_r2_2048	5	10	0.9155263451	0.9572844855	-0.05654302518	-0.02697325571	0.001428323404	0.009998263826	True	True
+kegg_pathway	full_data	scaffold	all		molclr_gcn	morgan_r2_2048	5	10	0.8968122411	0.9572844855	-0.07761898002	-0.0433255087	0.0006096588632	0.005486929769	True	True
+kegg_pathway	full_data	scaffold	all		molclr_gin	morgan_r2_2048	5	10	0.9044015771	0.9572844855	-0.07770738508	-0.02805843181	0.004091770491	0.02455062295	True	True
+kegg_pathway	full_data	scaffold	all		molebert_gin	morgan_r2_2048	5	10	0.9226891827	0.9572844855	-0.04389792738	-0.02529267817	0.0004964406078	0.004964406078	True	True
+kegg_pathway	full_data	scaffold	all		molformer_c3_1_1b	morgan_r2_2048	5	10	0.9302121549	0.9572844855	-0.04777755691	-0.006367104389	0.02215527542	0.06646582626	True	False
+kegg_pathway	full_data	scaffold	all		moljepa_cls	morgan_r2_2048	5	10	0.938485917	0.9572844855	-0.03042877692	-0.007168360014	0.0109248517	0.04369940678	True	True
+kegg_pathway	full_data	scaffold	all		nafm_graph_mean	morgan_r2_2048	5	10	0.9115431469	0.9572844855	-0.06103994277	-0.03044273449	0.001149947501	0.009199580007	True	True
+np_classification	full_data	random	all		chemberta_100m_mlm	morgan_r2_2048	5	10	0.9865817705	0.9972518915	-0.01124548634	-0.01009475557	8.515323165e-07	7.663790848e-06	True	True
+np_classification	full_data	random	all		chemberta_77m_mlm	morgan_r2_2048	5	10	0.9918561196	0.9972518915	-0.006040613393	-0.004750930333	2.03445092e-05	8.137803681e-05	True	True
+np_classification	full_data	random	all		chemeleon	morgan_r2_2048	5	10	0.9973743837	0.9972518915	-0.0009814496434	0.001226434142	0.7734039084	0.7734039084	False	False
+np_classification	full_data	random	all		graphmvp_gin	morgan_r2_2048	5	10	0.9845793885	0.9972518915	-0.0134830331	-0.01186197294	1.683786013e-06	1.34702881e-05	True	True
+np_classification	full_data	random	all		molclr_gcn	morgan_r2_2048	5	10	0.9787386897	0.9972518915	-0.0190870739	-0.01793932957	9.314693635e-08	9.314693635e-07	True	True
+np_classification	full_data	random	all		molclr_gin	morgan_r2_2048	5	10	0.9813334471	0.9972518915	-0.01735941995	-0.0144774688	6.732051283e-06	4.03923077e-05	True	True
+np_classification	full_data	random	all		molebert_gin	morgan_r2_2048	5	10	0.9908679597	0.9972518915	-0.007003175866	-0.005764687622	8.866736326e-06	4.433368163e-05	True	True
+np_classification	full_data	random	all		molformer_c3_1_1b	morgan_r2_2048	5	10	0.9907069452	0.9972518915	-0.00757069605	-0.005519196589	5.964398401e-05	0.000178931952	True	True
+np_classification	full_data	random	all		moljepa_cls	morgan_r2_2048	5	10	0.9929772346	0.9972518915	-0.005222134672	-0.00332717908	0.0002336874691	0.0004673749381	True	True
+np_classification	full_data	random	all		nafm_graph_mean	morgan_r2_2048	5	10	0.9886579792	0.9972518915	-0.009324601439	-0.007863223211	5.243864358e-06	3.670705051e-05	True	True
+np_classification	full_data	scaffold	all		chemberta_100m_mlm	morgan_r2_2048	5	10	0.9803651073	0.9959239349	-0.01878102757	-0.01233662758	0.0001790431885	0.001074259131	True	True
+np_classification	full_data	scaffold	all		chemberta_77m_mlm	morgan_r2_2048	5	10	0.9885231114	0.9959239349	-0.008962612519	-0.00583903445	0.0001927615213	0.001074259131	True	True
+np_classification	full_data	scaffold	all		chemeleon	morgan_r2_2048	5	10	0.9967814445	0.9959239349	-2.321679222e-05	0.001738236127	0.053912256	0.053912256	False	False
+np_classification	full_data	scaffold	all		graphmvp_gin	morgan_r2_2048	5	10	0.9818291964	0.9959239349	-0.01617131603	-0.01201816085	4.669286398e-05	0.0003735429119	True	True
+np_classification	full_data	scaffold	all		molclr_gcn	morgan_r2_2048	5	10	0.9735575232	0.9959239349	-0.0249325102	-0.01980031322	1.729717288e-05	0.0001729717288	True	True
+np_classification	full_data	scaffold	all		molclr_gin	morgan_r2_2048	5	10	0.9764396064	0.9959239349	-0.02365209448	-0.01531656238	0.0002032702988	0.001074259131	True	True
+np_classification	full_data	scaffold	all		molebert_gin	morgan_r2_2048	5	10	0.9866135605	0.9959239349	-0.01173779022	-0.006882958567	0.0004403457026	0.001321037108	True	True
+np_classification	full_data	scaffold	all		molformer_c3_1_1b	morgan_r2_2048	5	10	0.9870943511	0.9959239349	-0.0113053679	-0.006353799729	0.0005838718923	0.001321037108	True	True
+np_classification	full_data	scaffold	all		moljepa_cls	morgan_r2_2048	5	10	0.990288939	0.9959239349	-0.006361630981	-0.004908360804	2.752112657e-05	0.0002476901391	True	True
+np_classification	full_data	scaffold	all		nafm_graph_mean	morgan_r2_2048	5	10	0.9846950293	0.9959239349	-0.0134190698	-0.009038741312	0.0001414479391	0.0009901355738	True	True
+np_likeness	full_data	random	all		chemberta_100m_mlm	morgan_r2_2048	5	10	0.9325312412	0.9413420532	-0.009771829236	-0.007849794805	1.414492495e-05	7.072462473e-05	True	True
+np_likeness	full_data	random	all		chemberta_77m_mlm	morgan_r2_2048	5	10	0.9391819446	0.9413420532	-0.002957627598	-0.001362589529	0.001673857712	0.005021573135	True	True
+np_likeness	full_data	random	all		chemeleon	morgan_r2_2048	5	10	0.9521081486	0.9413420532	0.009850846695	0.01168134412	5.240937036e-06	3.144562222e-05	True	True
+np_likeness	full_data	random	all		graphmvp_gin	morgan_r2_2048	5	10	0.9011689796	0.9413420532	-0.04198181652	-0.03836433072	4.141913332e-07	3.727721999e-06	True	True
+np_likeness	full_data	random	all		molclr_gcn	morgan_r2_2048	5	10	0.9245811969	0.9413420532	-0.01788479464	-0.01563691796	2.033728563e-06	1.423609994e-05	True	True
+np_likeness	full_data	random	all		molclr_gin	morgan_r2_2048	5	10	0.9076006093	0.9413420532	-0.03439530809	-0.03308757978	1.423473291e-08	1.423473291e-07	True	True
+np_likeness	full_data	random	all		molebert_gin	morgan_r2_2048	5	10	0.918818176	0.9413420532	-0.02371946266	-0.02132829172	7.996266897e-07	6.397013517e-06	True	True
+np_likeness	full_data	random	all		molformer_c3_1_1b	morgan_r2_2048	5	10	0.942129648	0.9413420532	-0.0003747115078	0.001949901203	0.1330722966	0.1330722966	False	False
+np_likeness	full_data	random	all		moljepa_cls	morgan_r2_2048	5	10	0.9404083425	0.9413420532	-0.001542308916	-0.0003251125586	0.01305756184	0.02611512367	True	True
+np_likeness	full_data	random	all		nafm_graph_mean	morgan_r2_2048	5	10	0.9380369821	0.9413420532	-0.004192811624	-0.002417330457	0.0004943029697	0.001977211879	True	True
+np_likeness	full_data	scaffold	all		chemberta_100m_mlm	morgan_r2_2048	5	10	0.9283764071	0.9289989073	-0.01039800921	0.009153008796	0.8682544007	0.8682544007	False	False
+np_likeness	full_data	scaffold	all		chemberta_77m_mlm	morgan_r2_2048	5	10	0.9353614435	0.9289989073	0.0008507876011	0.01187428491	0.03274398591	0.2292079014	True	False
+np_likeness	full_data	scaffold	all		chemeleon	morgan_r2_2048	5	10	0.9470320615	0.9289989073	0.01268110648	0.023385202	0.0007271234123	0.007271234123	True	True
+np_likeness	full_data	scaffold	all		graphmvp_gin	morgan_r2_2048	5	10	0.9162510302	0.9289989073	-0.01824680061	-0.007248953562	0.002997161236	0.02697445113	True	True
+np_likeness	full_data	scaffold	all		molclr_gcn	morgan_r2_2048	5	10	0.9335193614	0.9289989073	-0.007992666805	0.01703357515	0.3726103891	0.7452207782	False	False
+np_likeness	full_data	scaffold	all		molclr_gin	morgan_r2_2048	5	10	0.9167695951	0.9289989073	-0.02708239216	0.002623767746	0.0842282858	0.2526848574	False	False
+np_likeness	full_data	scaffold	all		molebert_gin	morgan_r2_2048	5	10	0.9177745743	0.9289989073	-0.02152481795	-0.0009238480234	0.0389536004	0.2292079014	True	False
+np_likeness	full_data	scaffold	all		molformer_c3_1_1b	morgan_r2_2048	5	10	0.9407665713	0.9289989073	0.0008340214545	0.02270130653	0.04040859103	0.2292079014	True	False
+np_likeness	full_data	scaffold	all		moljepa_cls	morgan_r2_2048	5	10	0.9388863452	0.9289989073	0.002442802418	0.01733207334	0.02106526569	0.1685221255	True	False
+np_likeness	full_data	scaffold	all		nafm_graph_mean	morgan_r2_2048	5	10	0.9380416125	0.9289989073	0.0008605363462	0.01722487408	0.03734935881	0.2292079014	True	False
+plantcyc_reaction_neighbor	full_data	random	easy		chemberta_100m_mlm	morgan_r2_2048	5	10	0.9379122506	0.9822355216	-0.05692963201	-0.03171691004	0.0006169336406	0.003891708007	True	True
+plantcyc_reaction_neighbor	full_data	random	easy		chemberta_77m_mlm	morgan_r2_2048	5	10	0.9598459396	0.9822355216	-0.03046185632	-0.01431730786	0.001529974754	0.005167234964	True	True
+plantcyc_reaction_neighbor	full_data	random	easy		chemeleon	morgan_r2_2048	5	10	0.9832485769	0.9822355216	-0.004620627824	0.006646738401	0.6438047522	0.6438047522	False	False
+plantcyc_reaction_neighbor	full_data	random	easy		graphmvp_gin	morgan_r2_2048	5	10	0.9504520544	0.9822355216	-0.04274319028	-0.02082374412	0.001291808741	0.005167234964	True	True
+plantcyc_reaction_neighbor	full_data	random	easy		molclr_gcn	morgan_r2_2048	5	10	0.9191756633	0.9822355216	-0.0712346097	-0.05488510704	2.810576941e-05	0.0002810576941	True	True
+plantcyc_reaction_neighbor	full_data	random	easy		molclr_gin	morgan_r2_2048	5	10	0.9521308527	0.9822355216	-0.03411592211	-0.02609341584	3.134301834e-05	0.0002820871651	True	True
+plantcyc_reaction_neighbor	full_data	random	easy		molebert_gin	morgan_r2_2048	5	10	0.9360579683	0.9822355216	-0.0554126465	-0.03694246027	0.0001560851002	0.001248680802	True	True
+plantcyc_reaction_neighbor	full_data	random	easy		molformer_c3_1_1b	morgan_r2_2048	5	10	0.9572513335	0.9822355216	-0.03254129174	-0.01742708456	0.0007822586134	0.003911293067	True	True
+plantcyc_reaction_neighbor	full_data	random	easy		moljepa_cls	morgan_r2_2048	5	10	0.9650764636	0.9822355216	-0.02501509361	-0.009303022566	0.003733694768	0.007467389536	True	True
+plantcyc_reaction_neighbor	full_data	random	easy		nafm_graph_mean	morgan_r2_2048	5	10	0.9451509712	0.9822355216	-0.04735215287	-0.02681694803	0.0005559582867	0.003891708007	True	True
+plantcyc_reaction_neighbor	full_data	random	hard		chemberta_100m_mlm	morgan_r2_2048	5	10	0.6129616969	0.7795835177	-0.1792867122	-0.1539569292	3.353562608e-06	3.018206348e-05	True	True
+plantcyc_reaction_neighbor	full_data	random	hard		chemberta_77m_mlm	morgan_r2_2048	5	10	0.6639332575	0.7795835177	-0.1394013935	-0.09189912678	0.0001732480215	0.0008662401074	True	True
+plantcyc_reaction_neighbor	full_data	random	hard		chemeleon	morgan_r2_2048	5	10	0.7704236114	0.7795835177	-0.02538664588	0.007066833358	0.1921157996	0.1921157996	False	False
+plantcyc_reaction_neighbor	full_data	random	hard		graphmvp_gin	morgan_r2_2048	5	10	0.6396725759	0.7795835177	-0.1525840486	-0.127237835	6.749089715e-06	5.399271772e-05	True	True
+plantcyc_reaction_neighbor	full_data	random	hard		molclr_gcn	morgan_r2_2048	5	10	0.6190590394	0.7795835177	-0.1792321709	-0.1418167855	1.840885054e-05	0.0001288619538	True	True
+plantcyc_reaction_neighbor	full_data	random	hard		molclr_gin	morgan_r2_2048	5	10	0.6543942324	0.7795835177	-0.1647422377	-0.08563633277	0.0009248047743	0.002266991566	True	True
+plantcyc_reaction_neighbor	full_data	random	hard		molebert_gin	morgan_r2_2048	5	10	0.6358111937	0.7795835177	-0.1521639742	-0.1353806737	1.168435496e-06	1.168435496e-05	True	True
+plantcyc_reaction_neighbor	full_data	random	hard		molformer_c3_1_1b	morgan_r2_2048	5	10	0.6644264411	0.7795835177	-0.1471993086	-0.08311484459	0.0005667478915	0.002266991566	True	True
+plantcyc_reaction_neighbor	full_data	random	hard		moljepa_cls	morgan_r2_2048	5	10	0.6533800804	0.7795835177	-0.1614103968	-0.09099647775	0.0005724601829	0.002266991566	True	True
+plantcyc_reaction_neighbor	full_data	random	hard		nafm_graph_mean	morgan_r2_2048	5	10	0.6741135309	0.7795835177	-0.1245394478	-0.08640052562	0.0001049188515	0.0006295131092	True	True
+plantcyc_reaction_neighbor	full_data	random	mixed		chemberta_100m_mlm	morgan_r2_2048	5	10	0.7689795232	0.8690197383	-0.1295604498	-0.07051998043	0.0007111465591	0.004033151988	True	True
+plantcyc_reaction_neighbor	full_data	random	mixed		chemberta_77m_mlm	morgan_r2_2048	5	10	0.802487122	0.8690197383	-0.08588068526	-0.04718454731	0.000672191998	0.004033151988	True	True
+plantcyc_reaction_neighbor	full_data	random	mixed		chemeleon	morgan_r2_2048	5	10	0.8673508111	0.8690197383	-0.02648440989	0.02314655541	0.8609638648	0.8609638648	False	False
+plantcyc_reaction_neighbor	full_data	random	mixed		graphmvp_gin	morgan_r2_2048	5	10	0.7857755485	0.8690197383	-0.1041289576	-0.06235942201	0.0003791569414	0.00265409859	True	True
+plantcyc_reaction_neighbor	full_data	random	mixed		molclr_gcn	morgan_r2_2048	5	10	0.7559944284	0.8690197383	-0.1304698391	-0.09558078073	5.613510593e-05	0.0005052159534	True	True
+plantcyc_reaction_neighbor	full_data	random	mixed		molclr_gin	morgan_r2_2048	5	10	0.7928263548	0.8690197383	-0.1005889128	-0.05179785423	0.0009732218174	0.004033151988	True	True
+plantcyc_reaction_neighbor	full_data	random	mixed		molebert_gin	morgan_r2_2048	5	10	0.7812188104	0.8690197383	-0.09586379519	-0.07973806056	7.128461212e-06	7.128461212e-05	True	True
+plantcyc_reaction_neighbor	full_data	random	mixed		molformer_c3_1_1b	morgan_r2_2048	5	10	0.7997835696	0.8690197383	-0.09142635503	-0.04704598245	0.000976963015	0.004033151988	True	True
+plantcyc_reaction_neighbor	full_data	random	mixed		moljepa_cls	morgan_r2_2048	5	10	0.7912104384	0.8690197383	-0.0938193292	-0.06179927066	0.0001745424036	0.001396339229	True	True
+plantcyc_reaction_neighbor	full_data	random	mixed		nafm_graph_mean	morgan_r2_2048	5	10	0.7958125098	0.8690197383	-0.09470251241	-0.05171194456	0.000697661903	0.004033151988	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	easy		chemberta_100m_mlm	morgan_r2_2048	5	10	0.9462441831	0.9815798359	-0.03893969201	-0.03173161346	1.082937333e-05	0.0001082937333	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	easy		chemberta_77m_mlm	morgan_r2_2048	5	10	0.9646239779	0.9815798359	-0.02220069459	-0.01171102133	0.0008525797842	0.005115478705	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	easy		chemeleon	morgan_r2_2048	5	10	0.9824496117	0.9815798359	-0.002034137074	0.003773688754	0.4523982852	0.4523982852	False	False
+plantcyc_reaction_neighbor	full_data	scaffold_pair	easy		graphmvp_gin	morgan_r2_2048	5	10	0.9556913433	0.9815798359	-0.03493885808	-0.01683812699	0.001361036181	0.006805180904	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	easy		molclr_gcn	morgan_r2_2048	5	10	0.923462662	0.9815798359	-0.06838497232	-0.04784937539	9.577512454e-05	0.0008619761208	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	easy		molclr_gin	morgan_r2_2048	5	10	0.9538512353	0.9815798359	-0.03503737852	-0.02041982263	0.0004594180862	0.003215926603	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	easy		molebert_gin	morgan_r2_2048	5	10	0.9433493343	0.9815798359	-0.04529772705	-0.03116327616	0.0001145047701	0.0009160381608	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	easy		molformer_c3_1_1b	morgan_r2_2048	5	10	0.9581171739	0.9815798359	-0.03201613644	-0.01490918762	0.001595577905	0.006805180904	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	easy		moljepa_cls	morgan_r2_2048	5	10	0.9639193494	0.9815798359	-0.02648074344	-0.008840229532	0.005126075442	0.01030494436	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	easy		nafm_graph_mean	morgan_r2_2048	5	10	0.9489834265	0.9815798359	-0.0471857011	-0.01800711756	0.003434981455	0.01030494436	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	hard		chemberta_100m_mlm	morgan_r2_2048	5	10	0.5207230516	0.7764323777	-0.2906190318	-0.2207996203	3.451638815e-05	0.0002761311052	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	hard		chemberta_77m_mlm	morgan_r2_2048	5	10	0.6176942499	0.7764323777	-0.1922037707	-0.1252724848	0.000192023634	0.0010566346	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	hard		chemeleon	morgan_r2_2048	5	10	0.7033965297	0.7764323777	-0.1224625671	-0.02360912881	0.01482101171	0.01482101171	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	hard		graphmvp_gin	morgan_r2_2048	5	10	0.5956342391	0.7764323777	-0.189593053	-0.1720032242	5.642314416e-07	5.642314416e-06	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	hard		molclr_gcn	morgan_r2_2048	5	10	0.5563306469	0.7764323777	-0.2614316011	-0.1787718604	0.0001217947769	0.0008525634382	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	hard		molclr_gin	morgan_r2_2048	5	10	0.6593620176	0.7764323777	-0.1436984772	-0.09044224297	0.0002585730457	0.0010566346	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	hard		molebert_gin	morgan_r2_2048	5	10	0.6248476975	0.7764323777	-0.1708765243	-0.1322928362	2.612218489e-05	0.0002350996641	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	hard		molformer_c3_1_1b	morgan_r2_2048	5	10	0.5897509579	0.7764323777	-0.2323464837	-0.1410163559	0.0003435425086	0.0010566346	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	hard		moljepa_cls	morgan_r2_2048	5	10	0.644840431	0.7764323777	-0.1854135502	-0.0777703432	0.002458938661	0.004917877321	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	hard		nafm_graph_mean	morgan_r2_2048	5	10	0.616464086	0.7764323777	-0.192958146	-0.1269784374	0.0001761057666	0.0010566346	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	mixed		chemberta_100m_mlm	morgan_r2_2048	5	10	0.7400566639	0.8652445648	-0.1378777541	-0.1124980478	1.056628732e-05	8.453029856e-05	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	mixed		chemberta_77m_mlm	morgan_r2_2048	5	10	0.785751824	0.8652445648	-0.09619630989	-0.06278917183	0.0001895474269	0.001137284561	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	mixed		chemeleon	morgan_r2_2048	5	10	0.8470882694	0.8652445648	-0.04453797592	0.008225385092	0.1286281699	0.1286281699	False	False
+plantcyc_reaction_neighbor	full_data	scaffold_pair	mixed		graphmvp_gin	morgan_r2_2048	5	10	0.7548472571	0.8652445648	-0.1375264963	-0.08326811917	0.000349752177	0.001537487038	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	mixed		molclr_gcn	morgan_r2_2048	5	10	0.7326683402	0.8652445648	-0.1475879904	-0.1175644589	1.641568948e-05	0.0001149098264	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	mixed		molclr_gin	morgan_r2_2048	5	10	0.7938322984	0.8652445648	-0.07592379761	-0.0669007352	1.602883336e-06	1.602883336e-05	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	mixed		molebert_gin	morgan_r2_2048	5	10	0.7859074294	0.8652445648	-0.0863616937	-0.07231257709	6.163483155e-06	5.547134839e-05	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	mixed		molformer_c3_1_1b	morgan_r2_2048	5	10	0.7489518651	0.8652445648	-0.1544909533	-0.07809444619	0.001073211592	0.002146423183	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	mixed		moljepa_cls	morgan_r2_2048	5	10	0.764192026	0.8652445648	-0.1250792248	-0.07702585288	0.0003074974077	0.001537487038	True	True
+plantcyc_reaction_neighbor	full_data	scaffold_pair	mixed		nafm_graph_mean	morgan_r2_2048	5	10	0.7664259186	0.8652445648	-0.1237380872	-0.07389920524	0.0003867922748	0.001537487038	True	True
+pmn_secondary_pathway	full_data	random	all		chemberta_100m_mlm	morgan_r2_2048	5	10	0.8148184306	0.9189253173	-0.1233431246	-0.08487064884	0.0001142988913	0.0005818260568	True	True
+pmn_secondary_pathway	full_data	random	all		chemberta_77m_mlm	morgan_r2_2048	5	10	0.8505875158	0.9189253173	-0.07630426039	-0.06037134248	1.842999359e-05	0.0001474399487	True	True
+pmn_secondary_pathway	full_data	random	all		chemeleon	morgan_r2_2048	5	10	0.8205017179	0.9189253173	-0.1089691005	-0.08787809826	1.317550702e-05	0.0001185795632	True	True
+pmn_secondary_pathway	full_data	random	all		graphmvp_gin	morgan_r2_2048	5	10	0.8857435907	0.9189253173	-0.04291171672	-0.02345173635	0.0006941032028	0.002435418814	True	True
+pmn_secondary_pathway	full_data	random	all		molclr_gcn	morgan_r2_2048	5	10	0.8893291164	0.9189253173	-0.03798525641	-0.02120714532	0.0006088547036	0.002435418814	True	True
+pmn_secondary_pathway	full_data	random	all		molclr_gin	morgan_r2_2048	5	10	0.8286787988	0.9189253173	-0.1009856898	-0.07950734706	2.000120726e-05	0.0001474399487	True	True
+pmn_secondary_pathway	full_data	random	all		molebert_gin	morgan_r2_2048	5	10	0.8798184493	0.9189253173	-0.06109032073	-0.01712341512	0.007821908908	0.007821908908	True	True
+pmn_secondary_pathway	full_data	random	all		molformer_c3_1_1b	morgan_r2_2048	5	10	0.8297522665	0.9189253173	-0.1049772311	-0.07336887044	9.697100947e-05	0.0005818260568	True	True
+pmn_secondary_pathway	full_data	random	all		moljepa_cls	morgan_r2_2048	5	10	0.8561384278	0.9189253173	-0.08281366101	-0.04276011785	0.0009591474169	0.002435418814	True	True
+pmn_secondary_pathway	full_data	random	all		nafm_graph_mean	morgan_r2_2048	5	10	0.8200129604	0.9189253173	-0.1085257912	-0.08929892258	8.936497617e-06	8.936497617e-05	True	True
+pmn_secondary_pathway	full_data	scaffold	all		chemberta_100m_mlm	morgan_r2_2048	5	10	0.8186614547	0.9031193873	-0.1127850044	-0.05613086075	0.001162324269	0.00813626988	True	True
+pmn_secondary_pathway	full_data	scaffold	all		chemberta_77m_mlm	morgan_r2_2048	5	10	0.8423448224	0.9031193873	-0.07870276221	-0.04284636757	0.0007103235966	0.005682588773	True	True
+pmn_secondary_pathway	full_data	scaffold	all		chemeleon	morgan_r2_2048	5	10	0.8381566178	0.9031193873	-0.08877600765	-0.04114953131	0.001629126627	0.009774759762	True	True
+pmn_secondary_pathway	full_data	scaffold	all		graphmvp_gin	morgan_r2_2048	5	10	0.8691629009	0.9031193873	-0.06090575426	-0.00700721846	0.02493310566	0.04986621132	True	True
+pmn_secondary_pathway	full_data	scaffold	all		molclr_gcn	morgan_r2_2048	5	10	0.8850699945	0.9031193873	-0.03562467848	-0.0004741069721	0.04633290976	0.04986621132	True	True
+pmn_secondary_pathway	full_data	scaffold	all		molclr_gin	morgan_r2_2048	5	10	0.8205181673	0.9031193873	-0.1030470093	-0.0621554305	0.0003597462288	0.003237716059	True	True
+pmn_secondary_pathway	full_data	scaffold	all		molebert_gin	morgan_r2_2048	5	10	0.8633204338	0.9031193873	-0.06198324305	-0.01761466389	0.007592031726	0.0303681269	True	True
+pmn_secondary_pathway	full_data	scaffold	all		molformer_c3_1_1b	morgan_r2_2048	5	10	0.8251928631	0.9031193873	-0.1264442894	-0.02940875877	0.01116571	0.03349712999	True	True
+pmn_secondary_pathway	full_data	scaffold	all		moljepa_cls	morgan_r2_2048	5	10	0.8410289501	0.9031193873	-0.08561883446	-0.03856203977	0.001846586053	0.009774759762	True	True
+pmn_secondary_pathway	full_data	scaffold	all		nafm_graph_mean	morgan_r2_2048	5	10	0.8043796239	0.9031193873	-0.1134729655	-0.08400656122	4.910195746e-05	0.0004910195746	True	True
+np_classification	sample_efficiency	random	all	10	chemberta_100m_mlm	morgan_r2_2048	5	10	0.6855450008	0.8541555562	-0.2616774914	-0.07554361944	0.007332865973	0.06599579375	True	False
+np_classification	sample_efficiency	random	all	10	chemberta_77m_mlm	morgan_r2_2048	5	10	0.8938874892	0.8541555562	0.0143977347	0.06506613122	0.01211583366	0.09692666927	True	False
+np_classification	sample_efficiency	random	all	10	chemeleon	morgan_r2_2048	5	10	0.7059007438	0.8541555562	-0.2267136331	-0.06979599173	0.006312936192	0.06312936192	True	False
+np_classification	sample_efficiency	random	all	10	graphmvp_gin	morgan_r2_2048	5	10	0.8587856823	0.8541555562	-0.06773840471	0.07699865694	0.8676412704	1	False	False
+np_classification	sample_efficiency	random	all	10	molclr_gcn	morgan_r2_2048	5	10	0.7381544609	0.8541555562	-0.1988087182	-0.0331934724	0.01769984215	0.1061990529	True	False
+np_classification	sample_efficiency	random	all	10	molclr_gin	morgan_r2_2048	5	10	0.7767806521	0.8541555562	-0.1456080571	-0.009141751056	0.03456622877	0.1382649151	True	False
+np_classification	sample_efficiency	random	all	10	molebert_gin	morgan_r2_2048	5	10	0.830284927	0.8541555562	-0.04206885658	-0.005672401862	0.02192846619	0.1096423309	True	False
+np_classification	sample_efficiency	random	all	10	molformer_c3_1_1b	morgan_r2_2048	5	10	0.8294101986	0.8541555562	-0.0499181177	0.0004274025212	0.0524805897	0.1574417691	False	False
+np_classification	sample_efficiency	random	all	10	moljepa_cls	morgan_r2_2048	5	10	0.8469774877	0.8541555562	-0.04483978219	0.03048364518	0.6246912255	1	False	False
+np_classification	sample_efficiency	random	all	10	nafm_graph_mean	morgan_r2_2048	5	10	0.7528405044	0.8541555562	-0.1693660733	-0.03326403019	0.01445151674	0.1011606172	True	False
+np_classification	sample_efficiency	random	all	30	chemberta_100m_mlm	morgan_r2_2048	5	10	0.7846990128	0.9034923184	-0.124856005	-0.1127306062	6.834606507e-07	6.834606507e-06	True	True
+np_classification	sample_efficiency	random	all	30	chemberta_77m_mlm	morgan_r2_2048	5	10	0.9250569969	0.9034923184	0.007458208931	0.03567114795	0.01321728031	0.03965184092	True	True
+np_classification	sample_efficiency	random	all	30	chemeleon	morgan_r2_2048	5	10	0.8216771333	0.9034923184	-0.1221433796	-0.04148699071	0.004888038698	0.02842047472	True	True
+np_classification	sample_efficiency	random	all	30	graphmvp_gin	morgan_r2_2048	5	10	0.9117176479	0.9034923184	-0.01528979374	0.03174045277	0.3864576129	0.7729152257	False	False
+np_classification	sample_efficiency	random	all	30	molclr_gcn	morgan_r2_2048	5	10	0.8060685317	0.9034923184	-0.1409915096	-0.05385606393	0.003424371292	0.02608039358	True	True
+np_classification	sample_efficiency	random	all	30	molclr_gin	morgan_r2_2048	5	10	0.8271539824	0.9034923184	-0.1100246442	-0.04265202776	0.003260049198	0.02608039358	True	True
+np_classification	sample_efficiency	random	all	30	molebert_gin	morgan_r2_2048	5	10	0.8791200568	0.9034923184	-0.036282127	-0.01246239621	0.004736745787	0.02842047472	True	True
+np_classification	sample_efficiency	random	all	30	molformer_c3_1_1b	morgan_r2_2048	5	10	0.8860839505	0.9034923184	-0.02663591034	-0.008180825489	0.006349147481	0.02842047472	True	True
+np_classification	sample_efficiency	random	all	30	moljepa_cls	morgan_r2_2048	5	10	0.8978609633	0.9034923184	-0.02475402919	0.01349131886	0.4594761216	0.7729152257	False	False
+np_classification	sample_efficiency	random	all	30	nafm_graph_mean	morgan_r2_2048	5	10	0.8153283882	0.9034923184	-0.1086191282	-0.06770873229	0.0002794431862	0.002514988676	True	True
+np_classification	sample_efficiency	random	all	100	chemberta_100m_mlm	morgan_r2_2048	5	10	0.8641838229	0.9465355051	-0.09692764623	-0.06777571822	9.646691692e-05	0.0008682022522	True	True
+np_classification	sample_efficiency	random	all	100	chemberta_77m_mlm	morgan_r2_2048	5	10	0.9547309861	0.9465355051	0.002663324595	0.01372763735	0.01469493334	0.05758343684	True	False
+np_classification	sample_efficiency	random	all	100	chemeleon	morgan_r2_2048	5	10	0.9029654395	0.9465355051	-0.07247782322	-0.01466230796	0.01386578476	0.05758343684	True	False
+np_classification	sample_efficiency	random	all	100	graphmvp_gin	morgan_r2_2048	5	10	0.9420640891	0.9465355051	-0.01671254344	0.007769711329	0.3678584766	0.3678584766	False	False
+np_classification	sample_efficiency	random	all	100	molclr_gcn	morgan_r2_2048	5	10	0.862951736	0.9465355051	-0.1090024191	-0.0581651192	0.0007986487898	0.005590541529	True	True
+np_classification	sample_efficiency	random	all	100	molclr_gin	morgan_r2_2048	5	10	0.8688847857	0.9465355051	-0.09387539249	-0.06142604629	0.0001853936015	0.001483148812	True	True
+np_classification	sample_efficiency	random	all	100	molebert_gin	morgan_r2_2048	5	10	0.9239099475	0.9465355051	-0.03468385258	-0.01056726267	0.006473497214	0.03884098328	True	True
+np_classification	sample_efficiency	random	all	100	molformer_c3_1_1b	morgan_r2_2048	5	10	0.9275421197	0.9465355051	-0.03092592638	-0.007060844499	0.01151668737	0.05758343684	True	False
+np_classification	sample_efficiency	random	all	100	moljepa_cls	morgan_r2_2048	5	10	0.9357751989	0.9465355051	-0.02002513002	-0.001495482358	0.03213964171	0.06427928342	True	False
+np_classification	sample_efficiency	random	all	100	nafm_graph_mean	morgan_r2_2048	5	10	0.8729493906	0.9465355051	-0.08403849579	-0.06313373324	4.039542156e-05	0.0004039542156	True	True
+np_classification	sample_efficiency	random	all	300	chemberta_100m_mlm	morgan_r2_2048	5	10	0.9176384983	0.9660181868	-0.05720449527	-0.03955488182	0.000108634769	0.0009777129206	True	True
+np_classification	sample_efficiency	random	all	300	chemberta_77m_mlm	morgan_r2_2048	5	10	0.9686157787	0.9660181868	0.001225427121	0.003969756702	0.006271618405	0.01254323681	True	True
+np_classification	sample_efficiency	random	all	300	chemeleon	morgan_r2_2048	5	10	0.9574640943	0.9660181868	-0.01622397657	-0.0008842085829	0.03634348577	0.03634348577	True	True
+np_classification	sample_efficiency	random	all	300	graphmvp_gin	morgan_r2_2048	5	10	0.9565760912	0.9660181868	-0.01205650164	-0.006827689579	0.0005561001647	0.002780500824	True	True
+np_classification	sample_efficiency	random	all	300	molclr_gcn	morgan_r2_2048	5	10	0.9217722873	0.9660181868	-0.05576574774	-0.03272605129	0.0004379747434	0.00262784846	True	True
+np_classification	sample_efficiency	random	all	300	molclr_gin	morgan_r2_2048	5	10	0.9220380004	0.9660181868	-0.05232322381	-0.03563714897	0.0001267846972	0.001014277578	True	True
+np_classification	sample_efficiency	random	all	300	molebert_gin	morgan_r2_2048	5	10	0.952564177	0.9660181868	-0.01864606811	-0.008261951604	0.00197780049	0.006961704437	True	True
+np_classification	sample_efficiency	random	all	300	molformer_c3_1_1b	morgan_r2_2048	5	10	0.9512911745	0.9660181868	-0.01697653223	-0.01247749239	5.38744498e-05	0.000538744498	True	True
+np_classification	sample_efficiency	random	all	300	moljepa_cls	morgan_r2_2048	5	10	0.9609203431	0.9660181868	-0.006999518389	-0.003196169014	0.001740426109	0.006961704437	True	True
+np_classification	sample_efficiency	random	all	300	nafm_graph_mean	morgan_r2_2048	5	10	0.9247878446	0.9660181868	-0.04933425199	-0.03312643243	0.0001457917677	0.001020542374	True	True
+np_classification	sample_efficiency	random	all	1000	chemberta_100m_mlm	morgan_r2_2048	5	10	0.9500004723	0.9791382363	-0.03171594458	-0.02655958327	6.147358489e-06	6.147358489e-05	True	True
+np_classification	sample_efficiency	random	all	1000	chemberta_77m_mlm	morgan_r2_2048	5	10	0.97826474	0.9791382363	-0.00228943552	0.0005424430175	0.161909848	0.3238196959	False	False
+np_classification	sample_efficiency	random	all	1000	chemeleon	morgan_r2_2048	5	10	0.9794156043	0.9791382363	-0.002535241349	0.003089977447	0.7977940893	0.7977940893	False	False
+np_classification	sample_efficiency	random	all	1000	graphmvp_gin	morgan_r2_2048	5	10	0.9664160069	0.9791382363	-0.01487837139	-0.01056608725	8.127177548e-05	0.0005689024284	True	True
+np_classification	sample_efficiency	random	all	1000	molclr_gcn	morgan_r2_2048	5	10	0.9501438627	0.9791382363	-0.03399042499	-0.02399832222	8.67715492e-05	0.0005689024284	True	True
+np_classification	sample_efficiency	random	all	1000	molclr_gin	morgan_r2_2048	5	10	0.9527520783	0.9791382363	-0.03096115398	-0.02181116185	8.892940845e-05	0.0005689024284	True	True
+np_classification	sample_efficiency	random	all	1000	molebert_gin	morgan_r2_2048	5	10	0.9720421736	0.9791382363	-0.008771115066	-0.00542101031	0.0002989474318	0.001195789727	True	True
+np_classification	sample_efficiency	random	all	1000	molformer_c3_1_1b	morgan_r2_2048	5	10	0.9691801821	0.9791382363	-0.01110079224	-0.008815316116	1.731226067e-05	0.000155810346	True	True
+np_classification	sample_efficiency	random	all	1000	moljepa_cls	morgan_r2_2048	5	10	0.9757452391	0.9791382363	-0.005172375739	-0.001613618508	0.00611089818	0.01833269454	True	True
+np_classification	sample_efficiency	random	all	1000	nafm_graph_mean	morgan_r2_2048	5	10	0.957021932	0.9791382363	-0.02467425953	-0.01955834898	1.786112404e-05	0.000155810346	True	True
+np_classification	sample_efficiency	random	all	10000	chemberta_100m_mlm	morgan_r2_2048	5	10	0.9784700926	0.9929072899	-0.01543780336	-0.01343659132	2.320137648e-06	2.320137648e-05	True	True
+np_classification	sample_efficiency	random	all	10000	chemberta_77m_mlm	morgan_r2_2048	5	10	0.9884237777	0.9929072899	-0.005190812677	-0.003776211652	6.121352998e-05	0.0001485278184	True	True
+np_classification	sample_efficiency	random	all	10000	chemeleon	morgan_r2_2048	5	10	0.9941820568	0.9929072899	0.0007175757693	0.001831957939	0.003147273992	0.003147273992	True	True
+np_classification	sample_efficiency	random	all	10000	graphmvp_gin	morgan_r2_2048	5	10	0.9805422026	0.9929072899	-0.01377223001	-0.01095794467	1.674596676e-05	0.0001004758006	True	True
+np_classification	sample_efficiency	random	all	10000	molclr_gcn	morgan_r2_2048	5	10	0.9754843128	0.9929072899	-0.01864774926	-0.01619820493	2.455121093e-06	2.320137648e-05	True	True
+np_classification	sample_efficiency	random	all	10000	molclr_gin	morgan_r2_2048	5	10	0.9766940385	0.9929072899	-0.01748492778	-0.01494157498	3.801139266e-06	3.040911413e-05	True	True
+np_classification	sample_efficiency	random	all	10000	molebert_gin	morgan_r2_2048	5	10	0.9853441039	0.9929072899	-0.008614905778	-0.006511466205	3.71319546e-05	0.0001485278184	True	True
+np_classification	sample_efficiency	random	all	10000	molformer_c3_1_1b	morgan_r2_2048	5	10	0.9844349117	0.9929072899	-0.009662726508	-0.00728202981	3.868049324e-05	0.0001485278184	True	True
+np_classification	sample_efficiency	random	all	10000	moljepa_cls	morgan_r2_2048	5	10	0.9883821284	0.9929072899	-0.004945101374	-0.004105221635	7.433259408e-06	5.203281585e-05	True	True
+np_classification	sample_efficiency	random	all	10000	nafm_graph_mean	morgan_r2_2048	5	10	0.9832202498	0.9929072899	-0.01095618054	-0.008417899718	2.931228121e-05	0.0001465614061	True	True
+np_classification	sample_efficiency	scaffold	all	10	chemberta_100m_mlm	morgan_r2_2048	5	10	0.7008902661	0.8616018926	-0.2145375358	-0.1068857172	0.001156038362	0.01156038362	True	True
+np_classification	sample_efficiency	scaffold	all	10	chemberta_77m_mlm	morgan_r2_2048	5	10	0.9060000931	0.8616018926	0.02919591515	0.05960048586	0.001257674737	0.01156038362	True	True
+np_classification	sample_efficiency	scaffold	all	10	chemeleon	morgan_r2_2048	5	10	0.713522071	0.8616018926	-0.2156812058	-0.08047843736	0.003694427921	0.02955542337	True	True
+np_classification	sample_efficiency	scaffold	all	10	graphmvp_gin	morgan_r2_2048	5	10	0.8846331604	0.8616018926	-0.0122902168	0.05835275241	0.144484669	0.5779386758	False	False
+np_classification	sample_efficiency	scaffold	all	10	molclr_gcn	morgan_r2_2048	5	10	0.7902957896	0.8616018926	-0.1115837315	-0.03102847443	0.007956025646	0.05569217952	True	False
+np_classification	sample_efficiency	scaffold	all	10	molclr_gin	morgan_r2_2048	5	10	0.8187198256	0.8616018926	-0.1171704779	0.03140634395	0.1842690069	0.5779386758	False	False
+np_classification	sample_efficiency	scaffold	all	10	molebert_gin	morgan_r2_2048	5	10	0.8025236799	0.8616018926	-0.1020316889	-0.01612473639	0.01879887379	0.1127932427	True	False
+np_classification	sample_efficiency	scaffold	all	10	molformer_c3_1_1b	morgan_r2_2048	5	10	0.8556883962	0.8616018926	-0.03187412504	0.02004713228	0.5614481776	1	False	False
+np_classification	sample_efficiency	scaffold	all	10	moljepa_cls	morgan_r2_2048	5	10	0.8689442377	0.8616018926	-0.05614110279	0.07082579301	0.7641997311	1	False	False
+np_classification	sample_efficiency	scaffold	all	10	nafm_graph_mean	morgan_r2_2048	5	10	0.8172878029	0.8616018926	-0.08158705035	-0.00704112906	0.02990719154	0.1495359577	True	False
+np_classification	sample_efficiency	scaffold	all	30	chemberta_100m_mlm	morgan_r2_2048	5	10	0.7802839668	0.9082944456	-0.1735930684	-0.08242788921	0.001459570258	0.01167656206	True	True
+np_classification	sample_efficiency	scaffold	all	30	chemberta_77m_mlm	morgan_r2_2048	5	10	0.9286909544	0.9082944456	0.001977922006	0.03881509558	0.0371262251	0.1856311255	True	False
+np_classification	sample_efficiency	scaffold	all	30	chemeleon	morgan_r2_2048	5	10	0.8183678491	0.9082944456	-0.1376845656	-0.04216862743	0.006392631871	0.04474842309	True	True
+np_classification	sample_efficiency	scaffold	all	30	graphmvp_gin	morgan_r2_2048	5	10	0.9138052664	0.9082944456	-0.006843588605	0.01786523022	0.2832582487	0.5665164973	False	False
+np_classification	sample_efficiency	scaffold	all	30	molclr_gcn	morgan_r2_2048	5	10	0.8276584933	0.9082944456	-0.1063871014	-0.05488480319	0.0009636089721	0.008672480748	True	True
+np_classification	sample_efficiency	scaffold	all	30	molclr_gin	morgan_r2_2048	5	10	0.8386425983	0.9082944456	-0.1350980209	-0.004205673699	0.04176694697	0.1856311255	True	False
+np_classification	sample_efficiency	scaffold	all	30	molebert_gin	morgan_r2_2048	5	10	0.8653991028	0.9082944456	-0.07142583799	-0.01436484755	0.01398183493	0.0838910096	True	False
+np_classification	sample_efficiency	scaffold	all	30	molformer_c3_1_1b	morgan_r2_2048	5	10	0.8871590365	0.9082944456	-0.04119979656	-0.001071021552	0.04304307202	0.1856311255	True	False
+np_classification	sample_efficiency	scaffold	all	30	moljepa_cls	morgan_r2_2048	5	10	0.9147406814	0.9082944456	-0.02006013931	0.03295261104	0.5365563858	0.5665164973	False	False
+np_classification	sample_efficiency	scaffold	all	30	nafm_graph_mean	morgan_r2_2048	5	10	0.843071168	0.9082944456	-0.08296476093	-0.04748179426	0.0005191021461	0.005191021461	True	True
+np_classification	sample_efficiency	scaffold	all	100	chemberta_100m_mlm	morgan_r2_2048	5	10	0.8887353341	0.9482875403	-0.0827599514	-0.03634446085	0.00205184009	0.01846656081	True	True
+np_classification	sample_efficiency	scaffold	all	100	chemberta_77m_mlm	morgan_r2_2048	5	10	0.9549365812	0.9482875403	-0.002584036108	0.01588211809	0.1161949107	0.4647796428	False	False
+np_classification	sample_efficiency	scaffold	all	100	chemeleon	morgan_r2_2048	5	10	0.9130396542	0.9482875403	-0.0546884414	-0.01580733067	0.007312852085	0.05118996459	True	False
+np_classification	sample_efficiency	scaffold	all	100	graphmvp_gin	morgan_r2_2048	5	10	0.9465740647	0.9482875403	-0.01337483118	0.009947880009	0.704195006	1	False	False
+np_classification	sample_efficiency	scaffold	all	100	molclr_gcn	morgan_r2_2048	5	10	0.8962155082	0.9482875403	-0.08326351116	-0.02088055294	0.009769908532	0.05861945119	True	False
+np_classification	sample_efficiency	scaffold	all	100	molclr_gin	morgan_r2_2048	5	10	0.8903638441	0.9482875403	-0.08084573394	-0.03500165831	0.002173403047	0.01846656081	True	True
+np_classification	sample_efficiency	scaffold	all	100	molebert_gin	morgan_r2_2048	5	10	0.927701685	0.9482875403	-0.03308222015	-0.00808949042	0.01023155236	0.05861945119	True	False
+np_classification	sample_efficiency	scaffold	all	100	molformer_c3_1_1b	morgan_r2_2048	5	10	0.9404340675	0.9482875403	-0.02482056624	0.009113620775	0.268115511	0.8043465329	False	False
+np_classification	sample_efficiency	scaffold	all	100	moljepa_cls	morgan_r2_2048	5	10	0.9503060169	0.9482875403	-0.01198953679	0.01602649003	0.7095494909	1	False	False
+np_classification	sample_efficiency	scaffold	all	100	nafm_graph_mean	morgan_r2_2048	5	10	0.8922822747	0.9482875403	-0.07425669546	-0.03775383573	0.001041345986	0.01041345986	True	True
+np_classification	sample_efficiency	scaffold	all	300	chemberta_100m_mlm	morgan_r2_2048	5	10	0.9283668447	0.9681357222	-0.04992077016	-0.02961698477	0.0004056230719	0.003650607647	True	True
+np_classification	sample_efficiency	scaffold	all	300	chemberta_77m_mlm	morgan_r2_2048	5	10	0.9700402714	0.9681357222	-0.005145229953	0.008954328337	0.4949179426	0.4949179426	False	False
+np_classification	sample_efficiency	scaffold	all	300	chemeleon	morgan_r2_2048	5	10	0.9642193066	0.9681357222	-0.01041195802	0.002579126824	0.1694383742	0.3388767484	False	False
+np_classification	sample_efficiency	scaffold	all	300	graphmvp_gin	morgan_r2_2048	5	10	0.9597653126	0.9681357222	-0.0113236397	-0.005417179577	0.001409393164	0.00986575215	True	True
+np_classification	sample_efficiency	scaffold	all	300	molclr_gcn	morgan_r2_2048	5	10	0.9314189481	0.9681357222	-0.04478614497	-0.02864740325	0.0002260313658	0.002260313658	True	True
+np_classification	sample_efficiency	scaffold	all	300	molclr_gin	morgan_r2_2048	5	10	0.9338064742	0.9681357222	-0.04752662397	-0.02113187211	0.001949495518	0.01169697311	True	True
+np_classification	sample_efficiency	scaffold	all	300	molebert_gin	morgan_r2_2048	5	10	0.962742606	0.9681357222	-0.0110244819	0.000238249488	0.05645033638	0.1693510091	False	False
+np_classification	sample_efficiency	scaffold	all	300	molformer_c3_1_1b	morgan_r2_2048	5	10	0.960334321	0.9681357222	-0.01101021366	-0.004592588779	0.002511127884	0.01196908965	True	True
+np_classification	sample_efficiency	scaffold	all	300	moljepa_cls	morgan_r2_2048	5	10	0.9661491163	0.9681357222	-0.002596388456	-0.001376823243	0.0008276843437	0.00662147475	True	True
+np_classification	sample_efficiency	scaffold	all	300	nafm_graph_mean	morgan_r2_2048	5	10	0.9359705512	0.9681357222	-0.04522663772	-0.01910370425	0.00239381793	0.01196908965	True	True
+np_classification	sample_efficiency	scaffold	all	1000	chemberta_100m_mlm	morgan_r2_2048	5	10	0.9534819368	0.9786368333	-0.03022853245	-0.02008126055	0.0001613819389	0.00145243745	True	True
+np_classification	sample_efficiency	scaffold	all	1000	chemberta_77m_mlm	morgan_r2_2048	5	10	0.9778465374	0.9786368333	-0.002966268657	0.001385676805	0.3703171309	0.7406342619	False	False
+np_classification	sample_efficiency	scaffold	all	1000	chemeleon	morgan_r2_2048	5	10	0.9768710183	0.9786368333	-0.01076147617	0.007229846151	0.614713074	0.7406342619	False	False
+np_classification	sample_efficiency	scaffold	all	1000	graphmvp_gin	morgan_r2_2048	5	10	0.9689240851	0.9786368333	-0.01219155808	-0.007233938304	0.0004052504109	0.002853979513	True	True
+np_classification	sample_efficiency	scaffold	all	1000	molclr_gcn	morgan_r2_2048	5	10	0.9470016802	0.9786368333	-0.03342980652	-0.02984049972	1.042868819e-06	1.042868819e-05	True	True
+np_classification	sample_efficiency	scaffold	all	1000	molclr_gin	morgan_r2_2048	5	10	0.9529846402	0.9786368333	-0.03285792086	-0.01844646533	0.000587947388	0.003527684328	True	True
+np_classification	sample_efficiency	scaffold	all	1000	molebert_gin	morgan_r2_2048	5	10	0.9720661704	0.9786368333	-0.01130081013	-0.001840515655	0.01819727237	0.0727890895	True	False
+np_classification	sample_efficiency	scaffold	all	1000	molformer_c3_1_1b	morgan_r2_2048	5	10	0.9709320439	0.9786368333	-0.01108291382	-0.004326665017	0.003183423207	0.01591711604	True	True
+np_classification	sample_efficiency	scaffold	all	1000	moljepa_cls	morgan_r2_2048	5	10	0.9756304087	0.9786368333	-0.005888889456	-0.0001239597877	0.04430217581	0.1329065274	True	False
+np_classification	sample_efficiency	scaffold	all	1000	nafm_graph_mean	morgan_r2_2048	5	10	0.9577217197	0.9786368333	-0.0260810002	-0.01574922695	0.0003567474391	0.002853979513	True	True
+np_classification	sample_efficiency	scaffold	all	10000	chemberta_100m_mlm	morgan_r2_2048	5	10	0.9784792815	0.9938684727	-0.01673343705	-0.01404494549	5.839640063e-06	4.838823866e-05	True	True
+np_classification	sample_efficiency	scaffold	all	10000	chemberta_77m_mlm	morgan_r2_2048	5	10	0.9880712536	0.9938684727	-0.0062932189	-0.005301219468	5.376470962e-06	4.838823866e-05	True	True
+np_classification	sample_efficiency	scaffold	all	10000	chemeleon	morgan_r2_2048	5	10	0.9943270878	0.9938684727	-0.0001673167443	0.001084546908	0.1116677936	0.1116677936	False	False
+np_classification	sample_efficiency	scaffold	all	10000	graphmvp_gin	morgan_r2_2048	5	10	0.979467272	0.9938684727	-0.01683716944	-0.01196523206	8.065220513e-05	0.0002419566154	True	True
+np_classification	sample_efficiency	scaffold	all	10000	molclr_gcn	morgan_r2_2048	5	10	0.970095019	0.9938684727	-0.02626500646	-0.02128190105	1.206679302e-05	7.240075811e-05	True	True
+np_classification	sample_efficiency	scaffold	all	10000	molclr_gin	morgan_r2_2048	5	10	0.9755363797	0.9938684727	-0.02256075254	-0.01410343353	0.0002731697591	0.0005463395183	True	True
+np_classification	sample_efficiency	scaffold	all	10000	molebert_gin	morgan_r2_2048	5	10	0.9845861142	0.9938684727	-0.01013856735	-0.008426149783	7.2559008e-06	5.07913056e-05	True	True
+np_classification	sample_efficiency	scaffold	all	10000	molformer_c3_1_1b	morgan_r2_2048	5	10	0.985624786	0.9938684727	-0.008883947099	-0.007603426418	3.654880203e-06	3.654880203e-05	True	True
+np_classification	sample_efficiency	scaffold	all	10000	moljepa_cls	morgan_r2_2048	5	10	0.9867588083	0.9938684727	-0.007918175645	-0.006301153169	1.66994067e-05	7.612287695e-05	True	True
+np_classification	sample_efficiency	scaffold	all	10000	nafm_graph_mean	morgan_r2_2048	5	10	0.9804912667	0.9938684727	-0.01486351328	-0.01189089874	1.522457539e-05	7.612287695e-05	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	1	chemberta_100m_mlm	morgan_r2_2048	5	10	0.6003474195	0.6929723046	-0.1189411806	-0.06630858948	0.0006144081013	0.006144081013	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	1	chemberta_77m_mlm	morgan_r2_2048	5	10	0.6865542658	0.6929723046	-0.01432736319	0.001491285704	0.08735909825	0.08735909825	False	False
+pmn_secondary_pathway	sample_efficiency	random	all	1	chemeleon	morgan_r2_2048	5	10	0.6480357391	0.6929723046	-0.06057083433	-0.02930229656	0.001336460209	0.01069168167	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	1	graphmvp_gin	morgan_r2_2048	5	10	0.7197577927	0.6929723046	0.01207585955	0.04149511679	0.007201888135	0.03600944067	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	1	molclr_gcn	morgan_r2_2048	5	10	0.6512040778	0.6929723046	-0.07445255625	-0.009083897268	0.02383927947	0.07151783842	True	False
+pmn_secondary_pathway	sample_efficiency	random	all	1	molclr_gin	morgan_r2_2048	5	10	0.6491547927	0.6929723046	-0.05674219582	-0.03089282783	0.0007100553475	0.006390498128	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	1	molebert_gin	morgan_r2_2048	5	10	0.6341087987	0.6929723046	-0.08374161656	-0.03398539516	0.002778437447	0.01667062468	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	1	molformer_c3_1_1b	morgan_r2_2048	5	10	0.6587209668	0.6929723046	-0.06391617935	-0.004586496187	0.03272220947	0.07151783842	True	False
+pmn_secondary_pathway	sample_efficiency	random	all	1	moljepa_cls	morgan_r2_2048	5	10	0.6618713746	0.6929723046	-0.04367062802	-0.01853123186	0.002351862758	0.01646303931	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	1	nafm_graph_mean	morgan_r2_2048	5	10	0.6370859994	0.6929723046	-0.09536951037	-0.0164031	0.01710437359	0.06841749434	True	False
+pmn_secondary_pathway	sample_efficiency	random	all	2	chemberta_100m_mlm	morgan_r2_2048	5	10	0.6664212961	0.7698816239	-0.128782488	-0.07813816756	0.0003442957518	0.002728223576	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	2	chemberta_77m_mlm	morgan_r2_2048	5	10	0.7380497826	0.7698816239	-0.04665634608	-0.01700733635	0.003974675004	0.007949350008	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	2	chemeleon	morgan_r2_2048	5	10	0.6910968446	0.7698816239	-0.09802044171	-0.05954911672	0.000341027947	0.002728223576	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	2	graphmvp_gin	morgan_r2_2048	5	10	0.76942064	0.7698816239	-0.008487905065	0.007565937328	0.8810413725	0.8810413725	False	False
+pmn_secondary_pathway	sample_efficiency	random	all	2	molclr_gcn	morgan_r2_2048	5	10	0.7150206131	0.7698816239	-0.06842416291	-0.0412978585	0.0003580695276	0.002728223576	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	2	molclr_gin	morgan_r2_2048	5	10	0.6968622135	0.7698816239	-0.08528031552	-0.0607585052	7.834577392e-05	0.0007834577392	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	2	molebert_gin	morgan_r2_2048	5	10	0.6835360758	0.7698816239	-0.1032163829	-0.06947471321	0.000142422006	0.001281798054	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	2	molformer_c3_1_1b	morgan_r2_2048	5	10	0.7070459401	0.7698816239	-0.08095129162	-0.04472007597	0.0006501154099	0.002728223576	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	2	moljepa_cls	morgan_r2_2048	5	10	0.7140706448	0.7698816239	-0.07025936118	-0.04136259688	0.0004283823463	0.002728223576	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	2	nafm_graph_mean	morgan_r2_2048	5	10	0.681306056	0.7698816239	-0.1141371991	-0.06301393669	0.0006525946708	0.002728223576	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	4	chemberta_100m_mlm	morgan_r2_2048	5	10	0.7177527547	0.8194332031	-0.1285458002	-0.07481509658	0.0004637033789	0.001854813515	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	4	chemberta_77m_mlm	morgan_r2_2048	5	10	0.7732984921	0.8194332031	-0.05634132801	-0.03592809401	0.0002319784994	0.001414655145	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	4	chemeleon	morgan_r2_2048	5	10	0.7224282547	0.8194332031	-0.1171665248	-0.07684337201	0.0001815784675	0.001414655145	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	4	graphmvp_gin	morgan_r2_2048	5	10	0.8030844189	0.8194332031	-0.03235119974	-0.0003463686442	0.04703215424	0.04703215424	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	4	molclr_gcn	morgan_r2_2048	5	10	0.7641956982	0.8194332031	-0.06458401303	-0.04589099686	8.07567134e-05	0.000807567134	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	4	molclr_gin	morgan_r2_2048	5	10	0.7345529734	0.8194332031	-0.1023254533	-0.06743500605	0.0001737695229	0.001414655145	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	4	molebert_gin	morgan_r2_2048	5	10	0.7413883987	0.8194332031	-0.09368093086	-0.06240867788	0.0001571839049	0.001414655145	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	4	molformer_c3_1_1b	morgan_r2_2048	5	10	0.737761234	0.8194332031	-0.1078541189	-0.05548981942	0.0009778627394	0.002933588218	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	4	moljepa_cls	morgan_r2_2048	5	10	0.7607209264	0.8194332031	-0.07800595695	-0.0394185964	0.001075056254	0.002933588218	True	True
+pmn_secondary_pathway	sample_efficiency	random	all	4	nafm_graph_mean	morgan_r2_2048	5	10	0.7140686439	0.8194332031	-0.1269642961	-0.08376482229	0.0001720239526	0.001414655145	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	1	chemberta_100m_mlm	morgan_r2_2048	5	10	0.6275336217	0.6906607746	-0.08822869041	-0.03802561542	0.002212901128	0.01991611015	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	1	chemberta_77m_mlm	morgan_r2_2048	5	10	0.6886581004	0.6906607746	-0.02369121137	0.01968586288	0.8103098596	0.8103098596	False	False
+pmn_secondary_pathway	sample_efficiency	scaffold	all	1	chemeleon	morgan_r2_2048	5	10	0.6255641635	0.6906607746	-0.1104623221	-0.01973090012	0.01634642781	0.07940627526	True	False
+pmn_secondary_pathway	sample_efficiency	scaffold	all	1	graphmvp_gin	morgan_r2_2048	5	10	0.7093750521	0.6906607746	-0.01273340796	0.05016196295	0.1738293502	0.3476587003	False	False
+pmn_secondary_pathway	sample_efficiency	scaffold	all	1	molclr_gcn	morgan_r2_2048	5	10	0.6610595187	0.6906607746	-0.06725026554	0.008047753762	0.09443167641	0.2832950292	False	False
+pmn_secondary_pathway	sample_efficiency	scaffold	all	1	molclr_gin	morgan_r2_2048	5	10	0.6471444844	0.6906607746	-0.05481814086	-0.03221443964	0.0004337771823	0.004337771823	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	1	molebert_gin	morgan_r2_2048	5	10	0.6457637163	0.6906607746	-0.07427753975	-0.01551657683	0.01323437921	0.07940627526	True	False
+pmn_secondary_pathway	sample_efficiency	scaffold	all	1	molformer_c3_1_1b	morgan_r2_2048	5	10	0.6515571801	0.6906607746	-0.06212784349	-0.01607934556	0.009202704869	0.06441893408	True	False
+pmn_secondary_pathway	sample_efficiency	scaffold	all	1	moljepa_cls	morgan_r2_2048	5	10	0.6619445259	0.6906607746	-0.0437384774	-0.01369402	0.00605679086	0.04845432688	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	1	nafm_graph_mean	morgan_r2_2048	5	10	0.6308390328	0.6906607746	-0.1006386506	-0.01900483309	0.01523308147	0.07940627526	True	False
+pmn_secondary_pathway	sample_efficiency	scaffold	all	2	chemberta_100m_mlm	morgan_r2_2048	5	10	0.6841511955	0.7403992382	-0.07756195617	-0.03493412918	0.001846396295	0.01107837777	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	2	chemberta_77m_mlm	morgan_r2_2048	5	10	0.7378987958	0.7403992382	-0.0205329413	0.01553205657	0.719839469	0.719839469	False	False
+pmn_secondary_pathway	sample_efficiency	scaffold	all	2	chemeleon	morgan_r2_2048	5	10	0.6805021793	0.7403992382	-0.08104349041	-0.03875062721	0.001412860384	0.01060957719	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	2	graphmvp_gin	morgan_r2_2048	5	10	0.758605292	0.7403992382	0.0001073998417	0.03630470779	0.04916524582	0.1474957375	True	False
+pmn_secondary_pathway	sample_efficiency	scaffold	all	2	molclr_gcn	morgan_r2_2048	5	10	0.7162719372	0.7403992382	-0.05952118657	0.01126658475	0.1313485825	0.262697165	False	False
+pmn_secondary_pathway	sample_efficiency	scaffold	all	2	molclr_gin	morgan_r2_2048	5	10	0.6808664194	0.7403992382	-0.07902870966	-0.04003692792	0.001060957719	0.01060957719	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	2	molebert_gin	morgan_r2_2048	5	10	0.6897686021	0.7403992382	-0.07440515538	-0.02685611675	0.004096375151	0.02048187575	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	2	molformer_c3_1_1b	morgan_r2_2048	5	10	0.6994995496	0.7403992382	-0.05509050395	-0.02670887312	0.001322601818	0.01060957719	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	2	moljepa_cls	morgan_r2_2048	5	10	0.7150067231	0.7403992382	-0.04537783686	-0.005407193245	0.02428225717	0.09712902868	True	False
+pmn_secondary_pathway	sample_efficiency	scaffold	all	2	nafm_graph_mean	morgan_r2_2048	5	10	0.6562478871	0.7403992382	-0.111790763	-0.05651193908	0.001072991043	0.01060957719	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	4	chemberta_100m_mlm	morgan_r2_2048	5	10	0.7173251911	0.791067469	-0.0826747435	-0.06480981238	2.146461841e-05	0.0001931815657	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	4	chemberta_77m_mlm	morgan_r2_2048	5	10	0.7748775422	0.791067469	-0.02028058314	-0.01209927041	0.0003897462992	0.002363000124	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	4	chemeleon	morgan_r2_2048	5	10	0.7158447214	0.791067469	-0.1052317773	-0.045213718	0.002240142966	0.006720428898	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	4	graphmvp_gin	morgan_r2_2048	5	10	0.7937447451	0.791067469	-0.009399088549	0.01475364084	0.5715041874	0.5715041874	False	False
+pmn_secondary_pathway	sample_efficiency	scaffold	all	4	molclr_gcn	morgan_r2_2048	5	10	0.7582093817	0.791067469	-0.05444554887	-0.01127062568	0.01341291272	0.02682582544	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	4	molclr_gin	morgan_r2_2048	5	10	0.7235354535	0.791067469	-0.07519126974	-0.05987276123	1.652289041e-05	0.0001652289041	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	4	molebert_gin	morgan_r2_2048	5	10	0.7378062337	0.791067469	-0.06623128574	-0.04029118478	0.0003375714463	0.002363000124	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	4	molformer_c3_1_1b	morgan_r2_2048	5	10	0.7354923752	0.791067469	-0.07377189237	-0.0373782952	0.001060286688	0.005301433439	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	4	moljepa_cls	morgan_r2_2048	5	10	0.7479136874	0.791067469	-0.05909256879	-0.02721499435	0.001676349301	0.006705397205	True	True
+pmn_secondary_pathway	sample_efficiency	scaffold	all	4	nafm_graph_mean	morgan_r2_2048	5	10	0.6947406905	0.791067469	-0.1156519496	-0.07700160728	0.000158027373	0.001264218984	True	True
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_all_e6	morgan_r2_2048	5	12	0.9017479675	0.9189253173	-0.02818509684	-0.006169602625	0.01232463591	0.08627245136	True	False
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_all_original	morgan_r2_2048	5	12	0.908963731	0.9189253173	-0.01861054049	-0.001312631957	0.03296927459	0.1648463729	True	False
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_morgan_r2_plus_chemberta_100m_mlm	morgan_r2_2048	5	12	0.8832388591	0.9189253173	-0.04335089601	-0.02802202039	0.0002065252423	0.002271777665	True	True
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_morgan_r2_plus_chemberta_77m_mlm	morgan_r2_2048	5	12	0.885375962	0.9189253173	-0.0399470116	-0.02715169904	0.0001294212921	0.001553055505	True	True
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_morgan_r2_plus_chemeleon	morgan_r2_2048	5	12	0.8997210323	0.9189253173	-0.04171076681	0.003302196802	0.0768980137	0.2306940411	False	False
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_morgan_r2_plus_graphmvp_gin	morgan_r2_2048	5	12	0.9338484235	0.9189253173	0.00667726246	0.02316895007	0.007360738981	0.05888591184	True	False
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_morgan_r2_plus_molclr_gcn	morgan_r2_2048	5	12	0.9266087457	0.9189253173	-3.4899367e-05	0.01540175625	0.05064709126	0.2025883651	False	False
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_morgan_r2_plus_molclr_gin	morgan_r2_2048	5	12	0.914362206	0.9189253173	-0.01313421458	0.004007992016	0.2134451417	0.4268902835	False	False
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_morgan_r2_plus_molebert_gin	morgan_r2_2048	5	12	0.9184866551	0.9189253173	-0.009868616665	0.008991292377	0.9034692606	0.9034692606	False	False
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_morgan_r2_plus_molformer_c3_1_1b	morgan_r2_2048	5	12	0.8971947905	0.9189253173	-0.0289719702	-0.01448908327	0.001134007467	0.01134007467	True	True
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_morgan_r2_plus_moljepa_cls	morgan_r2_2048	5	12	0.8972629149	0.9189253173	-0.03238007463	-0.01094473003	0.004954517543	0.04459065789	True	True
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_morgan_r2_plus_nafm_graph_mean	morgan_r2_2048	5	12	0.906871295	0.9189253173	-0.02042603098	-0.003682013557	0.01616330933	0.09697985596	True	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_all_e6	morgan_r2_2048	5	12	0.8980979377	0.9031193873	-0.01842311814	0.008380219025	0.3569451334	1	False	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_all_original	morgan_r2_2048	5	12	0.896978665	0.9031193873	-0.02195186961	0.009670425031	0.3415806053	1	False	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_morgan_r2_plus_chemberta_100m_mlm	morgan_r2_2048	5	12	0.8801579458	0.9031193873	-0.03380141003	-0.01212147293	0.004177502322	0.05013002786	True	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_morgan_r2_plus_chemberta_77m_mlm	morgan_r2_2048	5	12	0.8767603681	0.9031193873	-0.04366013527	-0.00905790299	0.01336965332	0.1203268799	True	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_morgan_r2_plus_chemeleon	morgan_r2_2048	5	12	0.9053194387	0.9031193873	-0.01156855103	0.01596865392	0.680242581	1	False	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_morgan_r2_plus_graphmvp_gin	morgan_r2_2048	5	12	0.9173183161	0.9031193873	0.006789038253	0.02160881942	0.006004511283	0.06604962411	True	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_morgan_r2_plus_molclr_gcn	morgan_r2_2048	5	12	0.9165693801	0.9031193873	0.003114884398	0.02378510128	0.02249188411	0.1753372476	True	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_morgan_r2_plus_molclr_gin	morgan_r2_2048	5	12	0.8970593077	0.9031193873	-0.0195529783	0.007432819186	0.2804320169	1	False	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_morgan_r2_plus_molebert_gin	morgan_r2_2048	5	12	0.9021548244	0.9031193873	-0.01487799096	0.01294886522	0.8567435462	1	False	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_morgan_r2_plus_molformer_c3_1_1b	morgan_r2_2048	5	12	0.8877458067	0.9031193873	-0.03548369586	0.004736534663	0.1010561648	0.6063369887	False	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_morgan_r2_plus_moljepa_cls	morgan_r2_2048	5	12	0.8831528223	0.9031193873	-0.03518601543	-0.004747114437	0.02191715595	0.1753372476	True	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_morgan_r2_plus_nafm_graph_mean	morgan_r2_2048	5	12	0.8845797337	0.9031193873	-0.02979249029	-0.007286816826	0.01022711936	0.1022711936	True	False
