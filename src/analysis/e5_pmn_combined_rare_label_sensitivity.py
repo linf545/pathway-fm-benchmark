@@ -38,11 +38,11 @@ def parse_args():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--predictions", type=Path,
-        default=Path("results/pmn_combined/full/pmn_combined_predictions.npz"),
+        default=Path("results/pmn_combined/full/pmn_combined_individual_models_predictions.npz"),
     )
     p.add_argument(
         "--runs", type=Path,
-        default=Path("results/pmn_combined/full/pmn_combined_repeated_runs.tsv"),
+        default=Path("results/pmn_combined/full/pmn_combined_individual_models_repeated_runs.tsv"),
     )
     p.add_argument(
         "--output-dir", type=Path,
