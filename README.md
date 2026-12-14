@@ -55,7 +55,7 @@ These examples use the original eight FM defaults. For CheMeleon and Mol-JEPA, s
 | Similarity-based baselines | [Tanimoto k-NN](src/analysis/e3_tanimoto_knn.py) |
 | Rare-label sensitivity | [Temporal PMN](src/analysis/e5_pmn_rare_label_sensitivity.py), [Pooled PMN](src/analysis/e5_pmn_combined_rare_label_sensitivity.py) |
 | Ensemble and error analysis | [Probability ensembles](src/analysis/recompute_pathway_ensembles.py), [Error overlap](src/analysis/analyze_pmn_morgan_graphmvp_errors.py) |
-| Statistics and result consolidation | [Holm-adjusted comparisons](src/analysis/statistics/run_main_result_holm_tests.py), [Numerical tables](src/analysis/consolidate_supplementary_tables_AUROC_AUPRC.py) |
+| Statistics and result consolidation | [Holm-adjusted comparisons](src/analysis/statistics/run_main_result_holm_tests.py), [Full performance table with AUROC and AUCPR](src/analysis/consolidate_supplementary_tables_AUROC_AUPRC.py) |
 
 ## Model adaptation
 
