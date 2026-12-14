@@ -24,24 +24,11 @@ Frozen representations are evaluated using logistic regression. The benchmark in
 
 | Task | Full-data evaluation | Sample-efficiency evaluation |
 | --- | --- | --- |
-| NP-likeness | [Instructions](src/modeling/np_likeness/usage.txt) | [Runner](src/modeling/np_likeness/run_np_likeness_label_efficiency.py) |
-| NP classification | [Instructions](src/modeling/np_classification/usage.txt) | [Instructions](src/modeling/np_classification/data_efficiency/usage.txt) |
-| PMN | [Instructions](src/modeling/pmn_secondary_pathway/usage.txt) | [Instructions](src/modeling/pmn_secondary_pathway/data_efficiency/usage.txt) |
-| KEGG | [Instructions](src/modeling/kegg_pathway/usage.txt) | [Instructions](src/modeling/kegg_pathway/data_efficiency/usage.txt) |
-| PlantCyc | [Instructions](src/modeling/plantcyc_reaction_neighbor/usage.sh) | [Instructions](src/modeling/plantcyc_reaction_neighbor/data_efficiency/usage.txt) |
-
-For example, after preparing the data and representations, run the KEGG frozen-representation benchmark from the repository root:
-
-```bash
-# Full-data evaluation
-python src/modeling/kegg_pathway/run_kegg_pathway_full_ensemble.py \
-    --split-mode both --split-seeds 2026 2027 2028 2029 2030
-
-# Sample-efficiency evaluation
-python src/modeling/kegg_pathway/data_efficiency/run_kegg_pathway_data_efficiency.py \
-    --split-mode both --split-seeds 2026 2027 2028 2029 2030 \
-    --sampling-seeds 0 1 2 3 4 --n-per-label 4 8 16 24 32 64
-```
+| NP-likeness | [Usage](src/modeling/np_likeness/usage.txt) | [Usage](src/modeling/np_likeness/run_np_likeness_label_efficiency.py) |
+| NP classification | [Usage](src/modeling/np_classification/usage.txt) | [Usage](src/modeling/np_classification/data_efficiency/usage.txt) |
+| PMN | [Usage](src/modeling/pmn_secondary_pathway/usage.txt) | [Usage](src/modeling/pmn_secondary_pathway/data_efficiency/usage.txt) |
+| KEGG | [Usage](src/modeling/kegg_pathway/usage.txt) | [Usage](src/modeling/kegg_pathway/data_efficiency/usage.txt) |
+| PlantCyc | [Usage](src/modeling/plantcyc_reaction_neighbor/usage.sh) | [Usage](src/modeling/plantcyc_reaction_neighbor/data_efficiency/usage.txt) |
 
 These examples use the original eight FM defaults. For CheMeleon and Mol-JEPA, specify the corresponding `--fm-patterns` and output directories for the extended evaluation; see the [full-data consolidation](src/analysis/e6_consolidate_qc.py), [sample-efficiency runner](src/analysis/e6_sample_efficiency.py) and [sample-efficiency consolidation](src/analysis/e6_sample_efficiency_consolidate.py). Detailed task-specific options are provided in the linked instructions and scripts.
 
@@ -54,7 +41,7 @@ These examples use the original eight FM defaults. For CheMeleon and Mol-JEPA, s
 | Similarity-based baselines | [Tanimoto k-NN](src/analysis/e3_tanimoto_knn.py) |
 | Rare-label sensitivity | [Temporal PMN](src/analysis/e5_pmn_rare_label_sensitivity.py), [Pooled PMN](src/analysis/e5_pmn_combined_rare_label_sensitivity.py) |
 | Ensemble and error analysis | [Probability ensembles](src/analysis/recompute_pathway_ensembles.py), [Error overlap](src/analysis/analyze_pmn_morgan_graphmvp_errors.py) |
-| Statistics and result consolidation | [Holm-adjusted comparisons](src/analysis/statistics/run_main_result_holm_tests.py), [Full performance table with AUROC and AUCPR](src/analysis/consolidate_supplementary_tables_AUROC_AUPRC.py) |
+| Statistics | [Holm-adjusted comparisons](src/analysis/statistics/run_main_result_holm_tests.py) |
 
 ## Model adaptation
 
