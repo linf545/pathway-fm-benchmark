@@ -5,5 +5,5 @@ np_classification	sample_efficiency	random	all	10	chemberta_77m_mlm	morgan_r2_20
 np_classification	sample_efficiency	scaffold	all	10	chemberta_77m_mlm	morgan_r2_2048	5	10	0.9060000931	0.8616018926	0.02919591515	0.05960048586	0.001257674737	0.01156038362	True	True
 pmn_secondary_pathway	sample_efficiency	random	all	1	graphmvp_gin	morgan_r2_2048	5	10	0.7197577927	0.6929723046	0.01207585955	0.04149511679	0.007201888135	0.03600944067	True	True
 pmn_secondary_pathway	sample_efficiency	scaffold	all	1	graphmvp_gin	morgan_r2_2048	5	10	0.7093750521	0.6906607746	-0.01273340796	0.05016196295	0.1738293502	0.3476587003	False	False
-pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_morgan_r2_plus_graphmvp_gin	morgan_r2_2048	5	12	0.9338484235	0.9189253173	0.00667726246	0.02316895007	0.007360738981	0.05888591184	True	False
-pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_morgan_r2_plus_graphmvp_gin	morgan_r2_2048	5	12	0.9173183161	0.9031193873	0.006789038253	0.02160881942	0.006004511283	0.06604962411	True	False
+pmn_secondary_pathway	full_data_ensemble	random	all		ensemble_morgan_r2_plus_graphmvp_gin	morgan_r2_2048	5	11	0.9338484235	0.9189253173	0.00667726246	0.02316895007	0.007360738981	0.05152517286	True	False
+pmn_secondary_pathway	full_data_ensemble	scaffold	all		ensemble_morgan_r2_plus_graphmvp_gin	morgan_r2_2048	5	11	0.9173183161	0.9031193873	0.006789038253	0.02160881942	0.006004511283	0.06004511283	True	False

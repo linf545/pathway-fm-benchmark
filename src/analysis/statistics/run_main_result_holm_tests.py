@@ -169,65 +169,18 @@ for (task, split, condition, n), df in eff.groupby(
 
 # ============================================================
 # 3. PMN ensemble comparisons
-# Combine original and E6 ensemble candidates.
+# Use the final ensemble results corresponding to Figure 9.
 # ============================================================
 
-filename = (
-    "pmn_secondary_pathway/full/"
-    "pmn_secondary_pathway_full_ensemble_repeated_runs.tsv"
+ens = read(
+    E6 / "pathway_ensembles/pmn_ensemble_repeated_runs.tsv"
 )
 
-old = read(ROOT / filename)
-new = read(E6 / filename)
-
-old = old[old["eval_set"] == "bao_B_external_test"].copy()
-new = new[new["eval_set"] == "bao_B_external_test"].copy()
-
-# Check that the reference results agree.
-baseline_keys = ["split_mode", "split_seed"]
-
-b_old = (
-    old[old["feature"] == BASELINE]
-    .sort_values(baseline_keys)
-    .reset_index(drop=True)
-)
-
-b_new = (
-    new[new["feature"] == BASELINE]
-    .sort_values(baseline_keys)
-    .reset_index(drop=True)
-)
-
-assert b_old[baseline_keys].equals(b_new[baseline_keys])
-
-assert np.allclose(
-    b_old["macro_auroc"],
-    b_new["macro_auroc"],
-    rtol=0,
-    atol=1e-10
-)
-
-old = old[
-    old["feature"].str.startswith("ensemble_")
-    | old["feature"].eq(BASELINE)
+ens = ens[
+    ens["eval_set"] == "bao_B_external_test"
 ].copy()
 
-new = new[
-    new["feature"].str.startswith("ensemble_")
-].copy()
-
-# These two ensembles have different model memberships.
-old["feature"] = old["feature"].replace({
-    "ensemble_all_equal_probability":
-        "ensemble_all_original"
-})
-
-new["feature"] = new["feature"].replace({
-    "ensemble_all_equal_probability":
-        "ensemble_all_e6"
-})
-
-ens = pd.concat([old, new], ignore_index=True)
+assert len(ens) == 120
 
 ens["auroc"] = ens["macro_auroc"]
 ens["replicate"] = ens["split_seed"]
@@ -243,7 +196,7 @@ for split, df in ens.groupby("split_mode"):
     }
 
     frames.append(
-        compare_family(df, metadata, expected_models=12)
+        compare_family(df, metadata, expected_models=11)
     )
 
 
@@ -253,7 +206,7 @@ for split, df in ens.groupby("split_mode"):
 
 results = pd.concat(frames, ignore_index=True)
 
-assert len(results) == 344
+assert len(results) == 342
 
 results["significant_raw"] = (
     results["p_value"] < ALPHA
