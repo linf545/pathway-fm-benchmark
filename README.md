@@ -17,7 +17,6 @@ conda activate plantfm_data
 - [Molecular representation extraction](src/modeling/embedding_extraction_usage.txt)
 - [Model-specific environments](env/model_envs/)
 
-Adjust local data paths, environment names and GPU assignments in the launch scripts as needed.
 
 ## Benchmark evaluation
 
